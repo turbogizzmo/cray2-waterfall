@@ -1,0 +1,51 @@
+
+WATERFALL foreground monitor: memory loaded, starting CPU A
+
+WATERFALL kernel on CRAY-2 background processor A
+Original software for this exhibit. Not Cray Research software.
+SHELL: the command interpreter, an ordinary program. Type HELP.
+
+> FILE
+Memory-resident file store. This is not a disk: the files are words
+of common memory kept by the kernel, 256 words each at most, and
+they are gone at the next deadstart.
+(no files)
+
+> RUNG
+
+READER: the file NOTES is empty.
+
+SHELL: program ended.
+
+> RUNF
+
+SCRIBE: wrote 6 words to the file NOTES and closed it.
+
+SHELL: program ended.
+
+> FILE
+Memory-resident file store. This is not a disk: the files are words
+of common memory kept by the kernel, 256 words each at most, and
+they are gone at the next deadstart.
+NOTES    006 words
+
+> RUNG
+
+READER: the file NOTES holds:
+These words were kept in the file store.
+READER: then the end of the file. A handle that is not mine and an
+address outside my field were both refused.
+
+SHELL: program ended.
+
+> HALT
+SHELL: ending.
+
+KERNEL: no process is left. Stopping the machine.
+
+WATERFALL foreground monitor: stopped
+
+---
+deadstart image 1233 bytes; 4363 words loaded into common memory
+clock periods 710138; foreground instructions 133967; background instructions 38645
+session ended by the monitor

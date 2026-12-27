@@ -1,0 +1,168 @@
+* SPIN: checks its registers again and again and makes no system call until it is done.
+* ORIGINAL demonstration program for the WATERFALL kernel, written in 2026. Not Cray software.
+* Only the foreground's clock check (function 13) can take the processor from it.
+* It keeps a pattern no other process has (made from the clock when it started) in S4-S7,
+* A4-A7, all 64 elements of V7 (copied to V0-V6), the vector mask, the vector length and local memory words
+* 10, 11, 300 and 377 (octal), and compares every one of them with a copy in its own field.
+* S0-S3 and A0-A3 are its working registers.
+        j       START
+COUNT   res     1
+EXP     res     14
+VEXP    res     64
+VTMP    res     64
+FAIL    textz   'SPIN: FAIL, something I kept was changed.\r\n'
+E_FAIL  =       *W
+MSG     textz   'SPIN: 40 rounds of checks without one system call. My registers,\r\n'
+        textz   'vector, mask and local memory were intact every time.\r\n'
+E_MSG   =       *W
+START   s1      rt              ; the clock now: no other process started at this moment
+        s1      s1<40
+        s1      s1>36           ; its low 24 bits, times 16
+        a1      0
+        a2      1
+        a3      14
+MK      s2      a1
+        s2      s1+s2
+        (a1,EXP) s2             ; fourteen values, all different
+        a1      a1+a2
+        a3      a3-a2
+        jn      a3,MK
+        s2      (EXP+9)
+        s3      31
+        s2      s2&s3
+        s3      17
+        s2      s2+s3
+        (EXP+9) s2              ; a vector length between 17 and 48
+        s1      s1<8
+        a1      0
+        a3      64
+MV      s2      a1
+        s2      s1+s2
+        (a1,VEXP) s2            ; sixty-four vector elements
+        a1      a1+a2
+        a3      a3-a2
+        jn      a3,MV
+        a1      0
+        vl      a1              ; 64 elements
+        a1      VEXP
+        v7      (a1,a2)
+        v0      v7              ; the other seven vector registers hold the pattern too
+        v1      v7
+        v2      v7
+        v3      v7
+        v4      v7
+        v5      v7
+        v6      v7
+        s2      (EXP+8)
+        vm      s2
+        s2      (EXP+9)
+        a1      s2
+        vl      a1
+        s2      (EXP+10)
+        [o'10] s2
+        s2      (EXP+11)
+        [o'11] s2
+        s2      (EXP+12)
+        [o'300] s2
+        s2      (EXP+13)
+        [o'377] s2
+        s4      (EXP)
+        s5      (EXP+1)
+        s6      (EXP+2)
+        s7      (EXP+3)
+        s2      (EXP+4)
+        a4      s2
+        s2      (EXP+5)
+        a5      s2
+        s2      (EXP+6)
+        a6      s2
+        s2      (EXP+7)
+        a7      s2
+        s1      40
+        (COUNT) s1
+LOOP    a2      CHECK
+        r,a3    a2
+        s1      (COUNT)
+        s2      1
+        s1      s1-s2
+        (COUNT) s1
+        jn      s1,LOOP
+        s1      MSG
+        s2      E_MSG-MSG
+        exit    1               ; call 1: write
+        s1      7
+        exit    2               ; call 2: end, with status 7
+* CHECK: every kept value against its copy; returns through a3, or goes to BAD
+CHECK   s1      (EXP)
+        s1      s1\s4
+        jn      s1,BAD
+        s1      (EXP+1)
+        s1      s1\s5
+        jn      s1,BAD
+        s1      (EXP+2)
+        s1      s1\s6
+        jn      s1,BAD
+        s1      (EXP+3)
+        s1      s1\s7
+        jn      s1,BAD
+        s1      a4
+        s2      (EXP+4)
+        s1      s1\s2
+        jn      s1,BAD
+        s1      a5
+        s2      (EXP+5)
+        s1      s1\s2
+        jn      s1,BAD
+        s1      a6
+        s2      (EXP+6)
+        s1      s1\s2
+        jn      s1,BAD
+        s1      a7
+        s2      (EXP+7)
+        s1      s1\s2
+        jn      s1,BAD
+        s1      vm
+        s2      (EXP+8)
+        s1      s1\s2
+        jn      s1,BAD
+        a1      vl
+        s1      a1
+        s2      (EXP+9)
+        s1      s1\s2
+        jn      s1,BAD
+        s1      [o'10]
+        s2      (EXP+10)
+        s1      s1\s2
+        jn      s1,BAD
+        s1      [o'11]
+        s2      (EXP+11)
+        s1      s1\s2
+        jn      s1,BAD
+        s1      [o'300]
+        s2      (EXP+12)
+        s1      s1\s2
+        jn      s1,BAD
+        s1      [o'377]
+        s2      (EXP+13)
+        s1      s1\s2
+        jn      s1,BAD
+        a2      0
+        vl      a2              ; all 64 elements of V7 into the field
+        a2      VTMP
+        a0      1
+        (a2,a0) v7
+        vl      a1              ; and the vector length back
+        a1      0
+        a2      64
+CV      s1      (a1,VTMP)
+        s2      (a1,VEXP)
+        s1      s1\s2
+        jn      s1,BAD
+        a1      a1+a0
+        a2      a2-a0
+        jn      a2,CV
+        j       a3
+BAD     s1      FAIL
+        s2      E_FAIL-FAIL
+        exit    1
+        err

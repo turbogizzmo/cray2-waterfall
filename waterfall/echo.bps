@@ -1,0 +1,35 @@
+* ECHO: reads four characters from the console and writes them back. ORIGINAL demonstration
+* program, not Cray software. Shows call 4 (read) and the value a call returns in S0.
+        s1      MSG
+        s2      E_MSG-MSG
+        exit    1               ; call 1: write
+        s1      BUF
+        s2      1
+        exit    4               ; call 4: read one console entry into BUF
+        jn      s0,BAD          ; S0 is zero when a call has succeeded
+        s1      SAID
+        s2      E_SAID-SAID
+        exit    1
+        s1      BUF
+        s2      1
+        exit    1
+        s1      NL
+        s2      1
+        exit    1
+        s1      o'7777777       ; an address outside this field: the kernel must refuse it
+        s2      1
+        exit    1
+        jz      s0,BAD          ; S0 must come back nonzero
+        s1      REFUSED
+        s2      E_REF-REFUSED
+        exit    1
+        exit    2               ; call 2: end
+BAD     err
+BUF     res     1
+MSG     textz   '\r\nECHO: type four characters.\r\n'
+E_MSG   =       *W
+SAID    textz   'ECHO: you typed '
+E_SAID  =       *W
+NL      textz   '\r\n'
+REFUSED textz   'ECHO: the kernel refused to write from outside my field.\r\n'
+E_REF   =       *W

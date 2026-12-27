@@ -1,0 +1,75 @@
+; wfstart.cal: start-up and system-call entries for a C program under the WATERFALL kernel.
+; ORIGINAL, written in 2026, in the CRAY-2 assembler syntax of cray2sim's cal2.
+; Not Cray software. It stands where c2start.cal (github.com/turbogizzmo/cray-doom-port, cray2/) stands for a
+; bare-metal C test: it sets the registers the compiler's code expects (A7 stack, A6 frame,
+; local memory word 0 the stack's lower bound), calls main, and ends the process with main's
+; result as its status (system call 2).
+; Every address here is relative to the process's base address. The field is 7000 (octal)
+; words: the image must end below word 5000, and the stack runs down from 7000 to 5000.
+        A7 0o7000
+        A6 0o5000
+        [0] A6
+        [1] A6
+        A1 3
+        A7 A7-A1
+        S1 0
+        (A7) S1                 ; argc, argv, envp: none
+        (A7,1) S1
+        (A7,2) S1
+        [2] A7
+        A6 [2]
+        A5 G_amain
+        J A5                    ; call main
+        S1 S7
+        EXIT 2                  ; call 2, end: S1 = main's result
+; The compiler's run-time errors (stack overflow, divide by zero, and so on) all end the
+; program with an error exit; the kernel then removes it and says so.
+G_aestack: ERR
+G_aeidivz: ERR
+G_aerange: ERR
+G_aefdivz: ERR
+G_aearray: ERR
+G_aecase: ERR
+G_aebadgto: ERR
+G_aeset: ERR
+G_aebadmon: ERR
+; The system calls, as C functions. Arguments are on the stack, first at (A7); the result
+; goes back in S7; a C pointer is eight times a word address. A failed call gives -1.
+; long wfwrite(long *words, long n): call 1, write n words of characters to the console
+G_awfwrite:
+        S1 (A7)
+        S1 S1>3
+        S2 (A7,1)
+        EXIT 1
+        S7 S0
+        J A5
+; long wfopen(long name): call 10 (octal); the name is eight characters in one word
+G_awfopen:
+        S1 (A7)
+        EXIT 0o10
+        S7 S1!S0
+        J A5
+; long wfclose(long handle): call 11
+G_awfclose:
+        S1 (A7)
+        EXIT 0o11
+        S7 S0
+        J A5
+; long wfread(long handle, long *words, long n): call 12; the result is the words read
+G_awfread:
+        S1 (A7)
+        S2 (A7,1)
+        S2 S2>3
+        S3 (A7,2)
+        EXIT 0o12
+        S7 S1!S0
+        J A5
+; long wfput(long handle, long *words, long n): call 13; the result is the words written
+G_awfput:
+        S1 (A7)
+        S2 (A7,1)
+        S2 S2>3
+        S3 (A7,2)
+        EXIT 0o13
+        S7 S1!S0
+        J A5

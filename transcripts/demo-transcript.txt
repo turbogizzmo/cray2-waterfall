@@ -1,0 +1,84 @@
+
+WATERFALL foreground monitor: memory loaded, starting CPU A
+
+WATERFALL kernel on CRAY-2 background processor A
+Original software for this exhibit. Not Cray Research software.
+SHELL: the command interpreter, an ordinary program. Type HELP.
+
+> HELP
+HELP  this list
+LIST  the program images in memory
+RUN1 to RUN9  load an image into its own field and run it
+RUNA to RUNW  the same for images 10 to 32
+FILE  the files in the memory-resident file store
+TIME  the real-time clock, in clock periods (octal)
+DUAL  let background processor B share the work; SOLO  stop that
+HALT  end this program; the kernel stops when no program is left
+
+> LIST
+ 1 HELLO    prints a greeting
+ 2 SQUARES  1 to 9 squared, address multiply
+ 3 FENCE    reads outside its own field
+ 4 JUMPER   jumps outside its own field
+ 5 UNFENCE  switches off its range test
+ 6 ECHO     reads from the console
+ 7 DOT      vector floating-point squares
+ 8 PAIR     starts SPIN and PING, waits
+ 9 HOG      uses too much local memory
+10 SPIN     checks registers, never calls
+11 PING     checks registers and yields
+12 DUO      starts two TALLYs, waits
+13 TALLY    makes 300 system calls
+14 TRIO     starts PING, PING and SPIN
+15 SCRIBE   writes the file NOTES
+16 READER   reads the file NOTES
+17 SHELL    the command interpreter
+18 PROBE    checks calls 14, 15 and 16
+19 PRIMES   C: the primes below 100
+20 CFILE    C: writes and reads a file
+
+> RUN1
+
+Hello from a CRAY-2 background processor.
+This program lives in its own field of common memory;
+every address it uses is relative to its base address.
+
+SHELL: program ended.
+
+> RUN2
+1 01
+2 04
+3 09
+4 16
+5 25
+6 36
+7 49
+8 64
+9 81
+
+SHELL: program ended.
+
+> RUN3
+
+FENCE: now reading common memory word 7777777 (octal),
+which is not mine...
+
+KERNEL: memory range error. The program reached outside its field
+and the processor stopped it. Program removed.
+
+SHELL: that program did not end by itself.
+
+> TIME
+0000000003247305
+
+> HALT
+SHELL: ending.
+
+KERNEL: no process is left. Stopping the machine.
+
+WATERFALL foreground monitor: stopped
+
+---
+deadstart image 1233 bytes; 4363 words loaded into common memory
+clock periods 886319; foreground instructions 164931; background instructions 74075
+session ended by the monitor

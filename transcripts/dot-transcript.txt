@@ -1,0 +1,34 @@
+
+WATERFALL foreground monitor: memory loaded, starting CPU A
+
+WATERFALL kernel on CRAY-2 background processor A
+Original software for this exhibit. Not Cray Research software.
+SHELL: the command interpreter, an ordinary program. Type HELP.
+
+> RUN2
+
+DOT: 1 to 8 squared in one vector floating multiply,
+then their sum, the dot product:
+001
+004
+009
+016
+025
+036
+049
+064
+204
+
+SHELL: program ended.
+
+> HALT
+SHELL: ending.
+
+KERNEL: no process is left. Stopping the machine.
+
+WATERFALL foreground monitor: stopped
+
+---
+deadstart image 1233 bytes; 4385 words loaded into common memory
+clock periods 599949; foreground instructions 114992; background instructions 12092
+session ended by the monitor

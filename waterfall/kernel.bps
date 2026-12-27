@@ -1,0 +1,1171 @@
+* WATERFALL kernel.
+*
+* ORIGINAL SOFTWARE written in 2026. It is NOT Cray
+* Research software, it is not UNICOS, and it copies nothing from UNICOS. It runs on one
+* CRAY-2 background processor, in the instruction set of HR-2000 (May 1985), section 3.
+*
+* What belongs to the CRAY-2 (printed by Cray): a background program has no way to do
+* input or output or to reach another program's memory. It stops itself with an exit
+* instruction, whose 6-bit parameter goes into the status register (HR-2000 p. 3-4); the
+* foreground processor notices, and loads P, S, base and limit for whatever is to run next.
+* The processor's A and S registers are untouched by that (inference, KERNEL-DESIGN.md 1.2),
+* so the kernel finds the program's registers as the program left them.
+*
+* What is OURS: every address, table, call number and message below. The layout follows
+* KERNEL-DESIGN.md section 4 (stage 6: up to sixteen processes on one or two processors,
+* each a separate image in its own field under its own base and limit, taking turns at a
+* system call or when the foreground's clock check stops the one that is running; a
+* memory-resident file store; and no command loop of its own: at the start it runs the
+* image named SHELL as the first process, and when no process is left it stops the machine).
+*
+* THE KERNEL LOCK. Both processors run this same code on the same tables, so only one may be
+* in it at a time. The lock is semaphore flag 0, used as HR-2000 pp. 3-7 to 3-9 describe:
+* 004 (jcs) jumps if the flag is clear and leaves it set in either case, in one step that no
+* other processor can come between; 007 (csm) clears it. A processor entering the kernel
+* repeats 004 until it is the one that found the flag clear, before it stores anything, and
+* executes 007 as its last instruction before the exit that leaves the kernel. The flag a
+* processor uses is chosen by the semaphore pointer in its status (HR-2000 p. 3-7), which
+* only the foreground loads: the kernel's packages have pointer 0 and every program's has
+* pointer 1, so no program can take or release the kernel's lock.
+
+* ---- processor blocks (KERNEL-DESIGN.md 4.3): 20 (octal) words for each processor, A at
+* 100 and B at 120. Words 0-11 are shared with the monitor. Offsets within a block:
+B_UPKG  =       4               ; the package the monitor loads next, and where it stores P and S
+B_REQ   =       o'10            ; one word between kernel and monitor
+B_WHY   =       o'11            ; 0 cold start; 1 a program stopped itself (exit or error);
+*                                 2 the monitor stopped it (function 13); 3 this processor was
+*                                 started by the other because a process is ready (ours)
+B_CURF  =       o'12            ; the frame of the process on this processor, or 0
+B_CUR   =       o'13            ; its table offset, or -8
+B_VLIVE =       o'14            ; the frame whose vectors and local memory are in this processor
+B_ACT   =       o'15            ; nonzero while this processor is at work
+BLOCKS  =       o'220           ; the two block addresses add up to this
+* ---- tables ----
+PT      =       o'200           ; process table: 16 entries of 8 words:
+*                                 +0 state (0 free, 1 ready, 2 waiting for a child, 3 ended and
+*                                 not yet collected), +1 parent's number (0 = the operator),
+*                                 +2 status it ended with, +3 name
+DIR     =       o'400           ; image directory: 32 entries of 8 words, loaded at deadstart:
+*                                 name, library address, length, field size, 4 words of description
+FRAMES  =       o'10000         ; context frames, 2000 (octal) words each (KERNEL-DESIGN.md 4.4):
+*                                 0 P, 1 status and high-water mark, 2 base, 3 limit, 4-13 A0-A7,
+*                                 14-23 S0-S7, 24 VL, 25 VM, 26 nonzero once vectors are saved,
+*                                 100-1077 V0-V7, 1100-1477 local memory words 0-377
+FIELDS  =       o'100000        ; process fields, 10000 (octal) words apart
+STORE   =       o'50000         ; the memory-resident file store: 16 extents of 400 (octal) words
+F_S0    =       o'14
+F_S1    =       o'15
+F_S2    =       o'16
+F_S3    =       o'17
+
+        org     o'100           ; processor A
+        con     KCOLD           ; kernel package: P (parcel address of the entry; KENTA after the first)
+        con     o'42000000      ; S: system mode mark (2^23) + interrupt on exit (2^19), semaphore 0
+        con     0               ; base address
+        con     o'1000000       ; limit address
+        res     4               ; UPKG
+        res     1               ; REQ
+        con     0               ; WHY
+        con     0               ; CURF
+        con     -8              ; CUR
+        con     0               ; VLIVE
+        con     1               ; at work
+        org     o'120           ; processor B
+        con     KENTB
+        con     o'42000000
+        con     0
+        con     o'1000000
+        res     4
+        res     1
+        con     3               ; WHY: its first entry is always a start by processor A
+        con     0
+        con     -8
+        con     0
+        con     0               ; not at work until the kernel starts it
+
+        org     o'1000
+SAVA    res     8               ; the stopped program's A registers, saved at every entry
+SAVS    res     8               ; and its S registers; copied to its frame, and back to resume
+ME      con     o'100           ; the block of the processor that holds the lock
+CURF    con     0               ; that processor's current frame, or 0
+CUR     con     -8              ; table offset (8 times the index) of its current process; -8 none
+VLIVE   con     0               ; the frame whose vector registers and local memory are in that
+*                                 processor now, or 0
+NCPU    con     1               ; 2 after call 16 has said so (the SHELL's DUAL command)
+FDIR    res     64              ; file directory, 16 entries of 4 words: name, length in words.
+*                                 File n has the extent STORE + 400n (octal)
+OFT     res     64              ; open files, 16 entries of 4 words: owner's number (0 = free),
+*                                 directory offset of the file, position in words. The handle
+*                                 a program is given is the entry's number, 1 to 16
+NCALLS  con     0               ; system calls and faults served: one count, both processors
+BSAID   con     0               ; nonzero once processor B's start has been announced
+* A program's status: range test on (2^22), interrupt on exit (2^19) and on range error (2^16),
+* semaphore pointer 1 (2^6). System mode mark clear. KERNEL-DESIGN.md 4.1 rule 5.
+USTAT   con     o'22200100
+LOW32   con     o'37777777777
+SHNAME  text    'SHELL'
+
+BANNER  textz   '\r\nWATERFALL kernel on CRAY-2 background processor A\r\n'
+        textz   'Original software for this exhibit. Not Cray Research software.\r\n'
+E_BAN   =       *W
+BSTART  textz   '\r\nKERNEL: background processor B started.\r\n'
+E_BST   =       *W
+NOSHELL textz   'KERNEL: there is no image named SHELL to run.\r\n'
+E_NOSH  =       *W
+NOPROC  textz   '\r\nKERNEL: no process is left. Stopping the machine.\r\n'
+E_NOPC  =       *W
+RANGE   textz   '\r\nKERNEL: memory range error. The program reached outside its field\r\n'
+        textz   'and the processor stopped it. Program removed.\r\n'
+E_RANGE =       *W
+JUMPED  textz   '\r\nKERNEL: memory range error on an instruction fetch. The program\r\n'
+        textz   'jumped outside its field; nothing there was run. Program removed.\r\n'
+E_JUMP  =       *W
+SWOFF   textz   '(It had switched off its own range test. The interrupt bit,\r\n'
+        textz   'which a program cannot change, stopped it all the same.)\r\n'
+E_SWOFF =       *W
+ERREX   textz   '\r\nKERNEL: error exit. Program removed.\r\n'
+E_ERREX =       *W
+BADCALL textz   '\r\nKERNEL: exit with a number that is no call. Program removed.\r\n'
+E_BADC  =       *W
+HOG     textz   '\r\nKERNEL: local memory allowance exceeded. The program wrote local\r\n'
+        textz   'memory above word 377 (octal), which this kernel does not keep\r\n'
+        textz   'for it. Local memory cleared. Program removed.\r\n'
+E_HOG   =       *W
+
+* ---- entry: every time the foreground loads a kernel package ----
+* Every register holds the stopped program's value, so the first instructions can use none:
+* 004 and a jump take the lock, then stores to fixed addresses save the registers. Each
+* processor has its own entry so that it can note which processor it is.
+* At deadstart the state of the semaphore flags is not stated, so the first entry clears flag 0.
+KCOLD   csm
+        s1      KENTA
+        (o'100) s1              ; later entries of processor A start at the lock
+KENTA   jcs     GOTA            ; 004: taken only by the processor that found the flag clear
+        j       KENTA
+GOTA    (SAVS) s0
+        s0      o'100
+        (ME) s0
+        j       KENTRY
+KENTB   jcs     GOTB
+        j       KENTB
+GOTB    (SAVS) s0
+        s0      o'120
+        (ME) s0
+KENTRY  (SAVS+1) s1
+        (SAVS+2) s2
+        (SAVS+3) s3
+        (SAVS+4) s4
+        (SAVS+5) s5
+        (SAVS+6) s6
+        (SAVS+7) s7
+        s0      a0
+        (SAVA) s0
+        s0      a1
+        (SAVA+1) s0
+        s0      a2
+        (SAVA+2) s0
+        s0      a3
+        (SAVA+3) s0
+        s0      a4
+        (SAVA+4) s0
+        s0      a5
+        (SAVA+5) s0
+        s0      a6
+        (SAVA+6) s0
+        s0      a7
+        (SAVA+7) s0
+        s1      (ME)
+        a4      s1              ; a4 = this processor's block
+        s2      (a4,B_CURF)     ; this processor's own three words, kept in fixed words while
+        (CURF) s2               ; it holds the lock and written back before it leaves
+        s2      (a4,B_CUR)
+        (CUR) s2
+        s2      (a4,B_VLIVE)
+        (VLIVE) s2
+        s1      (a4,B_WHY)
+        jn      s1,TRAP
+* cold start: the banner, then the image named SHELL as the first process
+        a1      BANNER
+        a2      E_BAN-BANNER
+        a6      PRINT
+        r,a7    a6
+        s1      (SHNAME)
+        a3      0
+        a2      32
+        a6      8
+        a7      1
+KSHELL  s2      (a3,DIR)
+        s2      s2\s1
+        jz      s2,KSHGO
+        a3      a3+a6
+        a2      a2-a7
+        jn      a2,KSHELL
+        j       KNOSH
+KSHGO   s7      0               ; its parent: the operator
+        a6      CREATE
+        r,a7    a6
+        jn      s6,SCHED
+KNOSH   a1      NOSHELL
+        a2      E_NOSH-NOSHELL
+        a6      PRINT
+        r,a7    a6
+        exit    5
+* no process is left: say so and ask the foreground to stop the machine
+KSTOP   a1      NOPROC
+        a2      E_NOPC-NOPROC
+        a6      PRINT
+        r,a7    a6
+        exit    5
+
+* CREATE: a3 = directory offset of an image, s7 = the parent's number (0 = the operator).
+* Finds a free process, copies the image from the library into that process's field and
+* clears the rest of the field, and builds its frame: P = 0, a program's status, base and
+* limit at the two ends of the field, every A and S register zero. Every address in a
+* program is relative to its base (HR-2000 p. 2-4), so the copy runs wherever the field is.
+* Returns through a7 with s6 = the new process's number, or 0 (no such image, or no room).
+* Leaves a5 and a7 alone.
+CREATE  s6      0
+        s1      (a3,DIR)        ; name
+        jz      s1,CRET
+        a4      0               ; table offset
+        a2      16
+        a6      8
+        a1      1
+CFIND   s2      (a4,PT)
+        jz      s2,CFREE
+        a4      a4+a6
+        a2      a2-a1
+        jn      a2,CFIND
+        j       CRET            ; all sixteen are in use
+CFREE   s2      1
+        (a4,PT) s2              ; ready
+        (a4,PT+1) s7            ; parent
+        (a4,PT+3) s1            ; name
+        s2      0
+        (a4,PT+2) s2
+        a2      o'200
+        a2      a4*a2
+        a6      FRAMES
+        a2      a2+a6           ; a2 = its frame
+        s3      a2
+        a1      s3
+        a6      24
+        a0      1
+CZERO   (a1) s2                 ; frame words 0-27: registers zero, vectors not yet saved
+        a1      a1+a0
+        a6      a6-a0
+        jn      a6,CZERO
+        a6      o'1000
+        a6      a4*a6
+        a1      FIELDS
+        a6      a6+a1           ; a6 = its field
+        s2      (USTAT)
+        (a2,1) s2               ; status, high-water mark zero
+        s2      a6
+        (a2,2) s2               ; base
+        s3      (a3,DIR+3)
+        s2      s2+s3
+        (a2,3) s2               ; limit: base plus the image's field size
+        s3      (a3,DIR+1)
+        a1      s3              ; library address of the image
+        s3      (a3,DIR+2)
+        a2      s3              ; its length
+        s3      (a3,DIR+3)
+        a3      s3
+        a3      a3-a2           ; words to clear after the image
+CCOPY   s2      (a1)
+        (a6) s2
+        a1      a1+a0
+        a6      a6+a0
+        a2      a2-a0
+        jn      a2,CCOPY
+        jz      a3,CNUM
+        s2      0
+CCLEAR  (a6) s2                 ; nothing of an earlier program is left in the field
+        a6      a6+a0
+        a3      a3-a0
+        jn      a3,CCLEAR
+CNUM    s6      a4
+        s6      s6>3
+        s2      1
+        s6      s6+s2           ; its number, 1 to 16
+CRET    j       a7
+
+* ---- a process stopped; the monitor stored its P and status at UPKG, UPKG+1 ----
+TRAP    s2      3
+        s2      s1\s2
+        jz      s2,WOKEN
+        s1      (CURF)
+        a5      s1              ; a5 = the frame of the current process, kept through the call
+        s1      (a4,B_UPKG)
+        (a5) s1                 ; P
+        s1      (a4,B_UPKG+1)
+        (a5,1) s1               ; status with the high-water mark
+        s2      (CUR)
+        a3      s2
+        s2      1
+        (a3,PT) s2              ; it is ready, not running, until this entry decides otherwise
+        a1      0
+        a2      16
+        a6      1
+TSAVE   s2      (a1,SAVA)       ; A0-A7 and S0-S7 into the frame
+        a3      a5+a1
+        (a3,4) s2
+        a1      a1+a6
+        a2      a2-a6
+        jn      a2,TSAVE
+* Local memory has no limit register. The high-water mark stored with the status holds the
+* OR of address bits 2^13-2^2 of every local-memory write (ea_backroundport p. 5), so any of
+* its bits above 2^5 means a write above word 377, our allowance (KERNEL-DESIGN.md 4.4).
+        s2      (a5,1)
+        s2      s2>38
+        jn      s2,THOG
+        s2      (a4,B_WHY)
+        s3      2
+        s2      s2\s3
+        jz      s2,SCHED        ; stopped by the monitor's clock check: it stays ready
+        s2      (NCALLS)        ; read, add one, store: safe only because of the lock
+        s3      1
+        s2      s2+s3
+        (NCALLS) s2
+        s2      o'2000          ; common memory range error flag (2^10)
+        s3      s1&s2
+        jn      s3,TRANGE
+        s2      o'77
+        s3      s1&s2           ; the exit parameter is the call number (KERNEL-DESIGN.md 4.5)
+        jz      s3,TERR         ; 0: err, the error exit
+        s2      1
+        s4      s3-s2
+        jz      s4,SWRITE
+        s2      2
+        s4      s3-s2
+        jz      s4,SEND
+        s2      3
+        s4      s3-s2
+        jz      s4,STIME
+        s2      4
+        s4      s3-s2
+        jz      s4,SREAD
+        s2      5
+        s4      s3-s2
+        jz      s4,SSPAWN
+        s2      6
+        s4      s3-s2
+        jz      s4,SWAIT
+        s2      7
+        s4      s3-s2
+        jz      s4,SYIELD
+        s2      o'10
+        s4      s3-s2
+        jz      s4,SOPEN
+        s2      o'11
+        s4      s3-s2
+        jz      s4,SCLOSE
+        s2      o'12
+        s4      s3-s2
+        jz      s4,SFREAD
+        s2      o'13
+        s4      s3-s2
+        jz      s4,SFWRITE
+        s2      o'14
+        s4      s3-s2
+        jz      s4,SIMAGE
+        s2      o'15
+        s4      s3-s2
+        jz      s4,SFINFO
+        s2      o'16
+        s4      s3-s2
+        jz      s4,SCPUS
+        a1      BADCALL
+        a2      E_BADC-BADCALL
+        j       REMOVE
+TERR    a1      ERREX
+        a2      E_ERREX-ERREX
+        j       REMOVE
+* A range error. If P has gone past the end of the field, the reference that failed was an
+* instruction fetch: the fetch read zero, which is the error exit (HR-2000 pp. 2-5, 3-4).
+TRANGE  s2      (a5)            ; P, a parcel address
+        s3      (a5,3)
+        s4      (a5,2)
+        s3      s3-s4           ; field size in words
+        s3      s3<2            ; in parcels
+        s3      s3-s2
+        a1      RANGE
+        a2      E_RANGE-RANGE
+        jp      s3,TRMSG
+        a1      JUMPED
+        a2      E_JUMP-JUMPED
+TRMSG   a6      PRINT
+        r,a7    a6
+        s1      (a5,1)
+        s2      o'20000000      ; did the program clear its own range-test bit (2^22, instruction 035)?
+        s3      s1&s2
+        jn      s3,GONE
+        a1      SWOFF
+        a2      E_SWOFF-SWOFF
+        r,a7    a6
+        j       GONE
+* The allowance was exceeded. Whatever the program left above word 377 is cleared, so that no
+* other process can read it: 256 vector writes of 64 zero words (075).
+THOG    a1      HOG
+        a2      E_HOG-HOG
+        a6      PRINT
+        r,a7    a6
+        a1      0
+        vl      a1              ; a vector length of zero is 64 (HR-2000 p. 2-7)
+        s1      0
+        v0      s1&v1           ; 64 zero words
+        a6      0
+        a3      64
+        a2      256
+        a4      1
+HCLEAR  [a6] v0
+        a6      a6+a3
+        a2      a2-a4
+        jn      a2,HCLEAR
+        s1      0
+        (VLIVE) s1              ; nobody's vectors or local memory are in the processor now
+        j       GONE
+REMOVE  a6      PRINT
+        r,a7    a6
+GONE    s1      -1              ; a removed program ends with status -1
+        j       FINISH
+
+* this processor was started by the other one: say so the first time, then find work
+WOKEN   s1      (BSAID)
+        jn      s1,SCHED
+        s1      1
+        (BSAID) s1
+        a1      BSTART
+        a2      E_BST-BSTART
+        a6      PRINT
+        r,a7    a6
+        j       SCHED
+
+* call 2, end: S1 = the status its parent will be given by wait
+SEND    s1      (a5,F_S1)       ; the kernel says nothing: the parent learns it from wait
+
+* FINISH: the current process (frame a5) ends with status s1.
+FINISH  s2      (CUR)
+        a3      s2              ; a3 = its table offset
+        (a3,PT+2) s1
+        s3      s2
+        s3      s3>3
+        s4      1
+        s3      s3+s4           ; s3 = its number
+        s4      (VLIVE)
+        s5      a5
+        s4      s4\s5
+        jn      s4,FKIDS
+        s4      0
+        (VLIVE) s4              ; its vectors and local memory need no saving
+* its open files are closed
+        a1      0
+        a2      16
+        a6      4
+        a7      1
+        s4      0
+FOFT    s5      (a1,OFT)
+        s5      s5\s3
+        jn      s5,FOFTN
+        (a1,OFT) s4
+FOFTN   a1      a1+a6
+        a2      a2-a7
+        jn      a2,FOFT
+* its children: those that have ended are freed, the others pass to the operator
+FKIDS   a1      0
+        a2      16
+        a6      8
+        a7      1
+FKID    s4      (a1,PT+1)
+        s4      s4\s3
+        jn      s4,FNEXT
+        s5      (a1,PT)
+        jz      s5,FNEXT
+        s4      0
+        (a1,PT+1) s4
+        s6      3
+        s5      s5\s6
+        jn      s5,FNEXT
+        (a1,PT) s4
+FNEXT   a1      a1+a6
+        a2      a2-a7
+        jn      a2,FKID
+        s4      (a3,PT+1)       ; its parent's number
+        jz      s4,FFREE        ; the operator: nobody collects it
+        s5      1
+        s4      s4-s5
+        s4      s4<3
+        a1      s4              ; a1 = the parent's table offset
+        s5      (a1,PT)
+        s6      2
+        s5      s5\s6
+        jn      s5,FKEEP
+* the parent is waiting: give it this process's number and status, and make it ready
+        a2      o'200
+        a2      a1*a2
+        a4      FRAMES
+        a2      a2+a4           ; the parent's frame
+        s5      0
+        (a2,F_S0) s5
+        (a2,F_S1) s3
+        (a2,F_S2) s1
+        s5      1
+        (a1,PT) s5
+FFREE   s5      0
+        (a3,PT) s5
+        j       SCHED
+FKEEP   s5      3               ; ended; kept until the parent calls wait
+        (a3,PT) s5
+        j       SCHED
+
+* call 5, spawn: S1 = image number. A new process is made from that image, with the caller
+* as its parent; S1 comes back as its number. (spawn, not fork: KERNEL-DESIGN.md 4.5.)
+SSPAWN  s1      (a5,F_S1)
+        jm      s1,BADARG
+        jz      s1,BADARG
+        s2      32
+        s2      s2-s1
+        jm      s2,BADARG
+        s2      1
+        s1      s1-s2
+        a3      s1
+        a4      8
+        a3      a3*a4           ; directory offset
+        s7      (CUR)
+        s7      s7>3
+        s7      s7+s2           ; the caller's number
+        a6      CREATE
+        r,a7    a6
+        jz      s6,BADARG
+        (a5,F_S1) s6
+        j       OK
+
+* call 6, wait: S1 = the number of a child that has ended, S2 = its status. If a child is
+* still alive the caller waits; with no children at all S0 comes back -1.
+SWAIT   s2      (CUR)
+        a3      s2
+        s3      s2
+        s3      s3>3
+        s4      1
+        s3      s3+s4           ; the caller's number
+        a1      0
+        a2      16
+        a6      8
+        a7      1
+        s7      0               ; becomes 1 if a child is still alive
+WKID    s4      (a1,PT+1)
+        s4      s4\s3
+        jn      s4,WNEXT
+        s5      (a1,PT)
+        jz      s5,WNEXT
+        s6      3
+        s6      s5\s6
+        jz      s6,WGOT
+        s7      1
+WNEXT   a1      a1+a6
+        a2      a2-a7
+        jn      a2,WKID
+        jz      s7,BADARG
+        s5      2
+        (a3,PT) s5              ; waiting: FINISH of a child makes it ready again
+        j       SCHED
+WGOT    s5      (a1,PT+2)
+        (a5,F_S2) s5            ; the child's status
+        s4      a1
+        s4      s4>3
+        s5      1
+        s4      s4+s5
+        (a5,F_S1) s4            ; the child's number
+        s5      0
+        (a1,PT) s5              ; the child's table entry is free
+        j       OK
+
+* ---- the file calls. The files are in common memory, in the kernel's part of it: this is a
+* memory-resident file store, not a disk, and no disk protocol is used or imitated. ----
+* call 10 (octal), open: S1 = a name, one word of eight characters. The file is made, empty,
+* if there is none of that name. S1 comes back as a handle, positioned at the first word.
+SOPEN   s1      (a5,F_S1)
+        jz      s1,BADARG
+        a3      0               ; a free open-file entry
+        a2      16
+        a6      4
+        a7      1
+OHAND   s2      (a3,OFT)
+        jz      s2,OHAVE
+        a3      a3+a6
+        a2      a2-a7
+        jn      a2,OHAND
+        j       BADARG          ; sixteen files are open already
+OHAVE   a1      0               ; the name in the directory, or the first free entry
+        a2      16
+        s7      -1
+ONAME   s2      (a1,FDIR)
+        jz      s2,OEMPTY
+        s2      s2\s1
+        jz      s2,OFOUND
+        j       ONEXT
+OEMPTY  jp      s7,ONEXT
+        s7      a1
+ONEXT   a1      a1+a6
+        a2      a2-a7
+        jn      a2,ONAME
+        jm      s7,BADARG       ; no such file, and no room for a new one
+        a1      s7
+        (a1,FDIR) s1            ; a new, empty file
+        s2      0
+        (a1,FDIR+1) s2
+OFOUND  s2      (CUR)
+        s2      s2>3
+        s3      1
+        s2      s2+s3
+        (a3,OFT) s2             ; owner: the caller's number
+        s2      a1
+        (a3,OFT+1) s2
+        s2      0
+        (a3,OFT+2) s2
+        s2      a3
+        s2      s2>2
+        s2      s2+s3
+        (a5,F_S1) s2            ; the handle
+        j       OK
+
+* HANDLE: S1 = a handle. a3 = its open-file entry, if it is one of the caller's own; returns
+* through a7. Otherwise the call comes back with S0 = -1.
+HANDLE  s1      (a5,F_S1)
+        jm      s1,BADARG
+        jz      s1,BADARG
+        s2      16
+        s2      s2-s1
+        jm      s2,BADARG
+        s2      1
+        s1      s1-s2
+        s1      s1+s1
+        s1      s1+s1
+        a3      s1
+        s3      (CUR)
+        s3      s3>3
+        s3      s3+s2
+        s4      (a3,OFT)
+        s4      s4\s3
+        jn      s4,BADARG
+        j       a7
+
+* FARGS: S2 = address in the caller's field, S3 = words, at most 256. a1 = absolute address,
+* a2 = words; returns through a7, or S0 = -1 if the words are not wholly inside the field.
+FARGS   s2      (a5,F_S3)
+FARGN   s1      (a5,F_S2)       ; entry with the number of words already in s2
+        jm      s1,BADARG
+        jm      s2,BADARG
+        s7      256
+        s7      s7-s2
+        jm      s7,BADARG
+        s3      (a5,2)
+        s4      (a5,3)
+        s5      s1+s3
+        s6      s5+s2
+        s7      s4-s6
+        jm      s7,BADARG
+        a1      s5
+        a2      s2
+        j       a7
+
+* call 11, close: S1 = handle
+SCLOSE  a6      HANDLE
+        r,a7    a6
+        s1      0
+        (a3,OFT) s1
+        j       OK
+
+* call 13, fwrite: S1 = handle, S2 = address, S3 = words. Writes at the position, as far as the
+* file's 256 words allow; S1 = words written.
+SFWRITE a6      HANDLE
+        r,a7    a6
+        a6      FARGS
+        r,a7    a6
+        s1      (a3,OFT+1)
+        a4      s1              ; the file's directory offset
+        s2      (a3,OFT+2)      ; position
+        s3      256
+        s3      s3-s2           ; room left
+        s4      a2
+        s5      s3-s4
+        jp      s5,FWGO
+        s4      s3
+FWGO    (a5,F_S1) s4
+        jz      s4,OK
+        a6      o'100
+        a6      a4*a6           ; 400 (octal) words for each file: directory offset times 100
+        a7      STORE
+        a6      a6+a7
+        a7      s2
+        a6      a6+a7           ; where the position is in the store
+        a2      s4
+        a7      1
+FWCOPY  s1      (a1)
+        (a6) s1
+        a1      a1+a7
+        a6      a6+a7
+        a2      a2-a7
+        jn      a2,FWCOPY
+        s2      s2+s4
+        (a3,OFT+2) s2           ; the new position
+        s3      (a4,FDIR+1)
+        s5      s3-s2
+        jp      s5,OK
+        (a4,FDIR+1) s2          ; the file has grown
+        j       OK
+
+* call 12, fread: S1 = handle, S2 = address, S3 = words. Reads from the position; S1 = words
+* read, zero at the end of the file.
+SFREAD  a6      HANDLE
+        r,a7    a6
+        a6      FARGS
+        r,a7    a6
+        s1      (a3,OFT+1)
+        a4      s1
+        s2      (a3,OFT+2)      ; position
+        s3      (a4,FDIR+1)
+        s3      s3-s2           ; words left in the file
+        jp      s3,FRMIN
+        s3      0
+FRMIN   s4      a2
+        s5      s3-s4
+        jp      s5,FRGO
+        s4      s3
+FRGO    (a5,F_S1) s4
+        jz      s4,OK
+        a6      o'100
+        a6      a4*a6
+        a7      STORE
+        a6      a6+a7
+        a7      s2
+        a6      a6+a7
+        a2      s4
+        a7      1
+FRCOPY  s1      (a6)
+        (a1) s1
+        a1      a1+a7
+        a6      a6+a7
+        a2      a2-a7
+        jn      a2,FRCOPY
+        s2      s2+s4
+        (a3,OFT+2) s2
+        j       OK
+
+* ---- three calls that let a program do what the kernel's own command loop did until stage 6:
+* list the images, list the files, and say whether processor B may be used. There are no users
+* and no privileges in this system, so any program may make them.
+* call 14 (octal), image: S1 = image number (1 to 32), S2 = address of five words. The image's
+* name and its four words of description are put there; S0 = -1 if there is no such image.
+SIMAGE  s1      (a5,F_S1)
+        jm      s1,BADARG
+        jz      s1,BADARG
+        s2      32
+        s2      s2-s1
+        jm      s2,BADARG
+        s2      1
+        s1      s1-s2
+        a3      s1
+        a4      8
+        a3      a3*a4
+        s7      (a3,DIR)
+        jz      s7,BADARG
+        s2      5
+        a6      FARGN
+        r,a7    a6
+        s1      (a3,DIR)
+        (a1) s1
+        s1      (a3,DIR+4)
+        (a1,1) s1
+        s1      (a3,DIR+5)
+        (a1,2) s1
+        s1      (a3,DIR+6)
+        (a1,3) s1
+        s1      (a3,DIR+7)
+        (a1,4) s1
+        j       OK
+
+* call 15, file: S1 = entry number in the file directory (1 to 16), S2 = address of two words.
+* The file's name and its length in words are put there; S0 = -1 if the entry is empty.
+SFINFO  s1      (a5,F_S1)
+        jm      s1,BADARG
+        jz      s1,BADARG
+        s2      16
+        s2      s2-s1
+        jm      s2,BADARG
+        s2      1
+        s1      s1-s2
+        s1      s1+s1
+        s1      s1+s1
+        a3      s1
+        s7      (a3,FDIR)
+        jz      s7,BADARG
+        s2      2
+        a6      FARGN
+        r,a7    a6
+        s1      (a3,FDIR)
+        (a1) s1
+        s1      (a3,FDIR+1)
+        (a1,1) s1
+        j       OK
+
+* call 16, processors: S1 = 1 or 2, the number of background processors the kernel may use
+SCPUS   s1      (a5,F_S1)
+        s2      1
+        s3      s1\s2
+        jz      s3,SCPUOK
+        s2      2
+        s3      s1\s2
+        jn      s3,BADARG
+SCPUOK  (NCPU) s1
+        j       OK
+
+* call 7, yield: the caller stays ready and the next ready process runs
+SYIELD  s1      0
+        (a5,F_S0) s1
+        j       SCHED
+
+* The address checks for write and read. S1 = address in the caller's field, S2 = words.
+* On return a1 = absolute address, a2 = words; jumps to BADARG if the text is not wholly
+* inside the caller's field or is longer than 64 words. Returns through a7.
+ARGS    s1      (a5,F_S1)
+        s2      (a5,F_S2)
+        jm      s1,BADARG
+        jm      s2,BADARG
+        s7      64
+        s7      s7-s2
+        jm      s7,BADARG
+        s3      (a5,2)          ; the caller's base
+        s4      (a5,3)          ; the caller's limit
+        s5      s1+s3           ; absolute start
+        s6      s5+s2           ; absolute end
+        s7      s4-s6
+        jm      s7,BADARG
+        a1      s5
+        a2      s2
+        j       a7
+BADARG  s1      -1              ; the call comes back with S0 = -1
+        s2      (CURF)
+        a5      s2
+        (a5,F_S0) s1
+        j       RESUME
+
+* call 1, write: S1 = address of text, S2 = number of words (8 characters each)
+SWRITE  a6      ARGS
+        r,a7    a6
+        jz      a2,OK
+        a6      PRINT
+        r,a7    a6
+        j       OK
+
+* call 4, read: S1 = address, S2 = room in words. One console entry of four characters is
+* placed, left justified, in the first word; S1 comes back as 1. While the console waits for
+* the operator nothing else runs (KERNEL-DESIGN.md, stage 3 as built).
+SREAD   a6      ARGS
+        r,a7    a6
+        jz      a2,BADARG
+        exit    4               ; foreground reads one console word into REQ
+        s1      (ME)
+        a3      s1
+        s1      (a3,B_REQ)
+        s1      s1<32
+        (a1) s1
+        s1      1
+        (a5,F_S1) s1
+        j       OK
+
+* call 3, time: the real-time clock comes back in S1
+STIME   s1      rt
+        (a5,F_S1) s1
+
+OK      s1      0               ; S0 = 0: the call succeeded
+        (a5,F_S0) s1
+        j       RESUME
+
+* ---- SCHED: the next ready process after the current one, in turn ----
+SCHED   s1      (CUR)
+        a1      s1
+        a2      16
+        a6      8
+        a7      1
+SNEXT   a1      a1+a6
+        s1      a1
+        s2      o'170
+        s1      s1&s2
+        a1      s1              ; sixteen entries, round and round
+        s2      (a1,PT)
+        s3      1
+        s2      s2\s3
+        jz      s2,SFOUND
+        a2      a2-a7
+        jn      a2,SNEXT
+* Nobody is ready. If no process is left at all and the other processor is not at work, this
+* processor stops the machine. Otherwise it has nothing to do and stops itself.
+        s1      (ME)
+        s2      BLOCKS
+        s2      s2-s1
+        a4      s2              ; the other processor's block
+        s1      (a4,B_ACT)
+        jn      s1,SIDLE
+        a1      0
+        a2      16
+SANY    s2      (a1,PT)
+        jn      s2,SIDLE
+        a1      a1+a6
+        a2      a2-a7
+        jn      a2,SANY
+        s1      -8
+        (CUR) s1
+        s1      0
+        (CURF) s1
+        j       KSTOP
+* The vectors and local memory still in this processor go to their frame first, because the
+* process they belong to may next run on the other processor.
+SIDLE   s1      (VLIVE)
+        jz      s1,SIDLE2
+        a4      s1
+        a6      VSAVE
+        r,a7    a6
+SIDLE2  s1      (ME)
+        a4      s1
+        s1      0
+        (a4,B_ACT) s1           ; not at work
+        (a4,B_CURF) s1
+        (a4,B_VLIVE) s1
+        s1      -8
+        (a4,B_CUR) s1
+        csm                     ; 007: release the lock
+        exit    6               ; the monitor leaves this processor stopped
+SFOUND  s1      a1
+        (CUR) s1
+        a2      o'200
+        a2      a1*a2
+        a3      FRAMES
+        a5      a2+a3
+        s1      a5
+        (CURF) s1
+
+* ---- the vector registers, VL, VM and local memory belong to the processor, not to a
+* program. They are moved only when the process about to run is not the one whose values
+* are in the processor. Until here the kernel has used no vector register and no local
+* memory, so they are still as the last process left them.
+        s1      (VLIVE)
+        s2      a5
+        s3      s1\s2
+        jz      s3,RESUME
+        jz      s1,VLOAD
+        a4      s1              ; a4 = the frame of the process they belong to
+        a6      VSAVE
+        r,a7    a6
+VLOAD   a1      0
+        vl      a1
+        a2      1
+        a3      64
+        s2      (a5,o'26)
+        jz      s2,VNEW
+        a6      o'1100
+        a1      a5+a6
+        a6      0
+        a7      4
+VLLM    v0      (a1,a2)         ; 070
+        [a6] v0                 ; 075: local memory words 0-377 restored, whatever was there
+        a1      a1+a3
+        a6      a6+a3
+        a7      a7-a2
+        jn      a7,VLLM
+        a6      o'100
+        a1      a5+a6
+        v0      (a1,a2)
+        a1      a1+a3
+        v1      (a1,a2)
+        a1      a1+a3
+        v2      (a1,a2)
+        a1      a1+a3
+        v3      (a1,a2)
+        a1      a1+a3
+        v4      (a1,a2)
+        a1      a1+a3
+        v5      (a1,a2)
+        a1      a1+a3
+        v6      (a1,a2)
+        a1      a1+a3
+        v7      (a1,a2)
+        s2      (a5,o'25)
+        vm      s2              ; 034
+        s2      (a5,o'24)
+        a1      s2
+        vl      a1              ; 036: last, after the vector moves that needed 64
+        j       VDONE
+* a process that has not run yet: zero vectors, zero mask, local memory 0-377 zero
+VNEW    s1      0
+        v0      s1&v1
+        v1      v0
+        v2      v0
+        v3      v0
+        v4      v0
+        v5      v0
+        v6      v0
+        v7      v0
+        a6      0
+        a7      4
+VNLM    [a6] v0
+        a6      a6+a3
+        a7      a7-a2
+        jn      a7,VNLM
+        vm      s1
+VDONE   s1      a5
+        (VLIVE) s1
+
+* back to the process: its package with a clean status, its registers, exit 3
+RESUME  s2      (CUR)
+        a3      s2
+        s2      4
+        (a3,PT) s2              ; running
+* If the operator has allowed two processors, the other one is not at work and a process is
+* ready, start it: kernel request 7. It will wait at the lock until this processor leaves.
+        s1      (NCPU)
+        s2      2
+        s1      s1\s2
+        jn      s1,RGO
+        s1      (ME)
+        s2      BLOCKS
+        s2      s2-s1
+        a4      s2              ; the other processor's block
+        s1      (a4,B_ACT)
+        jn      s1,RGO
+        a1      0
+        a2      16
+        a6      8
+        a7      1
+RSCAN   s2      (a1,PT)
+        s3      1
+        s2      s2\s3
+        jz      s2,RWAKE
+        a1      a1+a6
+        a2      a2-a7
+        jn      a2,RSCAN
+        j       RGO
+RWAKE   s1      1
+        (a4,B_ACT) s1
+        s1      3
+        (a4,B_WHY) s1
+        exit    7               ; the foreground starts the other processor on its kernel package
+RGO     s1      (CURF)
+        a5      s1
+        s1      (ME)
+        a4      s1
+        s1      (a5,1)
+        s1      s1>32
+        s1      s1<32           ; keep the high-water mark
+        s2      (USTAT)
+        s1      s1!s2
+        (a5,1) s1
+        (a4,B_UPKG+1) s1
+        s1      (a5)
+        (a4,B_UPKG) s1
+        s1      (a5,2)
+        (a4,B_UPKG+2) s1
+        s1      (a5,3)
+        (a4,B_UPKG+3) s1
+        s1      (CURF)          ; this processor's own three words back to its block
+        (a4,B_CURF) s1
+        s1      (CUR)
+        (a4,B_CUR) s1
+        s1      (VLIVE)
+        (a4,B_VLIVE) s1
+        a1      0
+        a2      16
+        a6      1
+RCOPY   a3      a5+a1
+        s2      (a3,4)
+        (a1,SAVA) s2
+        a1      a1+a6
+        a2      a2-a6
+        jn      a2,RCOPY
+        s0      (SAVA)
+        a0      s0
+        s0      (SAVA+1)
+        a1      s0
+        s0      (SAVA+2)
+        a2      s0
+        s0      (SAVA+3)
+        a3      s0
+        s0      (SAVA+4)
+        a4      s0
+        s0      (SAVA+5)
+        a5      s0
+        s0      (SAVA+6)
+        a6      s0
+        s0      (SAVA+7)
+        a7      s0
+        s0      (SAVS)
+        s1      (SAVS+1)
+        s2      (SAVS+2)
+        s3      (SAVS+3)
+        s4      (SAVS+4)
+        s5      (SAVS+5)
+        s6      (SAVS+6)
+        s7      (SAVS+7)
+        csm                     ; 007: release the lock. Nothing shared is touched after this
+        exit    3               ; the foreground loads the package at UPKG
+
+* PRINT: a1 = word address of text, a2 = words; returns through a7. Uses s1, a3.
+PRINT   s1      (ME)
+        a3      s1
+        s1      (a1)
+        (a3,B_REQ) s1
+        exit    2               ; foreground prints the 8 characters at REQ
+        a3      1
+        a1      a1+a3
+        a2      a2-a3
+        jn      a2,PRINT
+        j       a7
+
+* VSAVE: the vector registers, VL, VM and local memory words 0-377 of this processor into the
+* frame at a4. Returns through a7. Uses a1, a2, a3, a6, s2.
+VSAVE   a1      vl              ; 025: VL
+        s2      a1
+        (a4,o'24) s2
+        s2      vm              ; 114: VM
+        (a4,o'25) s2
+        a1      0
+        vl      a1              ; 64 elements (a vector length of zero is 64, HR-2000 p. 2-7)
+        a2      1               ; stride
+        a3      64
+        a6      o'100
+        a1      a4+a6
+        (a1,a2) v0              ; 071: eight vector stores to common memory
+        a1      a1+a3
+        (a1,a2) v1
+        a1      a1+a3
+        (a1,a2) v2
+        a1      a1+a3
+        (a1,a2) v3
+        a1      a1+a3
+        (a1,a2) v4
+        a1      a1+a3
+        (a1,a2) v5
+        a1      a1+a3
+        (a1,a2) v6
+        a1      a1+a3
+        (a1,a2) v7
+        a6      0               ; local memory words 0-377, through V0
+        a1      a1+a3
+        v0      [a6]            ; 074
+        (a1,a2) v0
+        a6      a6+a3
+        a1      a1+a3
+        v0      [a6]
+        (a1,a2) v0
+        a6      a6+a3
+        a1      a1+a3
+        v0      [a6]
+        (a1,a2) v0
+        a6      a6+a3
+        a1      a1+a3
+        v0      [a6]
+        (a1,a2) v0
+        s2      1
+        (a4,o'26) s2            ; this frame now holds vectors and local memory
+        j       a7

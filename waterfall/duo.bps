@@ -1,0 +1,31 @@
+* DUO: starts two TALLYs and waits for both.
+* ORIGINAL demonstration program for the WATERFALL kernel, written in 2026. Not Cray software.
+        j       START
+M1      textz   '\r\nDUO: starting two TALLYs, 300 system calls each.\r\n'
+E_M1    =       *W
+M2      textz   'DUO: both have ended.\r\n'
+E_M2    =       *W
+FAIL    textz   'DUO: FAIL, a call did not do what was expected.\r\n'
+E_FAIL  =       *W
+START   s1      M1
+        s2      E_M1-M1
+        exit    1               ; call 1: write
+        s1      13              ; image 13 is TALLY
+        exit    5               ; call 5: spawn
+        jn      s0,BAD
+        s1      13
+        exit    5
+        jn      s0,BAD
+        exit    6               ; call 6: wait
+        jn      s0,BAD
+        exit    6
+        jn      s0,BAD
+        s1      M2
+        s2      E_M2-M2
+        exit    1
+        s1      0
+        exit    2               ; call 2: end
+BAD     s1      FAIL
+        s2      E_FAIL-FAIL
+        exit    1
+        err

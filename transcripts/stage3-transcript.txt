@@ -1,0 +1,45 @@
+
+WATERFALL foreground monitor: memory loaded, starting CPU A
+
+WATERFALL kernel on CRAY-2 background processor A
+Original software for this exhibit. Not Cray Research software.
+SHELL: the command interpreter, an ordinary program. Type HELP.
+
+> RUN8
+
+PAIR: starting SPIN and PING as two processes.
+PING: registers, vector, mask and local memory intact. I yield.
+PING: registers, vector, mask and local memory intact. I yield.
+PING: registers, vector, mask and local memory intact. I yield.
+PING: registers, vector, mask and local memory intact. I yield.
+PING: registers, vector, mask and local memory intact. I yield.
+PAIR: process  4 ended with status 3
+SPIN: 40 rounds of checks without one system call. My registers,
+vector, mask and local memory were intact every time.
+PAIR: process  3 ended with status 7
+PAIR: both have ended.
+
+SHELL: program ended.
+
+> RUN9
+
+HOG: now writing local memory word 1000 (octal), beyond the
+400 words this kernel keeps for a program...
+
+KERNEL: local memory allowance exceeded. The program wrote local
+memory above word 377 (octal), which this kernel does not keep
+for it. Local memory cleared. Program removed.
+
+SHELL: that program did not end by itself.
+
+> HALT
+SHELL: ending.
+
+KERNEL: no process is left. Stopping the machine.
+
+WATERFALL foreground monitor: stopped
+
+---
+deadstart image 1233 bytes; 4363 words loaded into common memory
+clock periods 746709; foreground instructions 140597; background instructions 60027
+session ended by the monitor

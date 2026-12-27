@@ -1,0 +1,86 @@
+* DOT: squares and a dot product by the vector and floating-point units.
+* ORIGINAL demonstration program for the WATERFALL kernel, written in 2026. Not Cray software.
+* It makes the integers 1 to 8 as a vector (compressed iota, 176), converts them to floating
+* point (175), squares them with one vector floating multiply (155), converts back (174), keeps
+* both forms in Local Memory (075), then adds the eight floating squares one at a time (120):
+* the dot product of the vector with itself. The nine numbers are printed in decimal.
+        j       START
+LINE    res     1
+HEAD    textz   '\r\nDOT: 1 to 8 squared in one vector floating multiply,\r\n'
+        textz   'then their sum, the dot product:\r\n'
+E_HEAD  =       *W
+START   s1      HEAD
+        s2      E_HEAD-HEAD
+        exit    1               ; call 1: write the heading
+        a1      8
+        vl      a1              ; vector length 8
+        s1      -1
+        s1      s1<56           ; mask: one bits for elements 0 to 7
+        s2      1               ; stride 1
+        v1      ci,s1&s2        ; 0 1 2 ... 7
+        v2      s2+v1           ; 1 2 3 ... 8, integers
+        v3      flt,v2          ; the same in floating point
+        v4      v3*fv3          ; eight floating products at once
+        v5      fix,v4          ; the squares as integers
+        a2      0
+        [a2] v4                 ; Local Memory 0-7: the floating squares
+        a3      16
+        [a3] v5                 ; Local Memory 16-23: the integer squares
+        s3      0               ; floating zero is a word of all zeros
+        a5      8
+SUM     s4      [a2]
+        s3      s3+fs4          ; floating sum
+        a6      1
+        a2      a2+a6
+        a7      a2-a5
+        jm      a7,SUM
+        s3      fix,s3
+        a4      24
+        [a4] s3                 ; Local Memory 24: the sum
+        a1      16              ; print Local Memory 16 to 24
+NEXT    a2      [a1]
+        a0      0               ; a zero: there is no register copy
+        a3      0               ; hundreds
+        a6      100
+HUND    a5      a2-a6
+        jm      a5,HDONE
+        a2      a5+a0
+        a7      1
+        a3      a3+a7
+        j       HUND
+HDONE   a4      0               ; tens
+        a6      10
+TENS    a5      a2-a6
+        jm      a5,TDONE
+        a2      a5+a0
+        a7      1
+        a4      a4+a7
+        j       TENS
+TDONE   s2      o'60            ; ASCII zero
+        s1      a3
+        s1      s1+s2
+        s1      s1<8
+        s3      a4
+        s3      s3+s2
+        s1      s1!s3
+        s1      s1<8
+        s3      a2
+        s3      s3+s2
+        s1      s1!s3
+        s1      s1<8
+        s3      13
+        s1      s1!s3
+        s1      s1<8
+        s3      10
+        s1      s1!s3
+        s1      s1<24           ; three digits, CR, LF and three zero characters
+        (LINE) s1
+        s1      LINE
+        s2      1
+        exit    1               ; call 1: write. The A, S and V registers come back, except S0
+        a7      1
+        a1      a1+a7
+        a6      25
+        a5      a1-a6
+        jm      a5,NEXT
+        exit    2               ; call 2: end

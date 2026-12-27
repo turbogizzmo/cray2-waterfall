@@ -1,0 +1,304 @@
+* SHELL: the command interpreter of WATERFALL, as an ordinary program.
+* ORIGINAL software written in 2026. Not Cray Research software, and not a
+* copy or an imitation of any Cray or UNICOS command interpreter: the commands are our own.
+* Until stage 6 these commands were a loop inside the kernel. Now the kernel starts this image
+* as the first process, and it does everything through system calls, under its own base and
+* limit like any other program:
+*   1 write, 4 read, 3 time, 5 spawn, 6 wait, 2 end,
+*   14 (octal) image, 15 file, 16 processors.
+* A console entry is four characters (the foreground monitor's convention).
+        j       START
+CMDW    res     1               ; the command as read
+BUF     res     5               ; what calls 14 and 15 put here
+OB      res     2               ; characters being made up
+N       res     1               ; a counter kept across calls
+FOUND   res     1
+C_HELP  con     c4('HELP')
+C_LIST  con     c4('LIST')
+C_RUN0  con     c4('RUN0')
+C_TIME  con     c4('TIME')
+C_HALT  con     c4('HALT')
+C_TWO   con     c4('DUAL')
+C_FILE  con     c4('FILE')
+C_ONE   con     c4('SOLO')
+HELLO   textz   'SHELL: the command interpreter, an ordinary program. Type HELP.\r\n'
+E_HELLO =       *W
+PROMPT  textz   '\r\n> '
+HELP    textz   'HELP  this list\r\n'
+        textz   'LIST  the program images in memory\r\n'
+        textz   'RUN1 to RUN9  load an image into its own field and run it\r\n'
+        textz   'RUNA to RUNW  the same for images 10 to 32\r\n'
+        textz   'FILE  the files in the memory-resident file store\r\n'
+        textz   'TIME  the real-time clock, in clock periods (octal)\r\n'
+        textz   'DUAL  let background processor B share the work; SOLO  stop that\r\n'
+        textz   'HALT  end this program; the kernel stops when no program is left\r\n'
+E_HELP  =       *W
+TWOMSG  textz   'SHELL: the kernel will let background processor B share the work\r\n'
+        textz   'when more than one process is ready. One semaphore flag lets only\r\n'
+        textz   'one of the two into the kernel at a time.\r\n'
+E_TWO   =       *W
+ONEMSG  textz   'SHELL: one background processor from now on.\r\n'
+E_ONE   =       *W
+FHEAD   textz   'Memory-resident file store. This is not a disk: the files are words\r\n'
+        textz   'of common memory kept by the kernel, 256 words each at most, and\r\n'
+        textz   'they are gone at the next deadstart.\r\n'
+E_FHEAD =       *W
+FWORDS  textz   ' words\r\n'
+FNONE   textz   '(no files)\r\n'
+E_FNONE =       *W
+WHAT    textz   '?\r\n'
+NOPROG  textz   'SHELL: no such image.\r\n'
+E_NOPR  =       *W
+ENDED   textz   '\r\nSHELL: program ended.\r\n'
+E_ENDED =       *W
+GONE    textz   '\r\nSHELL: that program did not end by itself.\r\n'
+E_GONE  =       *W
+BYE     textz   'SHELL: ending.\r\n'
+E_BYE   =       *W
+CRLF    textz   '\r\n'
+
+START   s1      HELLO
+        s2      E_HELLO-HELLO
+        exit    1
+LOOP    s1      PROMPT
+        s2      1
+        exit    1
+        s1      CMDW
+        s2      1
+        exit    4               ; call 4: one console entry
+        jn      s0,LOOP
+        s1      (CMDW)
+        s1      s1>32           ; the four characters, at the low end
+        s2      (C_HELP)
+        s3      s1\s2
+        jz      s3,DOHELP
+        s2      (C_LIST)
+        s3      s1\s2
+        jz      s3,DOLIST
+        s2      (C_TIME)
+        s3      s1\s2
+        jz      s3,DOTIME
+        s2      (C_HALT)
+        s3      s1\s2
+        jz      s3,DOHALT
+        s2      (C_TWO)
+        s3      s1\s2
+        jz      s3,DOTWO
+        s2      (C_ONE)
+        s3      s1\s2
+        jz      s3,DOONE
+        s2      (C_FILE)
+        s3      s1\s2
+        jz      s3,DOFILE
+        s2      (C_RUN0)
+        s3      s1-s2           ; RUNn: n
+        jm      s3,DOWHAT
+        jz      s3,DOWHAT
+        s2      9
+        s2      s2-s3
+        jp      s2,RUNIT
+        s2      7               ; RUNA to RUNW: the letter A is 17 above the digit 0
+        s3      s3-s2
+        s2      10
+        s2      s3-s2
+        jm      s2,DOWHAT
+        s2      32
+        s2      s2-s3
+        jm      s2,DOWHAT
+* RUN: spawn the image, wait for it, say that it ended
+RUNIT   s1      s3
+        exit    5               ; call 5: spawn
+        jn      s0,NOIMG
+        exit    6               ; call 6: wait for the child to end; S2 = its status
+        jm      s2,RGONE        ; -1: the kernel removed it, and has said why
+        s1      ENDED
+        s2      E_ENDED-ENDED
+        exit    1
+        j       LOOP
+RGONE   s1      GONE
+        s2      E_GONE-GONE
+        exit    1
+        j       LOOP
+NOIMG   s1      NOPROG
+        s2      E_NOPR-NOPROG
+        exit    1
+        j       LOOP
+DOWHAT  s1      WHAT
+        s2      1
+        exit    1
+        j       LOOP
+DOHELP  s1      HELP
+        s2      E_HELP-HELP
+        exit    1
+        j       LOOP
+DOHALT  s1      BYE
+        s2      E_BYE-BYE
+        exit    1
+        s1      0
+        exit    2               ; call 2: end
+DOTWO   s1      2
+        exit    o'16            ; call 16: the kernel may use two processors
+        s1      TWOMSG
+        s2      E_TWO-TWOMSG
+        exit    1
+        j       LOOP
+DOONE   s1      1
+        exit    o'16
+        s1      ONEMSG
+        s2      E_ONE-ONEMSG
+        exit    1
+        j       LOOP
+
+* LIST: ask the kernel about each image number in turn
+DOLIST  s1      1
+        (N) s1
+LNEXT   s1      (N)
+        s2      BUF
+        exit    o'14            ; call 14: name and description of image N
+        jn      s0,LSKIP
+        s1      (N)             ; the number, as two characters and a space
+        s3      0
+        s2      10
+        s4      1
+LTENS   s5      s1-s2
+        jm      s5,LTD
+        s1      s5
+        s3      s3+s4
+        j       LTENS
+LTD     s2      o'40            ; a space for no tens
+        jz      s3,LONE
+        s2      o'60
+        s2      s3+s2
+LONE    s3      s2
+        s2      o'60
+        s1      s1+s2
+        s3      s3<8
+        s1      s1!s3
+        s1      s1<8
+        s2      o'40
+        s1      s1!s2
+        s1      s1<40
+        (OB) s1
+        s1      o'40
+        s1      s1<56           ; a space, after the name
+        (OB+1) s1
+        s1      OB
+        s2      1
+        exit    1
+        s1      BUF             ; the name
+        s2      1
+        exit    1
+        s1      OB+1
+        s2      1
+        exit    1
+        s1      BUF+1           ; the description
+        s2      4
+        exit    1
+        s1      CRLF
+        s2      1
+        exit    1
+LSKIP   s1      (N)
+        s2      1
+        s1      s1+s2
+        (N) s1
+        s2      33
+        s2      s1-s2
+        jm      s2,LNEXT
+        j       LOOP
+
+* TIME: the real-time clock as sixteen octal digits
+DOTIME  exit    3               ; call 3: time, in S1
+        s1      s1<16           ; keep the low 48 bits, top digit first
+        a3      3
+        a4      0               ; word index
+        a6      1
+TWORD   a5      8               ; digits left in this word
+        s4      0
+TDIG    s5      0
+        s5      s5,s1<a3        ; next 3 bits into s5
+        s1      s1<3
+        s6      o'60
+        s5      s5+s6
+        s4      s4<8
+        s4      s4!s5
+        a5      a5-a6
+        jn      a5,TDIG
+        (a4,OB) s4
+        a4      a4+a6
+        a5      2
+        a5      a5-a4
+        jn      a5,TWORD
+        s1      OB
+        s2      2
+        exit    1
+        s1      CRLF
+        s2      1
+        exit    1
+        j       LOOP
+
+* FILE: what is in the file store, under a heading that says what the store is
+DOFILE  s1      FHEAD
+        s2      E_FHEAD-FHEAD
+        exit    1
+        s1      0
+        (FOUND) s1
+        s1      1
+        (N) s1
+FNEXT   s1      (N)
+        s2      BUF
+        exit    o'15            ; call 15: name and length of file entry N
+        jn      s0,FSKIP
+        s1      1
+        (FOUND) s1
+        s1      BUF             ; the name
+        s2      1
+        exit    1
+        s2      (BUF+1)         ; the length, as a space and three decimal digits
+        s6      1
+        s3      0
+        s4      100
+FH      s5      s2-s4
+        jm      s5,FHD
+        s2      s5
+        s3      s3+s6
+        j       FH
+FHD     s1      o'40
+        s1      s1<8
+        s4      o'60
+        s3      s3+s4
+        s1      s1!s3
+        s3      0
+        s4      10
+FT      s5      s2-s4
+        jm      s5,FTD
+        s2      s5
+        s3      s3+s6
+        j       FT
+FTD     s4      o'60
+        s3      s3+s4
+        s1      s1<8
+        s1      s1!s3
+        s2      s2+s4
+        s1      s1<8
+        s1      s1!s2
+        s1      s1<32
+        (OB) s1
+        s1      OB
+        s2      1
+        exit    1
+        s1      FWORDS
+        s2      1
+        exit    1
+FSKIP   s1      (N)
+        s2      1
+        s1      s1+s2
+        (N) s1
+        s2      17
+        s2      s1-s2
+        jm      s2,FNEXT
+        s1      (FOUND)
+        jn      s1,LOOP
+        s1      FNONE
+        s2      E_FNONE-FNONE
+        exit    1
+        j       LOOP

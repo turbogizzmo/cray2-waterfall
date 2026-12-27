@@ -1,0 +1,75 @@
+opcode	mnemonic	operand	clocks	description	page	drawing
+000	J	data_15	9	Branch always, immediate address	4	C0001C0125
+001	JB		9	Branch always, address in reg. B	4	C0001C0125
+002	JCR	data_15	4-9	Branch if console ready	4	C0001C0125
+003	JCNR	data_15	4-9	Banch if console not ready	4	C0001C0125
+004	JZ	data_15	4-9	Branch if B is zero	4	C0001C0125
+005	JN	data_15	4-9	Branch if B is nonzero	4	C0001C0125
+006	JP	data_15	4-9	Branch if B is positive	4	C0001C0125
+007	JM	data_15	4-9	Branch if B is negative	4	C0001C0125
+010	JC0B	data_15	4-9	Branch on channel zero busy	4	C0001C0125
+011	JC1B	data_15	4-9	Branch on channel one busy	4	C0001C0125
+012	JC2B	data_15	4-9	Branch on channel two busy	4	C0001C0125
+013	JC3B	data_15	4-9	Branch on channel three busy	4	C0001C0125
+014	JC0I	data_15	4-9	Branch on channel zero idle	4	C0001C0125
+015	JC1I	data_15	4-9	Branch on channel one idle	4	C0001C0125
+016	JC2I	data_15	4-9	Branch on channel two idle	4	C0001C0125
+017	JC3I	data_15	4-9	Branch on channel three idle	4	C0001C0125
+020	LUA	data_16	4	Enter upper A with 16 bit constant	4	C0001C0125
+021	LLA	data_16	4	Enter lower A with 16 bit constant	4	C0001C0125
+022	LA32	data_32	6	Enter A with 32 bit constant	4	C0001C0125
+023	LA32	data_32	6	Enter A with 32 bit constant	4	C0001C0125
+024	LAC0		2	Enter A with channel zero data	4	C0001C0125
+025	LAC1		2	Enter A with channel one data	4	C0001C0125
+026	LAC2		2	Enter A with channel two data	4	C0001C0125
+027	LAC3		2	Enter A with channel three data	4	C0001C0125
+030	LUB	data_16	4	Enter upper B with 16 bit data	4	C0001C0125
+031	LLB	data_16	4	Enter lower B with 16 bit data	4	C0001C0125
+032	LB32	data_32	6	Enter B with 32 bit data	4	C0001C0125
+033	LB32	data_32	6	Enter B with 32 bit data	4	C0001C0125
+034	LBC0		2	Enter B with channel zero data	4	C0001C0125
+035	LBC1		2	Enter B with channel one data	4	C0001C0125
+036	LBC2		2	Enter B with channel two data	4	C0001C0125
+037	LBC3		2	Enter B with channel three data	4	C0001C0125
+040	ADD		3	Add A to B	4	C0001C0125
+041	SUB		3	Subtract A from B	4	C0001C0125
+042			3	Pass	4	C0001C0125
+043			3	Pass	4	C0001C0125
+044	AND		3	Logical product A to B	5	C0001C0126
+045	XOR		3	Logical difference A to B	5	C0001C0126
+046	IOR		3	Logical sum A to B	5	C0001C0126
+047	SWP		3	Swap A and B	5	C0001C0126
+050	TF0		5	Transmit function A and parameter B on channel zero	5	C0001C0126
+051	TF1		5	Transmit function A and parameter B on channel one	5	C0001C0126
+052	TF2		5	Transmit function A and parameter B on channel two	5	C0001C0126
+053	TF3		5	Transmit function A and parameter B on channel three	5	C0001C0126
+054	GC0		5	General call for interrupts on channel zero	5	C0001C0126
+055	GC1		5	General call for interrupts on channel one	5	C0001C0126
+056	GC2		5	General call for interrupts on channel two	5	C0001C0126
+057	GC3		5	General call for interrupts on channel three	5	C0001C0126
+060	LACN		2	Enter A from Console Register	5	C0001C0126
+061	SACN		2	Store A into Console Register	5	C0001C0126
+062	LACL		2	Enter A from Real Time Clock	5	C0001C0126
+063			2	Pass	5	C0001C0126
+064	LAA		8	Enter A from local memory, address in reg. A	5	C0001C0126
+065	SAA		8	Store A into local memory, address in reg. A	5	C0001C0126
+066	LAB		8	Enter A from local memory, address in reg. B	5	C0001C0126
+067	SAB		8	Store A into local memory, address in reg. B	5	C0001C0126
+070	LBCN		2	Enter B from Console Register	5	C0001C0126
+071	SBCN		2	Store B into Console Register	5	C0001C0126
+072	LBCL		2	Enter B from Real Time Clock	5	C0001C0126
+073			2	Pass	5	C0001C0126
+074	LBA		8	Enter B from local memory, address in reg. A	5	C0001C0126
+075	SBA		8	Store B into local memory, address in reg. A	5	C0001C0126
+076	LBB		8	Enter B from local memory, address in reg. B	5	C0001C0126
+077	SBB		8	Store B into local memory, address in reg. B	5	C0001C0126
+100-137	SR	data_5	3	Shift B right	6	C0001C0127
+140-177	SL	data_5	3	Shift B left	6	C0001C0127
+200-217	LA4	data_4	2	Enter A with 4 bit constant	6	C0001C0127
+220-237	LA12	data_12	4	Enter A with 12 bit constant	6	C0001C0127
+240-257	LAM	data_12	6	Enter A from local memory, immediate address	6	C0001C0127
+260-277	SAM	data_12	6	Store A into local memory, immediate address	6	C0001C0127
+300-317	LB4	data_4	2	Enter B with 4 bit constant	6	C0001C0127
+320-337	LB12	data_12	4	Enter B with 12 bit constant	6	C0001C0127
+340-357	LBM	data_12	6	Enter B from local memory, immediate address	6	C0001C0127
+360-377	SBM	data_12	6	Store B into local memory, immediate address	6	C0001C0127

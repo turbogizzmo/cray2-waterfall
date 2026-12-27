@@ -1,0 +1,59 @@
+* PROBE: checks what the three calls added in stage 6 refuse.
+* ORIGINAL demonstration program for the WATERFALL kernel, written in 2026. Not Cray software.
+* Calls 14 (octal) image, 15 file, 16 processors.
+        j       START
+BUF     res     5
+MSG     textz   '\r\nPROBE: image 1 is named '
+E_MSG   =       *W
+OKMSG   textz   '\r\nPROBE: image numbers 0 and 33, an empty image entry, an empty file\r\n'
+        textz   'entry, an address outside my field and a count of three processors\r\n'
+        textz   'were all refused.\r\n'
+E_OK    =       *W
+FAIL    textz   '\r\nPROBE: FAIL, a call did not do what was expected.\r\n'
+E_FAIL  =       *W
+START   s1      1
+        s2      BUF
+        exit    o'14            ; image 1: its name comes back
+        jn      s0,BAD
+        s1      MSG
+        s2      E_MSG-MSG
+        exit    1
+        s1      BUF
+        s2      1
+        exit    1
+        s1      0
+        s2      BUF
+        exit    o'14
+        jz      s0,BAD
+        s1      33
+        s2      BUF
+        exit    o'14
+        jz      s0,BAD
+        s1      32              ; the last entry of the image directory is empty
+        s2      BUF
+        exit    o'14
+        jz      s0,BAD
+        s1      1
+        s2      o'7777777       ; outside this field
+        exit    o'14
+        jz      s0,BAD
+        s1      16              ; the last entry of the file directory is empty
+        s2      BUF
+        exit    o'15
+        jz      s0,BAD
+        s1      0
+        s2      BUF
+        exit    o'15
+        jz      s0,BAD
+        s1      3
+        exit    o'16
+        jz      s0,BAD
+        s1      OKMSG
+        s2      E_OK-OKMSG
+        exit    1
+        s1      0
+        exit    2
+BAD     s1      FAIL
+        s2      E_FAIL-FAIL
+        exit    1
+        err

@@ -1,0 +1,58 @@
+
+WATERFALL foreground monitor: memory loaded, starting CPU A
+
+WATERFALL kernel on CRAY-2 background processor A
+Original software for this exhibit. Not Cray Research software.
+SHELL: the command interpreter, an ordinary program. Type HELP.
+
+> DUAL
+SHELL: the kernel will let background processor B share the work
+when more than one process is ready. One semaphore flag lets only
+one of the two into the kernel at a time.
+
+> RUNC
+
+KERNEL: background processor B started.
+
+DUO: starting two TALLYs, 300 system calls each.
+TALLY: 300 calls made.
+TALLY: 300 calls made.
+DUO: both have ended.
+
+SHELL: program ended.
+
+> RUNE
+
+TRIO: starting PING, PING and SPIN.
+PING: registers, vector, mask and local memory intact. I yield.
+PING: registers, vector, mask and local memory intact. I yield.
+PING: registers, vector, mask and local memory intact. I yield.
+PING: registers, vector, mask and local memory intact. I yield.
+PING: registers, vector, mask and local memory intact. I yield.
+PING: registers, vector, mask and local memory intact. I yield.
+PING: registers, vector, mask and local memory intact. I yield.
+PING: registers, vector, mask and local memory intact. I yield.
+PING: registers, vector, mask and local memory intact. I yield.
+PING: registers, vector, mask and local memory intact. I yield.
+SPIN: 40 rounds of checks without one system call. My registers,
+vector, mask and local memory were intact every time.
+TRIO: one TALLY more.
+TALLY: 300 calls made.
+TRIO: all have ended, and what I kept is as I left it.
+
+SHELL: program ended.
+
+> SOLO
+SHELL: one background processor from now on.
+
+> HALT
+SHELL: ending.
+
+KERNEL: no process is left. Stopping the machine.
+
+WATERFALL foreground monitor: stopped
+
+---
+deadstart image 1233 bytes; 4363 words loaded into common memory
+clock periods 1615527; foreground instructions 294378; background instructions 170629
+session ended by the monitor

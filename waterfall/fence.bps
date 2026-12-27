@@ -1,0 +1,11 @@
+* FENCE: reads a word outside its own field. ORIGINAL demonstration program, not Cray software.
+* HR-2000 2.1.4: the reference is tested against the base and limit addresses; the read
+* returns zero and a range error is flagged in the status register.
+        s1      MSG
+        s2      E_MSG-MSG
+        exit    1               ; call 1: write
+        s3      (o'7777777)     ; far outside this program's field
+        exit    2               ; never reached
+MSG     textz   '\r\nFENCE: now reading common memory word 7777777 (octal),\r\n'
+        textz   'which is not mine...\r\n'
+E_MSG   =       *W

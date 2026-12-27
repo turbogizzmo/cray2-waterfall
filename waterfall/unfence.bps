@@ -1,0 +1,15 @@
+* UNFENCE: switches off its own range test, then reads outside its field. ORIGINAL
+* demonstration program, not Cray software.
+* Instruction 035xx0 clears status bit 2^22, and any program may execute it (HR-2000 p. 3-19:
+* there are no privileged instructions). The read still gives zero (HR-2000 p. 2-5), and the
+* interrupt bit 2^16, which only the foreground can load, still stops the processor (as we read
+* the drawing on ea_backroundport p. 12; see READING-NOTES.md part B item 2).
+        s1      MSG
+        s2      E_MSG-MSG
+        exit    1               ; call 1: write
+        dri                     ; 035xx0: disable halt on memory field range error
+        s3      (o'7777777)     ; far outside this program's field
+        exit    2               ; never reached
+MSG     textz   '\r\nUNFENCE: I have switched off my range test (instruction 035)\r\n'
+        textz   'and now read common memory word 7777777 (octal)...\r\n'
+E_MSG   =       *W

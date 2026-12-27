@@ -1,0 +1,21 @@
+node	function	parcel0	parcel1	data_word	response	description	source
+EA	10	010000	interrupt address	0	immediate; then a data sequence of 16 parcels (4 words: P, S with high-water mark, B, L) from a transmitting node	Load P,S,B,L Registers	ea_backroundport p.2 C0001C0403; p.3 C0001C0406; p.4 C0006S0504
+EA	11	011000	0	0	delayed until after a data sequence of 8 parcels (2 words: P, S) to a receiving node	Store P,S Registers	same
+EA	12	012000	interrupt address	0	delayed until after the background clears the idle flag in the status register	Restart	ea_backroundport p.2, p.3
+EA	13	013000	0	0	delayed until after the background sets the idle flag in the status register	Interrupt	ea_backroundport p.2, p.3
+EA	14	014000	0	0	immediate: P register 2^31-2^16, 2^15-2^0	Read P register	ea_backroundport p.2, p.3
+EA	15	015000	0	0	immediate: Status reg. 2^31-2^16, 2^15-2^0 (p.2 prints "Read S register")	Read S register	ea_backroundport p.2, p.3
+EA	16	016000	0	P register 2^31-2^0	immediate	Enter P register	ea_backroundport p.2, p.3
+EA	17	017000	0	S register 2^31-2^0	immediate	Enter S register	ea_backroundport p.2, p.3
+EB	20	020000	refresh length 2^9-2^0	C.M.A. 2^31-2^0 (note 1)	delayed until after refresh function is complete	Common Memory Refresh	eb_cmport p.4 C0001C0408; p.5 C0001C0407
+EB	21	02100X (note 2)	interrupt address 2^15-2^0	0	immediate	Enter Interrupt Address and status	same
+EB	22	022000	transfer length 2^9-2^0 (note 3)	C.M.A. 2^31-2^0	delayed until after data is read and transferred to a node	Read n words from designated address	same
+EB	23	023000	transfer length 2^9-2^0 (note 3)	C.M.A. 2^31-2^0	immediate	Write n words into designated address	same
+EB	24	024000	0	0	immediate: 0, Status Register	Read common memory port status register data	same
+EB	25	025000	0	0	immediate: C.M. erroring addr. 2^31-2^16, 2^15-2^0	Read common memory error address	same
+EB	26	026000	0	C.M.A. 2^31-2^0	delayed until after data is read from C.M.	Read single word to foreground access register from common memory	same
+EB	27	027000	0	C.M.A. 2^31-2^0	delayed until data is written into C.M.	Write single word from foreground access register to common memory	same
+EB	30	030000	0	0	immediate: Upper Access Reg. 2^63-2^48, 2^47-2^32	Transmit high-order 32 bits from foreground access register	same
+EB	31	031000	0	0	immediate: Lower Access Reg. 2^31-2^16, 2^15-2^0	Transmit low-order 32 bits from foreground access register	same
+EB	32	032000	0	Data 2^63-2^32	immediate	Load high-order 32 bits into foreground access register	same
+EB	33	033000	0	Data 2^31-2^0	immediate	Load low-order 32 bits into foreground access register	same

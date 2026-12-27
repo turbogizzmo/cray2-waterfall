@@ -1,0 +1,60 @@
+machine	notation	description (as printed)	HR-2000 page (section 3; section 2 where the arithmetic is described)
+030xxk	vm vk,z	Set vm from zero elements of (vk)	3-17
+031xxk	vm vk,n	Set vm from nonzero elements of (vk)	3-17
+032xxk	vm vk,p	Set vm from positive elements of (vk)	3-17
+033xxk	vm vk,m	Set vm from negative elements of (vk)	3-17
+034xjx	vm sj	Copy (sj) to vm	3-18
+036xxk	vl ak	Copy (ak) to vl	3-20
+037xxk		Executes the same as 036xxk	3-20
+070ijk	vi (aj,ak)	Read from Common Memory location (aj) incremented by (ak) to vi	3-42
+071ijk	(aj,ak) vi	Write (vi) to Common Memory location (aj) incremented by (ak)	3-43
+072ijk	vi (ak,vj)	Gather from Common Memory locations (ak)+(vj) to vi	3-44
+073ijk	(ak,vj) vi	Scatter (vi) to Common Memory locations (ak)+(vj)	3-45
+074ixk	vi [ak]	Read from Local Memory location (ak) to vi	3-46
+075ixk	[ak] vi	Write (vi) to Local Memory location (ak)	3-47
+114ixx	si vm	Transmit (vm) to si	3-54
+120ijk	si sj+fsk	Floating-point sum of (sj) and (sk) to si	3-57; 2-13
+121ijk	si sj-fsk	Floating-point difference of (sj) and (sk) to si	3-57; 2-13
+122ixk	si fix,sk	Convert (sk) from floating-point to integer and enter into si	3-58; 2-14
+123ixk	si flt,sk	Convert (sk) from integer to floating-point and enter into si	3-58; 2-14
+124ijk	si sj*fsk	Floating-point product of (sj) and (sk) to si	3-59; 2-14 to 2-16
+125ijk		Executes same as 124ijk	3-59
+126ijk	si sj*isk	Reciprocal iteration of 2-(sj)*(sk) to si	3-60; 2-17, 2-18
+127ijk	si sj*qsk	Reciprocal square root iteration of [3-(sj)*(sk)]/2 to si	3-60; 2-19, 2-20
+132ijx	si /hsj	Floating-point reciprocal approximation of (sj) to si	3-62; 2-16
+133ijx	si *qsj	Floating-point reciprocal square root approximation of (sj) to si	3-62; 2-17, 2-19
+134xxx-137xxx		Pass	3-63
+140ijk	vi sj&vk	Logical products of (sj) and (vk) to vi	3-64
+141ijk	vi vj&vk	Logical products of (vj) and (vk) to vi	3-64
+142ijk	vi sj\vk	Logical differences of (sj) and (vk) to vi	3-65
+143ijk	vi vj\vk	Logical differences of (vj) and (vk) to vi	3-65
+144ijk	vi sj!vk	Logical sums of (sj) and (vk) to vi	3-66
+145ijk	vi vj!vk	Logical sums of (vj) and (vk) to vi	3-66
+145ijj	vi vj	V register copy (j=k)	3-66
+146ijk	vi sj!vk&vm	Transmit (sj) if vm bit=1; (vk) if vm bit=0 to vi	3-67
+147ijk	vi vj!vk&vm	Transmit (vj) if vm bit=1; (vk) if vm bit=0 to vi	3-68
+150ijk	vi vj<ak	Shift (vj) left (ak) bits with zero fill, results to vi	3-69
+151ijk	vi vj>ak	Shift (vj) right (ak) bits with zero fill, results to vi	3-69
+152ijk	vi vj,vj<ak	Double shift (vj) left (ak) places to vi	3-70
+153ijk	vi vj,vj>ak	Double shift (vj) right (ak) places to vi	3-70, 3-71
+154ijk	vi sj*fvk	Floating-point product of (sj) and (vk) to vi	3-72
+155ijk	vi vj*fvk	Floating-point product of (vj) and (vk) to vi	3-73
+156ijk	vi vj*ivk	Reciprocal iteration of 2-(vj)*(vk) to vi	3-74
+157ijk	vi vj*qvk	Reciprocal square root iteration of [3-(vj)*(vk)]/2 to vi	3-74
+160ijk	vi sj+vk	Integer sums of (sj) and (vk) to vi	3-75
+161ijk	vi vj+vk	Integer sums of (vj) and (vk) to vi	3-75
+162ijk	vi sj-vk	Integer differences of (sj) and (vk) to vi	3-76
+163ijk	vi vj-vk	Integer differences of (vj) and (vk) to vi	3-76
+164ij0	vi pvj	Population counts of (vj) to vi	3-77
+164ij1	vi qvj	Population count parity of (vj) to vi	3-77
+165ijx	vi zvj	Leading zero count of (vj) to vi	3-77
+166ixk	vi /hvk	Floating-point reciprocal approximations of (vk) to vi	3-79
+167ixk	vi *qvk	Floating-point reciprocal square root approximations of (vk) to vi	3-79
+170ijk	vi sj+fvk	Floating-point sum of (sj) and (vk) to vi	3-80
+171ijk	vi vj+fvk	Floating-point sum of (vj) and (vk) to vi	3-80
+172ijk	vi sj-fvk	Floating-point difference of (sj) and (vk) to vi	3-81
+173ijk	vi vj-fvk	Floating-point difference of (vj) and (vk) to vi	3-81
+174ixk	vi fix,vk	Integer form of floating-point (vk) to vi	3-82
+175ixk	vi flt,vk	Floating-point form of integer (vk) to vi	3-82
+176ijk	vi ci,sj&sk	Enter vi with compressed iota (sj) and (sk)	3-83
+177xxx		Executes same as 176ijk	3-83

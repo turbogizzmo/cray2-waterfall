@@ -1,0 +1,482 @@
+; WATERFALL foreground monitor.
+;
+; ORIGINAL SOFTWARE written in 2026. It is NOT Cray
+; Research software and is not a reconstruction of Cray's foreground program (fpsys), which
+; we do not hold. It is written in the CRAY-2 foreground processor's own instruction set as
+; The CRAY-2 pages print it (doc/fg_inst_set pp. 4-6) and use the channel functions of the
+; background port (EA, functions 10-17) and common-memory port (EB, functions 20-33) as
+; The CRAY-2 pages print them. Everything else here (the load format, the fixed addresses, the
+; meaning of the exit parameters, the ENQ/EOT console convention) is OURS.
+;
+; What it does:
+;   1. after console deadstart, reads (address, upper, lower) records from the console and
+;      writes each 64-bit word into common memory through the common-memory port;
+;   2. starts background processor A on the kernel: function 10 (Load P,S,B,L) to the
+;      background port, then function 22 so the common-memory port sends the 4-word package;
+;   3. polls the channel with a general call; when the background port answers with its
+;      interrupt address, reads the port's status and serves the exit;
+;   4. (time slices) a background processor has no timer and no clock interrupt: none is
+;      described in HR-2000, and the interrupt request drawn on ea_backroundport p. 12 has no
+;      clock input. So while a user program runs, the polling loop reads the foreground's own
+;      real-time clock (code 072), and when the program has had SLICE clock periods it sends
+;      function 13, Interrupt (EA pp. 2-3), stores P and S and enters the kernel with WHY = 2.
+;      It never sends function 13 while the kernel runs. The length of a slice is OURS.
+;   5. (two processors) "Each channel accesses one Common Memory port and one Background
+;      Processor port" (HR-2000 pp. 5-1, 5-2). Processor A is on channel 0 and processor B on
+;      channel 1, and sections 2 to 4 are written out once for each channel. The monitor polls
+;      the two channels in turn. Processor B is started only when the kernel asks (request 7).
+
+; function words: parcel 0 in the upper half of A, parcel 1 in the lower half
+EA10  = 0o010000 << 16         ; Load P,S,B,L          (EA p. 2)
+EA11  = 0o011000 << 16         ; Store P,S
+EA12  = 0o012000 << 16         ; Restart
+EA13  = 0o013000 << 16         ; Interrupt             (EA pp. 2-3)
+EA15  = 0o015000 << 16         ; Read status register
+EB22  = 0o022000 << 16         ; Read n words from designated address (EB p. 4)
+EB23  = 0o023000 << 16         ; Write n words into designated address
+EB26  = 0o026000 << 16         ; Read single word to foreground access register
+EB27  = 0o027000 << 16         ; Write single word from foreground access register
+EB30  = 0o030000 << 16         ; Transmit high-order 32 bits of access register
+EB31  = 0o031000 << 16         ; Transmit low-order 32 bits
+EB32  = 0o032000 << 16         ; Load high-order 32 bits of access register
+EB33  = 0o033000 << 16         ; Load low-order 32 bits
+SYSTEM = 1 << 23               ; system mode flag in the status register (EA p. 7)
+STOPPED = 0o37000              ; exit flag 2^13 and the four error flags 2^12-2^9 (EA p. 7)
+SLICE  = 4096                  ; OURS: clock periods a user program runs before function 13
+
+; OURS: fixed common-memory addresses shared with the kernel: one block of 20 (octal) words
+; for each processor, A at 100 and B at 120
+KPKG0 = 0o100                  ; kernel's package for this processor: P, S, B, L
+UPKG0 = 0o104                  ; the package to load next, and where P and S are stored
+REQ0  = 0o110                  ; one word passed between kernel and console
+WHY0  = 0o111                  ; why the kernel is entered: 0 cold start, 1 a program stopped
+                               ; itself, 2 the monitor stopped it with function 13
+KPKG1 = 0o120
+UPKG1 = 0o124
+REQ1  = 0o130
+WHY1  = 0o131
+
+; foreground local memory: one set for each channel
+T_ADDR = 0
+STAT0  = 1
+PARAM0 = 2
+T_START0 = 3                   ; the clock when the user program was loaded
+RUNNING0 = 4                   ; nonzero while a user program has the processor
+WHYV0  = 5                     ; the value to write into WHY
+STAT1  = 9
+PARAM1 = 10
+T_START1 = 11
+RUNNING1 = 12
+WHYV1  = 13
+
+        ORG 0
+; ---- 1. load common memory from the console -------------------------------------
+load:   JCNR load              ; wait for a console word
+        LBCN                   ; B = address
+        SBM T_ADDR
+        LA32 0xFFFFFFFF
+        XOR
+        JZ loaded              ; address of all ones ends the load
+l1:     JCNR l1
+        LBCN                   ; upper 32 bits
+        LA32 EB32
+        TF0
+w1:     JC0B w1
+l2:     JCNR l2
+        LBCN                   ; lower 32 bits
+        LA32 EB33
+        TF0
+w2:     JC0B w2
+        LBM T_ADDR
+        LA32 EB27              ; write the access register to common memory
+        TF0
+w3:     JC0B w3
+        J load
+
+loaded: PRINT '\r\nWATERFALL foreground monitor: memory loaded, starting CPU A\r\n'
+        J startk0
+
+
+; ==== channel 0: background processor A =============================================
+; ---- start the processor on the kernel ------------------------------------------
+startk0: LA32 EA10 | bpint0     ; function 10 with our interrupt address
+        LB4 0
+        TF0
+x004:   JC0B x004
+        LA32 EB22 | 4          ; common-memory port sends 4 words: P, S, B, L
+        LB12 KPKG0
+        TF0
+x005:   JC0B x005
+        J poll1
+
+; ---- poll for interrupts --------------------------------------------------------
+poll0:  GC0                    ; general call on this channel
+x006:   JC0B x006
+        LBC0                   ; the response's last parcel is the interrupt address
+        JZ tick0               ; zero: no node wants service
+        JB                     ; branch to the address the node returned
+
+; ---- nobody wants service: has a user program had its slice? ---------------------
+tick0:  LBM RUNNING0
+        JZ poll1               ; the kernel has the processor, or nothing has: never interrupted
+        LBCL                   ; B = the foreground's real-time clock
+        LAM T_START0
+        SUB                    ; clock periods since the program was loaded
+        LA32 SLICE
+        SUB
+        JM poll1               ; not yet
+        LA32 EA13              ; function 13: interrupt the background processor
+        LB4 0
+        TF0
+x027:   JC0B x027
+        LA32 EA15              ; read its status
+        LB4 0
+        TF0
+x028:   JC0B x028
+        LBC0
+        LA32 STOPPED
+        AND
+        JN ustop0              ; it exited or faulted at the same moment: treat as that
+        LA4 2
+        SAM WHYV0
+        J usave0
+
+; ---- the background port wants service ------------------------------------------
+bpint0: LA32 EA15              ; read the port's status register
+        LB4 0
+        TF0
+x007:   JC0B x007
+        LBC0
+        SBM STAT0
+        LA32 SYSTEM
+        AND
+        JN fromk0              ; system mode: the kernel is asking for something
+
+; a user program stopped (exit or error): save its P and S, then enter the kernel
+ustop0: LA4 1
+        SAM WHYV0
+usave0: LA4 0
+        SAM RUNNING0
+        LA32 EB23 | 2          ; common-memory port will receive 2 words at UPKG
+        LB12 UPKG0
+        TF0
+x008:   JC0B x008
+        LA32 EA11              ; background port sends P and S
+        LB4 0
+        TF0
+x009:   JC0B x009
+        LBM WHYV0              ; OURS: WHY, written through the access register
+        LA32 EB33
+        TF0
+x024:   JC0B x024
+        LB4 0
+        LA32 EB32
+        TF0
+x025:   JC0B x025
+        LB12 WHY0
+        LA32 EB27
+        TF0
+x026:   JC0B x026
+        J startk0
+
+; the kernel stopped with an exit parameter (OURS):
+;   2 = print the word at REQ on the console and continue the kernel
+;   3 = run the program whose package is at UPKG
+;   4 = read a console word into REQ and continue the kernel
+;   5 = stop
+;   6 = this processor has nothing to do: leave it stopped
+;   7 = start the other processor on its kernel package, and continue the kernel
+fromk0: LBM STAT0
+        LA12 0o77
+        AND
+        SBM PARAM0
+        LA4 2
+        SUB
+        JZ k_out0
+        LBM PARAM0
+        LA4 3
+        SUB
+        JZ k_user0
+        LBM PARAM0
+        LA4 4
+        SUB
+        JZ k_in0
+        LBM PARAM0
+        LA4 5
+        SUB
+        JZ k_stop
+        LBM PARAM0
+        LA4 6
+        SUB
+        JZ k_idle0
+        LBM PARAM0
+        LA4 7
+        SUB
+        JZ k_other0
+        PRINT '\r\nmonitor: unknown request from kernel\r\n'
+        J k_stop
+
+k_out0: LA32 EB26              ; read REQ into the access register
+        LB12 REQ0
+        TF0
+x010:   JC0B x010
+        LA32 EB30              ; upper half to the channel data register
+        TF0
+x011:   JC0B x011
+        LAC0
+        SACN                   ; 4 characters to the console
+x012:   JCR x012
+        LA32 EB31              ; lower half
+        TF0
+x013:   JC0B x013
+        LAC0
+        SACN
+x014:   JCR x014
+restart0: LA32 EA12 | bpint0   ; function 12: restart the processor where it stopped
+        LB4 0
+        TF0
+x015:   JC0B x015
+        J poll1
+
+k_user0: LA32 EA10 | bpint0
+        LB4 0
+        TF0
+x016:   JC0B x016
+        LA32 EB22 | 4
+        LB12 UPKG0
+        TF0
+x017:   JC0B x017
+        LACL                   ; note the clock: the slice starts here
+        SAM T_START0
+        LA4 1
+        SAM RUNNING0
+        J poll1
+
+k_in0:  LA4 5                  ; OURS: ENQ asks the console for one word
+        SACN
+x018:   JCR x018
+x019:   JCNR x019
+        LBCN
+        LA32 EB33
+        TF0
+x020:   JC0B x020
+        LB4 0
+        LA32 EB32
+        TF0
+x021:   JC0B x021
+        LA32 EB27
+        LB12 REQ0
+        TF0
+x022:   JC0B x022
+        J restart0
+
+; request 6: the processor stays stopped until function 10 next loads it. Nothing is done.
+; If its port goes on answering call sequences until then (the request is drawn as a level on
+; ea_backroundport p. 12), each answer leads here again and nothing is done again.
+k_idle0: J poll1
+
+; request 7: start the other processor (function 10 and four words on its own channel)
+k_other0: LA32 EA10 | bpint1
+        LB4 0
+        TF1
+x029:   JC1B x029
+        LA32 EB22 | 4
+        LB12 KPKG1
+        TF1
+x030:   JC1B x030
+        J restart0
+
+; ==== channel 1: background processor B =============================================
+; ---- start the processor on the kernel ------------------------------------------
+startk1: LA32 EA10 | bpint1     ; function 10 with our interrupt address
+        LB4 0
+        TF1
+x104:   JC1B x104
+        LA32 EB22 | 4          ; common-memory port sends 4 words: P, S, B, L
+        LB12 KPKG1
+        TF1
+x105:   JC1B x105
+        J poll0
+
+; ---- poll for interrupts --------------------------------------------------------
+poll1:  GC1                    ; general call on this channel
+x106:   JC1B x106
+        LBC1                   ; the response's last parcel is the interrupt address
+        JZ tick1               ; zero: no node wants service
+        JB                     ; branch to the address the node returned
+
+; ---- nobody wants service: has a user program had its slice? ---------------------
+tick1:  LBM RUNNING1
+        JZ poll0               ; the kernel has the processor, or nothing has: never interrupted
+        LBCL                   ; B = the foreground's real-time clock
+        LAM T_START1
+        SUB                    ; clock periods since the program was loaded
+        LA32 SLICE
+        SUB
+        JM poll0               ; not yet
+        LA32 EA13              ; function 13: interrupt the background processor
+        LB4 0
+        TF1
+x127:   JC1B x127
+        LA32 EA15              ; read its status
+        LB4 0
+        TF1
+x128:   JC1B x128
+        LBC1
+        LA32 STOPPED
+        AND
+        JN ustop1              ; it exited or faulted at the same moment: treat as that
+        LA4 2
+        SAM WHYV1
+        J usave1
+
+; ---- the background port wants service ------------------------------------------
+bpint1: LA32 EA15              ; read the port's status register
+        LB4 0
+        TF1
+x107:   JC1B x107
+        LBC1
+        SBM STAT1
+        LA32 SYSTEM
+        AND
+        JN fromk1              ; system mode: the kernel is asking for something
+
+; a user program stopped (exit or error): save its P and S, then enter the kernel
+ustop1: LA4 1
+        SAM WHYV1
+usave1: LA4 0
+        SAM RUNNING1
+        LA32 EB23 | 2          ; common-memory port will receive 2 words at UPKG
+        LB12 UPKG1
+        TF1
+x108:   JC1B x108
+        LA32 EA11              ; background port sends P and S
+        LB4 0
+        TF1
+x109:   JC1B x109
+        LBM WHYV1              ; OURS: WHY, written through the access register
+        LA32 EB33
+        TF1
+x124:   JC1B x124
+        LB4 0
+        LA32 EB32
+        TF1
+x125:   JC1B x125
+        LB12 WHY1
+        LA32 EB27
+        TF1
+x126:   JC1B x126
+        J startk1
+
+; the kernel stopped with an exit parameter (OURS):
+;   2 = print the word at REQ on the console and continue the kernel
+;   3 = run the program whose package is at UPKG
+;   4 = read a console word into REQ and continue the kernel
+;   5 = stop
+;   6 = this processor has nothing to do: leave it stopped
+;   7 = start the other processor on its kernel package, and continue the kernel
+fromk1: LBM STAT1
+        LA12 0o77
+        AND
+        SBM PARAM1
+        LA4 2
+        SUB
+        JZ k_out1
+        LBM PARAM1
+        LA4 3
+        SUB
+        JZ k_user1
+        LBM PARAM1
+        LA4 4
+        SUB
+        JZ k_in1
+        LBM PARAM1
+        LA4 5
+        SUB
+        JZ k_stop
+        LBM PARAM1
+        LA4 6
+        SUB
+        JZ k_idle1
+        LBM PARAM1
+        LA4 7
+        SUB
+        JZ k_other1
+        PRINT '\r\nmonitor: unknown request from kernel\r\n'
+        J k_stop
+
+k_out1: LA32 EB26              ; read REQ into the access register
+        LB12 REQ1
+        TF1
+x110:   JC1B x110
+        LA32 EB30              ; upper half to the channel data register
+        TF1
+x111:   JC1B x111
+        LAC1
+        SACN                   ; 4 characters to the console
+x112:   JCR x112
+        LA32 EB31              ; lower half
+        TF1
+x113:   JC1B x113
+        LAC1
+        SACN
+x114:   JCR x114
+restart1: LA32 EA12 | bpint1   ; function 12: restart the processor where it stopped
+        LB4 0
+        TF1
+x115:   JC1B x115
+        J poll0
+
+k_user1: LA32 EA10 | bpint1
+        LB4 0
+        TF1
+x116:   JC1B x116
+        LA32 EB22 | 4
+        LB12 UPKG1
+        TF1
+x117:   JC1B x117
+        LACL                   ; note the clock: the slice starts here
+        SAM T_START1
+        LA4 1
+        SAM RUNNING1
+        J poll0
+
+k_in1:  LA4 5                  ; OURS: ENQ asks the console for one word
+        SACN
+x118:   JCR x118
+x119:   JCNR x119
+        LBCN
+        LA32 EB33
+        TF1
+x120:   JC1B x120
+        LB4 0
+        LA32 EB32
+        TF1
+x121:   JC1B x121
+        LA32 EB27
+        LB12 REQ1
+        TF1
+x122:   JC1B x122
+        J restart1
+
+; request 6: the processor stays stopped until function 10 next loads it. Nothing is done.
+; If its port goes on answering call sequences until then (the request is drawn as a level on
+; ea_backroundport p. 12), each answer leads here again and nothing is done again.
+k_idle1: J poll0
+
+; request 7: start the other processor (function 10 and four words on its own channel)
+k_other1: LA32 EA10 | bpint0
+        LB4 0
+        TF0
+x129:   JC0B x129
+        LA32 EB22 | 4
+        LB12 KPKG0
+        TF0
+x130:   JC0B x130
+        J restart1
+
+k_stop: PRINT '\r\nWATERFALL foreground monitor: stopped\r\n'
+        LA4 4                  ; OURS: EOT tells the console we are done
+        SACN
+w23:    JCR w23
+halt:   J halt

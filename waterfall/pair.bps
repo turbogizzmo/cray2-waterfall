@@ -1,0 +1,78 @@
+* PAIR: starts SPIN and PING as two processes and waits for both.
+* ORIGINAL demonstration program for the WATERFALL kernel, written in 2026. Not Cray software.
+* Call 5 (spawn) makes a new process from an image and returns its number; call 6 (wait)
+* returns the number and status of a child that has ended, waiting if none has yet.
+        j       START
+COUNT   res     1
+NUM     res     1
+STA     res     1
+M1      textz   '\r\nPAIR: starting SPIN and PING as two processes.\r\n'
+E_M1    =       *W
+P1      textz   'PAIR: process '
+E_P1    =       *W
+P2      textz   ' ended with status '
+E_P2    =       *W
+NL      textz   '\r\n'
+M2      textz   'PAIR: both have ended.\r\n'
+E_M2    =       *W
+FAIL    textz   'PAIR: FAIL, a call did not do what was expected.\r\n'
+E_FAIL  =       *W
+START   s1      M1
+        s2      E_M1-M1
+        exit    1               ; call 1: write
+        s1      10              ; image 10 is SPIN
+        exit    5               ; call 5: spawn
+        jn      s0,BAD
+        s1      11              ; image 11 is PING
+        exit    5
+        jn      s0,BAD
+        s1      2
+        (COUNT) s1
+WLOOP   exit    6               ; call 6: wait
+        jn      s0,BAD
+        s3      o'40            ; the number as two characters
+        s4      10
+        s4      s1-s4
+        jm      s4,ONE
+        s1      s4
+        s3      o'61
+ONE     s4      o'60
+        s1      s1+s4
+        s3      s3<8
+        s1      s1!s3
+        s1      s1<48
+        (NUM) s1
+        s2      s2+s4           ; the status as one digit
+        s2      s2<56
+        (STA) s2
+        s1      P1
+        s2      E_P1-P1
+        exit    1
+        s1      NUM
+        s2      1
+        exit    1
+        s1      P2
+        s2      E_P2-P2
+        exit    1
+        s1      STA
+        s2      1
+        exit    1
+        s1      NL
+        s2      1
+        exit    1
+        s1      (COUNT)
+        s2      1
+        s1      s1-s2
+        (COUNT) s1
+        jn      s1,WLOOP
+        exit    6               ; no child is left: this wait must come back with S0 nonzero
+        jz      s0,BAD
+        s1      M2
+        s2      E_M2-M2
+        exit    1
+        s1      0
+        exit    2               ; call 2: end
+BAD     s1      FAIL
+        s2      E_FAIL-FAIL
+        exit    1
+        err

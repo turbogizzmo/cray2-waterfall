@@ -1,0 +1,67 @@
+* READER: opens the file NOTES by name and writes what it holds on the console.
+* ORIGINAL demonstration program for the WATERFALL kernel, written in 2026. Not Cray software.
+* It is a different program from the one that wrote the file, run as a different process.
+* Calls: 10 (octal) open, 12 fread, 11 close.
+        j       START
+H       res     1
+N       res     1
+BUF     res     16
+NAME    text    'NOTES'
+M1      textz   '\r\nREADER: the file NOTES holds:\r\n'
+E_M1    =       *W
+M2      textz   'READER: then the end of the file. A handle that is not mine and an\r\n'
+        textz   'address outside my field were both refused.\r\n'
+E_M2    =       *W
+M3      textz   '\r\nREADER: the file NOTES is empty.\r\n'
+E_M3    =       *W
+FAIL    textz   'READER: FAIL, a file call did not do what was expected.\r\n'
+E_FAIL  =       *W
+START   s1      (NAME)
+        exit    o'10            ; call 10: open
+        jn      s0,BAD
+        (H) s1
+        s2      BUF
+        s3      16
+        exit    o'12            ; call 12: fread, up to 16 words
+        jn      s0,BAD
+        (N) s1
+        jz      s1,EMPTY
+        s1      M1
+        s2      E_M1-M1
+        exit    1
+        s1      BUF
+        s2      (N)
+        exit    1               ; the words read, to the console
+        s1      (H)
+        s2      BUF
+        s3      16
+        exit    o'12            ; a second read finds nothing more
+        jn      s0,BAD
+        jn      s1,BAD
+        s1      16              ; a handle this process never opened
+        s2      BUF
+        s3      1
+        exit    o'12
+        jz      s0,BAD
+        s1      (H)
+        s2      o'7777777       ; an address far outside this field
+        s3      1
+        exit    o'12
+        jz      s0,BAD
+        s1      M2
+        s2      E_M2-M2
+        exit    1
+        s1      (H)
+        exit    o'11            ; call 11: close
+        jn      s0,BAD
+        s1      0
+        exit    2
+EMPTY   s1      M3
+        s2      E_M3-M3
+        exit    1
+        s1      0
+        exit    2
+BAD     s1      FAIL
+        s2      E_FAIL-FAIL
+        exit    1
+        err

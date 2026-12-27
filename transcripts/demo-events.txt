@@ -1,0 +1,1288 @@
+[        0] console    deadstart signal to the foreground processor  {FG p. 8 step 1}
+[        0] console    626 bytes copied into instruction memory (per-byte echo/compare handshake not modelled)  {OURS: FG pp. 7-8 not modelled}
+[        0] console    deadstart cleared; foreground processor runs  {FG p. 8 step 7}
+[       46] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[       76] FP         TF0: function word 033000 000000, data word 00000004000  {FG p. 5, p. 17}
+[      106] FP         TF0: function word 027000 000000, data word 00000000100  {FG p. 5, p. 17}
+[      170] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[      200] FP         TF0: function word 033000 000000, data word 00042000000  {FG p. 5, p. 17}
+[      230] FP         TF0: function word 027000 000000, data word 00000000101  {FG p. 5, p. 17}
+[      294] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[      324] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[      354] FP         TF0: function word 027000 000000, data word 00000000102  {FG p. 5, p. 17}
+[      418] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[      448] FP         TF0: function word 033000 000000, data word 00001000000  {FG p. 5, p. 17}
+[      478] FP         TF0: function word 027000 000000, data word 00000000103  {FG p. 5, p. 17}
+[      542] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[      572] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[      602] FP         TF0: function word 027000 000000, data word 00000000104  {FG p. 5, p. 17}
+[      666] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[      696] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[      726] FP         TF0: function word 027000 000000, data word 00000000105  {FG p. 5, p. 17}
+[      790] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[      820] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[      850] FP         TF0: function word 027000 000000, data word 00000000106  {FG p. 5, p. 17}
+[      914] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[      944] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[      974] FP         TF0: function word 027000 000000, data word 00000000107  {FG p. 5, p. 17}
+[     1038] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     1068] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     1098] FP         TF0: function word 027000 000000, data word 00000000110  {FG p. 5, p. 17}
+[     1162] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     1192] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     1222] FP         TF0: function word 027000 000000, data word 00000000111  {FG p. 5, p. 17}
+[     1286] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     1316] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     1346] FP         TF0: function word 027000 000000, data word 00000000112  {FG p. 5, p. 17}
+[     1410] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     1440] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     1470] FP         TF0: function word 027000 000000, data word 00000000113  {FG p. 5, p. 17}
+[     1534] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     1564] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     1594] FP         TF0: function word 027000 000000, data word 00000000114  {FG p. 5, p. 17}
+[     1658] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     1688] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     1718] FP         TF0: function word 027000 000000, data word 00000000115  {FG p. 5, p. 17}
+[     1782] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     1812] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     1842] FP         TF0: function word 027000 000000, data word 00000000116  {FG p. 5, p. 17}
+[     1906] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     1936] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     1966] FP         TF0: function word 027000 000000, data word 00000000117  {FG p. 5, p. 17}
+[     2030] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     2060] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     2090] FP         TF0: function word 027000 000000, data word 00000000120  {FG p. 5, p. 17}
+[     2154] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     2184] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     2214] FP         TF0: function word 027000 000000, data word 00000000121  {FG p. 5, p. 17}
+[     2278] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     2308] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     2338] FP         TF0: function word 027000 000000, data word 00000000122  {FG p. 5, p. 17}
+[     2402] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     2432] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     2462] FP         TF0: function word 027000 000000, data word 00000000123  {FG p. 5, p. 17}
+[     2526] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     2556] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     2586] FP         TF0: function word 027000 000000, data word 00000000124  {FG p. 5, p. 17}
+[     2650] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     2680] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     2710] FP         TF0: function word 027000 000000, data word 00000000125  {FG p. 5, p. 17}
+[     2774] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     2804] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     2834] FP         TF0: function word 027000 000000, data word 00000000126  {FG p. 5, p. 17}
+[     2898] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     2928] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     2958] FP         TF0: function word 027000 000000, data word 00000000127  {FG p. 5, p. 17}
+[     3022] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     3052] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     3082] FP         TF0: function word 027000 000000, data word 00000000130  {FG p. 5, p. 17}
+[     3146] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     3176] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     3206] FP         TF0: function word 027000 000000, data word 00000000131  {FG p. 5, p. 17}
+[     3270] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     3300] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     3330] FP         TF0: function word 027000 000000, data word 00000000132  {FG p. 5, p. 17}
+[     3394] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     3424] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     3454] FP         TF0: function word 027000 000000, data word 00000000133  {FG p. 5, p. 17}
+[     3518] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     3548] FP         TF0: function word 033000 000000, data word 00022200000  {FG p. 5, p. 17}
+[     3578] FP         TF0: function word 027000 000000, data word 00000000134  {FG p. 5, p. 17}
+[     3642] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     3672] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     3702] FP         TF0: function word 027000 000000, data word 00000000135  {FG p. 5, p. 17}
+[     3766] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     3796] FP         TF0: function word 033000 000000, data word 00022200000  {FG p. 5, p. 17}
+[     3826] FP         TF0: function word 027000 000000, data word 00000000136  {FG p. 5, p. 17}
+[     3890] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     3920] FP         TF0: function word 033000 000000, data word 00000010000  {FG p. 5, p. 17}
+[     3950] FP         TF0: function word 027000 000000, data word 00000000137  {FG p. 5, p. 17}
+[     4014] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     4044] FP         TF0: function word 033000 000000, data word 00000010100  {FG p. 5, p. 17}
+[     4074] FP         TF0: function word 027000 000000, data word 00000000140  {FG p. 5, p. 17}
+[     4138] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     4168] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     4198] FP         TF0: function word 027000 000000, data word 00000000141  {FG p. 5, p. 17}
+[     4262] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     4292] FP         TF0: function word 033000 000000, data word 00022200000  {FG p. 5, p. 17}
+[     4322] FP         TF0: function word 027000 000000, data word 00000000142  {FG p. 5, p. 17}
+[     4386] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     4416] FP         TF0: function word 033000 000000, data word 00000020000  {FG p. 5, p. 17}
+[     4446] FP         TF0: function word 027000 000000, data word 00000000143  {FG p. 5, p. 17}
+[     4510] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     4540] FP         TF0: function word 033000 000000, data word 00000020100  {FG p. 5, p. 17}
+[     4570] FP         TF0: function word 027000 000000, data word 00000000144  {FG p. 5, p. 17}
+[     4634] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     4664] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     4694] FP         TF0: function word 027000 000000, data word 00000000145  {FG p. 5, p. 17}
+[     4758] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     4788] FP         TF0: function word 033000 000000, data word 00022200000  {FG p. 5, p. 17}
+[     4818] FP         TF0: function word 027000 000000, data word 00000000146  {FG p. 5, p. 17}
+[     4882] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     4912] FP         TF0: function word 033000 000000, data word 00000030000  {FG p. 5, p. 17}
+[     4942] FP         TF0: function word 027000 000000, data word 00000000147  {FG p. 5, p. 17}
+[     5006] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     5036] FP         TF0: function word 033000 000000, data word 00000030100  {FG p. 5, p. 17}
+[     5066] FP         TF0: function word 027000 000000, data word 00000000150  {FG p. 5, p. 17}
+[     5130] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     5160] FP         TF0: function word 033000 000000, data word 11021246120  {FG p. 5, p. 17}
+[     5190] FP         TF0: function word 027000 000000, data word 00000000151  {FG p. 5, p. 17}
+[     5254] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     5284] FP         TF0: function word 033000 000000, data word 11422251524  {FG p. 5, p. 17}
+[     5314] FP         TF0: function word 027000 000000, data word 00000000152  {FG p. 5, p. 17}
+[     5378] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     5408] FP         TF0: function word 033000 000000, data word 12225247061  {FG p. 5, p. 17}
+[     5438] FP         TF0: function word 027000 000000, data word 00000000153  {FG p. 5, p. 17}
+[     5502] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     5532] FP         TF0: function word 033000 000000, data word 12225247062  {FG p. 5, p. 17}
+[     5562] FP         TF0: function word 027000 000000, data word 00000000154  {FG p. 5, p. 17}
+[     5626] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     5656] FP         TF0: function word 033000 000000, data word 12225247063  {FG p. 5, p. 17}
+[     5686] FP         TF0: function word 027000 000000, data word 00000000155  {FG p. 5, p. 17}
+[     5750] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     5780] FP         TF0: function word 033000 000000, data word 12422246505  {FG p. 5, p. 17}
+[     5810] FP         TF0: function word 027000 000000, data word 00000000156  {FG p. 5, p. 17}
+[     5874] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     5904] FP         TF0: function word 033000 000000, data word 11020246124  {FG p. 5, p. 17}
+[     5934] FP         TF0: function word 027000 000000, data word 00000000157  {FG p. 5, p. 17}
+[     5998] FP         TF0: function word 032000 000000, data word 01502453501  {FG p. 5, p. 17}
+[     6028] FP         TF0: function word 033000 000000, data word 12421251106  {FG p. 5, p. 17}
+[     6058] FP         TF0: function word 027000 000000, data word 00000000160  {FG p. 5, p. 17}
+[     6122] FP         TF0: function word 032000 000000, data word 10123046040  {FG p. 5, p. 17}
+[     6152] FP         TF0: function word 033000 000000, data word 15331271156  {FG p. 5, p. 17}
+[     6182] FP         TF0: function word 027000 000000, data word 00000000161  {FG p. 5, p. 17}
+[     6246] FP         TF0: function word 032000 000000, data word 14533020157  {FG p. 5, p. 17}
+[     6276] FP         TF0: function word 033000 000000, data word 15610041522  {FG p. 5, p. 17}
+[     6306] FP         TF0: function word 027000 000000, data word 00000000162  {FG p. 5, p. 17}
+[     6370] FP         TF0: function word 032000 000000, data word 10126226462  {FG p. 5, p. 17}
+[     6400] FP         TF0: function word 033000 000000, data word 04030460543  {FG p. 5, p. 17}
+[     6430] FP         TF0: function word 027000 000000, data word 00000000163  {FG p. 5, p. 17}
+[     6494] FP         TF0: function word 032000 000000, data word 15331671157  {FG p. 5, p. 17}
+[     6524] FP         TF0: function word 033000 000000, data word 16533462040  {FG p. 5, p. 17}
+[     6554] FP         TF0: function word 027000 000000, data word 00000000164  {FG p. 5, p. 17}
+[     6618] FP         TF0: function word 032000 000000, data word 16034467543  {FG p. 5, p. 17}
+[     6648] FP         TF0: function word 033000 000000, data word 14534671557  {FG p. 5, p. 17}
+[     6678] FP         TF0: function word 027000 000000, data word 00000000165  {FG p. 5, p. 17}
+[     6742] FP         TF0: function word 032000 000000, data word 16210040415  {FG p. 5, p. 17}
+[     6772] FP         TF0: function word 033000 000000, data word 01200000000  {FG p. 5, p. 17}
+[     6802] FP         TF0: function word 027000 000000, data word 00000000166  {FG p. 5, p. 17}
+[     6866] FP         TF0: function word 032000 000000, data word 11734464547  {FG p. 5, p. 17}
+[     6896] FP         TF0: function word 033000 000000, data word 15133460554  {FG p. 5, p. 17}
+[     6926] FP         TF0: function word 027000 000000, data word 00000000167  {FG p. 5, p. 17}
+[     6990] FP         TF0: function word 032000 000000, data word 04034667546  {FG p. 5, p. 17}
+[     7020] FP         TF0: function word 033000 000000, data word 16435660562  {FG p. 5, p. 17}
+[     7050] FP         TF0: function word 027000 000000, data word 00000000170  {FG p. 5, p. 17}
+[     7114] FP         TF0: function word 032000 000000, data word 14510063157  {FG p. 5, p. 17}
+[     7144] FP         TF0: function word 033000 000000, data word 16210072150  {FG p. 5, p. 17}
+[     7174] FP         TF0: function word 027000 000000, data word 00000000171  {FG p. 5, p. 17}
+[     7238] FP         TF0: function word 032000 000000, data word 15134620145  {FG p. 5, p. 17}
+[     7268] FP         TF0: function word 033000 000000, data word 17032064542  {FG p. 5, p. 17}
+[     7298] FP         TF0: function word 027000 000000, data word 00000000172  {FG p. 5, p. 17}
+[     7362] FP         TF0: function word 032000 000000, data word 15135027040  {FG p. 5, p. 17}
+[     7392] FP         TF0: function word 033000 000000, data word 11633672040  {FG p. 5, p. 17}
+[     7422] FP         TF0: function word 027000 000000, data word 00000000173  {FG p. 5, p. 17}
+[     7486] FP         TF0: function word 032000 000000, data word 10334460571  {FG p. 5, p. 17}
+[     7516] FP         TF0: function word 033000 000000, data word 04024462563  {FG p. 5, p. 17}
+[     7546] FP         TF0: function word 027000 000000, data word 00000000174  {FG p. 5, p. 17}
+[     7610] FP         TF0: function word 032000 000000, data word 14530271143  {FG p. 5, p. 17}
+[     7640] FP         TF0: function word 033000 000000, data word 15010071557  {FG p. 5, p. 17}
+[     7670] FP         TF0: function word 027000 000000, data word 00000000175  {FG p. 5, p. 17}
+[     7734] FP         TF0: function word 032000 000000, data word 14635073541  {FG p. 5, p. 17}
+[     7764] FP         TF0: function word 033000 000000, data word 16231227015  {FG p. 5, p. 17}
+[     7794] FP         TF0: function word 027000 000000, data word 00000000176  {FG p. 5, p. 17}
+[     7858] FP         TF0: function word 032000 000000, data word 01200000000  {FG p. 5, p. 17}
+[     7888] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     7918] FP         TF0: function word 027000 000000, data word 00000000177  {FG p. 5, p. 17}
+[     7982] FP         TF0: function word 032000 000000, data word 12436270145  {FG p. 5, p. 17}
+[     8012] FP         TF0: function word 033000 000000, data word 04022042514  {FG p. 5, p. 17}
+[     8042] FP         TF0: function word 027000 000000, data word 00000000200  {FG p. 5, p. 17}
+[     8106] FP         TF0: function word 032000 000000, data word 12013406412  {FG p. 5, p. 17}
+[     8136] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     8166] FP         TF0: function word 027000 000000, data word 00000000201  {FG p. 5, p. 17}
+[     8230] FP         TF0: function word 032000 000000, data word 01502437040  {FG p. 5, p. 17}
+[     8260] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     8290] FP         TF0: function word 027000 000000, data word 00000000202  {FG p. 5, p. 17}
+[     8354] FP         TF0: function word 032000 000000, data word 11021246120  {FG p. 5, p. 17}
+[     8384] FP         TF0: function word 033000 000000, data word 04010072150  {FG p. 5, p. 17}
+[     8414] FP         TF0: function word 027000 000000, data word 00000000203  {FG p. 5, p. 17}
+[     8478] FP         TF0: function word 032000 000000, data word 15134620154  {FG p. 5, p. 17}
+[     8508] FP         TF0: function word 033000 000000, data word 15134672015  {FG p. 5, p. 17}
+[     8538] FP         TF0: function word 027000 000000, data word 00000000204  {FG p. 5, p. 17}
+[     8602] FP         TF0: function word 032000 000000, data word 01200000000  {FG p. 5, p. 17}
+[     8632] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     8662] FP         TF0: function word 027000 000000, data word 00000000205  {FG p. 5, p. 17}
+[     8726] FP         TF0: function word 032000 000000, data word 11422251524  {FG p. 5, p. 17}
+[     8756] FP         TF0: function word 033000 000000, data word 04010072150  {FG p. 5, p. 17}
+[     8786] FP         TF0: function word 027000 000000, data word 00000000206  {FG p. 5, p. 17}
+[     8850] FP         TF0: function word 032000 000000, data word 14510070162  {FG p. 5, p. 17}
+[     8880] FP         TF0: function word 033000 000000, data word 15731671141  {FG p. 5, p. 17}
+[     8910] FP         TF0: function word 027000 000000, data word 00000000207  {FG p. 5, p. 17}
+[     8974] FP         TF0: function word 032000 000000, data word 15534620151  {FG p. 5, p. 17}
+[     9004] FP         TF0: function word 033000 000000, data word 15610066545  {FG p. 5, p. 17}
+[     9034] FP         TF0: function word 027000 000000, data word 00000000210  {FG p. 5, p. 17}
+[     9098] FP         TF0: function word 032000 000000, data word 15533671171  {FG p. 5, p. 17}
+[     9128] FP         TF0: function word 033000 000000, data word 01502400000  {FG p. 5, p. 17}
+[     9158] FP         TF0: function word 027000 000000, data word 00000000211  {FG p. 5, p. 17}
+[     9222] FP         TF0: function word 032000 000000, data word 12225247061  {FG p. 5, p. 17}
+[     9252] FP         TF0: function word 033000 000000, data word 04010051125  {FG p. 5, p. 17}
+[     9282] FP         TF0: function word 027000 000000, data word 00000000212  {FG p. 5, p. 17}
+[     9346] FP         TF0: function word 032000 000000, data word 11614420040  {FG p. 5, p. 17}
+[     9376] FP         TF0: function word 033000 000000, data word 12225247063  {FG p. 5, p. 17}
+[     9406] FP         TF0: function word 027000 000000, data word 00000000213  {FG p. 5, p. 17}
+[     9470] FP         TF0: function word 032000 000000, data word 04010071165  {FG p. 5, p. 17}
+[     9500] FP         TF0: function word 033000 000000, data word 15610060440  {FG p. 5, p. 17}
+[     9530] FP         TF0: function word 027000 000000, data word 00000000214  {FG p. 5, p. 17}
+[     9594] FP         TF0: function word 032000 000000, data word 16034467547  {FG p. 5, p. 17}
+[     9624] FP         TF0: function word 033000 000000, data word 16230266415  {FG p. 5, p. 17}
+[     9654] FP         TF0: function word 027000 000000, data word 00000000215  {FG p. 5, p. 17}
+[     9718] FP         TF0: function word 032000 000000, data word 01200000000  {FG p. 5, p. 17}
+[     9748] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[     9778] FP         TF0: function word 027000 000000, data word 00000000216  {FG p. 5, p. 17}
+[     9842] FP         TF0: function word 032000 000000, data word 12422246505  {FG p. 5, p. 17}
+[     9872] FP         TF0: function word 033000 000000, data word 04010072150  {FG p. 5, p. 17}
+[     9902] FP         TF0: function word 027000 000000, data word 00000000217  {FG p. 5, p. 17}
+[     9966] FP         TF0: function word 032000 000000, data word 14510071145  {FG p. 5, p. 17}
+[     9996] FP         TF0: function word 033000 000000, data word 14133026564  {FG p. 5, p. 17}
+[    10026] FP         TF0: function word 027000 000000, data word 00000000220  {FG p. 5, p. 17}
+[    10090] FP         TF0: function word 032000 000000, data word 15133262440  {FG p. 5, p. 17}
+[    10120] FP         TF0: function word 033000 000000, data word 14333067543  {FG p. 5, p. 17}
+[    10150] FP         TF0: function word 027000 000000, data word 00000000221  {FG p. 5, p. 17}
+[    10214] FP         TF0: function word 032000 000000, data word 15313020151  {FG p. 5, p. 17}
+[    10244] FP         TF0: function word 033000 000000, data word 15610061554  {FG p. 5, p. 17}
+[    10274] FP         TF0: function word 027000 000000, data word 00000000222  {FG p. 5, p. 17}
+[    10338] FP         TF0: function word 032000 000000, data word 15730665440  {FG p. 5, p. 17}
+[    10368] FP         TF0: function word 033000 000000, data word 16031271151  {FG p. 5, p. 17}
+[    10398] FP         TF0: function word 027000 000000, data word 00000000223  {FG p. 5, p. 17}
+[    10462] FP         TF0: function word 032000 000000, data word 15731071440  {FG p. 5, p. 17}
+[    10492] FP         TF0: function word 033000 000000, data word 05033661564  {FG p. 5, p. 17}
+[    10522] FP         TF0: function word 027000 000000, data word 00000000224  {FG p. 5, p. 17}
+[    10586] FP         TF0: function word 032000 000000, data word 14133024415  {FG p. 5, p. 17}
+[    10616] FP         TF0: function word 033000 000000, data word 01200000000  {FG p. 5, p. 17}
+[    10646] FP         TF0: function word 027000 000000, data word 00000000225  {FG p. 5, p. 17}
+[    10710] FP         TF0: function word 032000 000000, data word 11020246124  {FG p. 5, p. 17}
+[    10740] FP         TF0: function word 033000 000000, data word 04010071564  {FG p. 5, p. 17}
+[    10770] FP         TF0: function word 027000 000000, data word 00000000226  {FG p. 5, p. 17}
+[    10834] FP         TF0: function word 032000 000000, data word 15734020164  {FG p. 5, p. 17}
+[    10864] FP         TF0: function word 033000 000000, data word 15031220155  {FG p. 5, p. 17}
+[    10894] FP         TF0: function word 027000 000000, data word 00000000227  {FG p. 5, p. 17}
+[    10958] FP         TF0: function word 032000 000000, data word 14130664151  {FG p. 5, p. 17}
+[    10988] FP         TF0: function word 033000 000000, data word 15631206412  {FG p. 5, p. 17}
+[    11018] FP         TF0: function word 027000 000000, data word 00000000230  {FG p. 5, p. 17}
+[    11082] FP         TF0: function word 032000 000000, data word 06110044105  {FG p. 5, p. 17}
+[    11112] FP         TF0: function word 033000 000000, data word 11423047440  {FG p. 5, p. 17}
+[    11142] FP         TF0: function word 027000 000000, data word 00000000231  {FG p. 5, p. 17}
+[    11206] FP         TF0: function word 032000 000000, data word 04010020160  {FG p. 5, p. 17}
+[    11236] FP         TF0: function word 033000 000000, data word 16232267164  {FG p. 5, p. 17}
+[    11266] FP         TF0: function word 027000 000000, data word 00000000232  {FG p. 5, p. 17}
+[    11330] FP         TF0: function word 032000 000000, data word 16310060440  {FG p. 5, p. 17}
+[    11360] FP         TF0: function word 033000 000000, data word 14734462545  {FG p. 5, p. 17}
+[    11390] FP         TF0: function word 027000 000000, data word 00000000233  {FG p. 5, p. 17}
+[    11454] FP         TF0: function word 032000 000000, data word 16432267147  {FG p. 5, p. 17}
+[    11484] FP         TF0: function word 033000 000000, data word 01502400000  {FG p. 5, p. 17}
+[    11514] FP         TF0: function word 027000 000000, data word 00000000234  {FG p. 5, p. 17}
+[    11578] FP         TF0: function word 032000 000000, data word 06210051521  {FG p. 5, p. 17}
+[    11608] FP         TF0: function word 033000 000000, data word 12520251105  {FG p. 5, p. 17}
+[    11638] FP         TF0: function word 027000 000000, data word 00000000235  {FG p. 5, p. 17}
+[    11702] FP         TF0: function word 032000 000000, data word 12310020061  {FG p. 5, p. 17}
+[    11732] FP         TF0: function word 033000 000000, data word 04035067440  {FG p. 5, p. 17}
+[    11762] FP         TF0: function word 027000 000000, data word 00000000236  {FG p. 5, p. 17}
+[    11826] FP         TF0: function word 032000 000000, data word 07110071561  {FG p. 5, p. 17}
+[    11856] FP         TF0: function word 033000 000000, data word 16530271145  {FG p. 5, p. 17}
+[    11886] FP         TF0: function word 027000 000000, data word 00000000237  {FG p. 5, p. 17}
+[    11950] FP         TF0: function word 032000 000000, data word 14413020142  {FG p. 5, p. 17}
+[    11980] FP         TF0: function word 033000 000000, data word 17110072150  {FG p. 5, p. 17}
+[    12010] FP         TF0: function word 027000 000000, data word 00000000240  {FG p. 5, p. 17}
+[    12074] FP         TF0: function word 032000 000000, data word 14510060544  {FG p. 5, p. 17}
+[    12104] FP         TF0: function word 033000 000000, data word 14434462563  {FG p. 5, p. 17}
+[    12134] FP         TF0: function word 027000 000000, data word 00000000241  {FG p. 5, p. 17}
+[    12198] FP         TF0: function word 032000 000000, data word 16310066565  {FG p. 5, p. 17}
+[    12228] FP         TF0: function word 033000 000000, data word 15435064560  {FG p. 5, p. 17}
+[    12258] FP         TF0: function word 027000 000000, data word 00000000242  {FG p. 5, p. 17}
+[    12322] FP         TF0: function word 032000 000000, data word 15436220165  {FG p. 5, p. 17}
+[    12352] FP         TF0: function word 033000 000000, data word 15632272015  {FG p. 5, p. 17}
+[    12382] FP         TF0: function word 027000 000000, data word 00000000243  {FG p. 5, p. 17}
+[    12446] FP         TF0: function word 032000 000000, data word 01200000000  {FG p. 5, p. 17}
+[    12476] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    12506] FP         TF0: function word 027000 000000, data word 00000000244  {FG p. 5, p. 17}
+[    12570] FP         TF0: function word 032000 000000, data word 06310043105  {FG p. 5, p. 17}
+[    12600] FP         TF0: function word 033000 000000, data word 11620642440  {FG p. 5, p. 17}
+[    12630] FP         TF0: function word 027000 000000, data word 00000000245  {FG p. 5, p. 17}
+[    12694] FP         TF0: function word 032000 000000, data word 04010020162  {FG p. 5, p. 17}
+[    12724] FP         TF0: function word 033000 000000, data word 14530262163  {FG p. 5, p. 17}
+[    12754] FP         TF0: function word 027000 000000, data word 00000000246  {FG p. 5, p. 17}
+[    12818] FP         TF0: function word 032000 000000, data word 04033672564  {FG p. 5, p. 17}
+[    12848] FP         TF0: function word 033000 000000, data word 16332262145  {FG p. 5, p. 17}
+[    12878] FP         TF0: function word 027000 000000, data word 00000000247  {FG p. 5, p. 17}
+[    12942] FP         TF0: function word 032000 000000, data word 04032272163  {FG p. 5, p. 17}
+[    12972] FP         TF0: function word 033000 000000, data word 04033673556  {FG p. 5, p. 17}
+[    13002] FP         TF0: function word 027000 000000, data word 00000000250  {FG p. 5, p. 17}
+[    13066] FP         TF0: function word 032000 000000, data word 04033262555  {FG p. 5, p. 17}
+[    13096] FP         TF0: function word 033000 000000, data word 15734474440  {FG p. 5, p. 17}
+[    13126] FP         TF0: function word 027000 000000, data word 00000000251  {FG p. 5, p. 17}
+[    13190] FP         TF0: function word 032000 000000, data word 14632262554  {FG p. 5, p. 17}
+[    13220] FP         TF0: function word 033000 000000, data word 14403205000  {FG p. 5, p. 17}
+[    13250] FP         TF0: function word 027000 000000, data word 00000000252  {FG p. 5, p. 17}
+[    13314] FP         TF0: function word 032000 000000, data word 07703205000  {FG p. 5, p. 17}
+[    13344] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    13374] FP         TF0: function word 027000 000000, data word 00000000253  {FG p. 5, p. 17}
+[    13438] FP         TF0: function word 032000 000000, data word 01502445505  {FG p. 5, p. 17}
+[    13468] FP         TF0: function word 033000 000000, data word 12223442514  {FG p. 5, p. 17}
+[    13498] FP         TF0: function word 027000 000000, data word 00000000254  {FG p. 5, p. 17}
+[    13562] FP         TF0: function word 032000 000000, data word 07210066545  {FG p. 5, p. 17}
+[    13592] FP         TF0: function word 033000 000000, data word 15533671171  {FG p. 5, p. 17}
+[    13622] FP         TF0: function word 027000 000000, data word 00000000255  {FG p. 5, p. 17}
+[    13686] FP         TF0: function word 032000 000000, data word 04034460556  {FG p. 5, p. 17}
+[    13716] FP         TF0: function word 033000 000000, data word 14731220145  {FG p. 5, p. 17}
+[    13746] FP         TF0: function word 027000 000000, data word 00000000256  {FG p. 5, p. 17}
+[    13810] FP         TF0: function word 032000 000000, data word 16234467562  {FG p. 5, p. 17}
+[    13840] FP         TF0: function word 033000 000000, data word 05610052150  {FG p. 5, p. 17}
+[    13870] FP         TF0: function word 027000 000000, data word 00000000257  {FG p. 5, p. 17}
+[    13934] FP         TF0: function word 032000 000000, data word 14510070162  {FG p. 5, p. 17}
+[    13964] FP         TF0: function word 033000 000000, data word 15731671141  {FG p. 5, p. 17}
+[    13994] FP         TF0: function word 027000 000000, data word 00000000260  {FG p. 5, p. 17}
+[    14058] FP         TF0: function word 032000 000000, data word 15510071145  {FG p. 5, p. 17}
+[    14088] FP         TF0: function word 033000 000000, data word 14130664145  {FG p. 5, p. 17}
+[    14118] FP         TF0: function word 027000 000000, data word 00000000261  {FG p. 5, p. 17}
+[    14182] FP         TF0: function word 032000 000000, data word 14410067565  {FG p. 5, p. 17}
+[    14212] FP         TF0: function word 033000 000000, data word 16434664544  {FG p. 5, p. 17}
+[    14242] FP         TF0: function word 027000 000000, data word 00000000262  {FG p. 5, p. 17}
+[    14306] FP         TF0: function word 032000 000000, data word 14510064564  {FG p. 5, p. 17}
+[    14336] FP         TF0: function word 033000 000000, data word 16310063151  {FG p. 5, p. 17}
+[    14366] FP         TF0: function word 027000 000000, data word 00000000263  {FG p. 5, p. 17}
+[    14430] FP         TF0: function word 032000 000000, data word 14533062015  {FG p. 5, p. 17}
+[    14460] FP         TF0: function word 033000 000000, data word 01200000000  {FG p. 5, p. 17}
+[    14490] FP         TF0: function word 027000 000000, data word 00000000264  {FG p. 5, p. 17}
+[    14554] FP         TF0: function word 032000 000000, data word 14133462040  {FG p. 5, p. 17}
+[    14584] FP         TF0: function word 033000 000000, data word 16432062440  {FG p. 5, p. 17}
+[    14614] FP         TF0: function word 027000 000000, data word 00000000265  {FG p. 5, p. 17}
+[    14678] FP         TF0: function word 032000 000000, data word 16034467543  {FG p. 5, p. 17}
+[    14708] FP         TF0: function word 033000 000000, data word 14534671557  {FG p. 5, p. 17}
+[    14738] FP         TF0: function word 027000 000000, data word 00000000266  {FG p. 5, p. 17}
+[    14802] FP         TF0: function word 032000 000000, data word 16210071564  {FG p. 5, p. 17}
+[    14832] FP         TF0: function word 033000 000000, data word 15734070145  {FG p. 5, p. 17}
+[    14862] FP         TF0: function word 027000 000000, data word 00000000267  {FG p. 5, p. 17}
+[    14926] FP         TF0: function word 032000 000000, data word 14410064564  {FG p. 5, p. 17}
+[    14956] FP         TF0: function word 033000 000000, data word 05610050162  {FG p. 5, p. 17}
+[    14986] FP         TF0: function word 027000 000000, data word 00000000270  {FG p. 5, p. 17}
+[    15050] FP         TF0: function word 032000 000000, data word 15731671141  {FG p. 5, p. 17}
+[    15080] FP         TF0: function word 033000 000000, data word 15510071145  {FG p. 5, p. 17}
+[    15110] FP         TF0: function word 027000 000000, data word 00000000271  {FG p. 5, p. 17}
+[    15174] FP         TF0: function word 032000 000000, data word 15533673145  {FG p. 5, p. 17}
+[    15204] FP         TF0: function word 033000 000000, data word 14413406412  {FG p. 5, p. 17}
+[    15234] FP         TF0: function word 027000 000000, data word 00000000272  {FG p. 5, p. 17}
+[    15298] FP         TF0: function word 032000 000000, data word 01502445505  {FG p. 5, p. 17}
+[    15328] FP         TF0: function word 033000 000000, data word 12223442514  {FG p. 5, p. 17}
+[    15358] FP         TF0: function word 027000 000000, data word 00000000273  {FG p. 5, p. 17}
+[    15422] FP         TF0: function word 032000 000000, data word 07210062562  {FG p. 5, p. 17}
+[    15452] FP         TF0: function word 033000 000000, data word 16233671040  {FG p. 5, p. 17}
+[    15482] FP         TF0: function word 027000 000000, data word 00000000274  {FG p. 5, p. 17}
+[    15546] FP         TF0: function word 032000 000000, data word 14536064564  {FG p. 5, p. 17}
+[    15576] FP         TF0: function word 033000 000000, data word 05610050162  {FG p. 5, p. 17}
+[    15606] FP         TF0: function word 027000 000000, data word 00000000275  {FG p. 5, p. 17}
+[    15670] FP         TF0: function word 032000 000000, data word 15731671141  {FG p. 5, p. 17}
+[    15700] FP         TF0: function word 033000 000000, data word 15510071145  {FG p. 5, p. 17}
+[    15730] FP         TF0: function word 027000 000000, data word 00000000276  {FG p. 5, p. 17}
+[    15794] FP         TF0: function word 032000 000000, data word 15533673145  {FG p. 5, p. 17}
+[    15824] FP         TF0: function word 033000 000000, data word 14413406412  {FG p. 5, p. 17}
+[    15854] FP         TF0: function word 027000 000000, data word 00000000277  {FG p. 5, p. 17}
+[    15918] FP         TF0: function word 032000 000000, data word 01502445505  {FG p. 5, p. 17}
+[    15948] FP         TF0: function word 033000 000000, data word 12223442514  {FG p. 5, p. 17}
+[    15978] FP         TF0: function word 027000 000000, data word 00000000300  {FG p. 5, p. 17}
+[    16042] FP         TF0: function word 032000 000000, data word 07210061141  {FG p. 5, p. 17}
+[    16072] FP         TF0: function word 033000 000000, data word 14410061541  {FG p. 5, p. 17}
+[    16102] FP         TF0: function word 027000 000000, data word 00000000301  {FG p. 5, p. 17}
+[    16166] FP         TF0: function word 032000 000000, data word 15433027040  {FG p. 5, p. 17}
+[    16196] FP         TF0: function word 033000 000000, data word 12034467547  {FG p. 5, p. 17}
+[    16226] FP         TF0: function word 027000 000000, data word 00000000302  {FG p. 5, p. 17}
+[    16290] FP         TF0: function word 032000 000000, data word 16230266440  {FG p. 5, p. 17}
+[    16320] FP         TF0: function word 033000 000000, data word 16231266557  {FG p. 5, p. 17}
+[    16350] FP         TF0: function word 027000 000000, data word 00000000303  {FG p. 5, p. 17}
+[    16414] FP         TF0: function word 032000 000000, data word 16631262056  {FG p. 5, p. 17}
+[    16444] FP         TF0: function word 033000 000000, data word 01502400000  {FG p. 5, p. 17}
+[    16474] FP         TF0: function word 027000 000000, data word 00000000304  {FG p. 5, p. 17}
+[    16538] FP         TF0: function word 032000 000000, data word 01502445505  {FG p. 5, p. 17}
+[    16568] FP         TF0: function word 033000 000000, data word 12223442514  {FG p. 5, p. 17}
+[    16598] FP         TF0: function word 027000 000000, data word 00000000305  {FG p. 5, p. 17}
+[    16662] FP         TF0: function word 032000 000000, data word 07210070162  {FG p. 5, p. 17}
+[    16692] FP         TF0: function word 033000 000000, data word 15731671141  {FG p. 5, p. 17}
+[    16722] FP         TF0: function word 027000 000000, data word 00000000306  {FG p. 5, p. 17}
+[    16786] FP         TF0: function word 032000 000000, data word 15510062556  {FG p. 5, p. 17}
+[    16816] FP         TF0: function word 033000 000000, data word 14431262056  {FG p. 5, p. 17}
+[    16846] FP         TF0: function word 027000 000000, data word 00000000307  {FG p. 5, p. 17}
+[    16910] FP         TF0: function word 032000 000000, data word 01502400000  {FG p. 5, p. 17}
+[    16940] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    16970] FP         TF0: function word 027000 000000, data word 00000000310  {FG p. 5, p. 17}
+[    17034] FP         TF0: function word 032000 000000, data word 01502400000  {FG p. 5, p. 17}
+[    17064] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    17094] FP         TF0: function word 027000 000000, data word 00000000311  {FG p. 5, p. 17}
+[    17158] FP         TF0: function word 032000 000000, data word 15600000000  {FG p. 5, p. 17}
+[    17188] FP         TF0: function word 033000 000000, data word 00022467100  {FG p. 5, p. 17}
+[    17218] FP         TF0: function word 027000 000000, data word 00000001000  {FG p. 5, p. 17}
+[    17282] FP         TF0: function word 032000 000000, data word 00000000113  {FG p. 5, p. 17}
+[    17312] FP         TF0: function word 033000 000000, data word 15640000000  {FG p. 5, p. 17}
+[    17342] FP         TF0: function word 027000 000000, data word 00000001001  {FG p. 5, p. 17}
+[    17406] FP         TF0: function word 032000 000000, data word 00023067300  {FG p. 5, p. 17}
+[    17436] FP         TF0: function word 033000 000000, data word 00000000115  {FG p. 5, p. 17}
+[    17466] FP         TF0: function word 027000 000000, data word 00000001002  {FG p. 5, p. 17}
+[    17530] FP         TF0: function word 032000 000000, data word 15700000000  {FG p. 5, p. 17}
+[    17560] FP         TF0: function word 033000 000000, data word 00023467500  {FG p. 5, p. 17}
+[    17590] FP         TF0: function word 027000 000000, data word 00000001003  {FG p. 5, p. 17}
+[    17654] FP         TF0: function word 032000 000000, data word 00000000117  {FG p. 5, p. 17}
+[    17684] FP         TF0: function word 033000 000000, data word 15740000000  {FG p. 5, p. 17}
+[    17714] FP         TF0: function word 027000 000000, data word 00000001004  {FG p. 5, p. 17}
+[    17778] FP         TF0: function word 032000 000000, data word 00024067700  {FG p. 5, p. 17}
+[    17808] FP         TF0: function word 033000 000000, data word 00000000121  {FG p. 5, p. 17}
+[    17838] FP         TF0: function word 027000 000000, data word 00000001005  {FG p. 5, p. 17}
+[    17902] FP         TF0: function word 032000 000000, data word 26000067000  {FG p. 5, p. 17}
+[    17932] FP         TF0: function word 033000 000000, data word 00000000122  {FG p. 5, p. 17}
+[    17962] FP         TF0: function word 027000 000000, data word 00000001006  {FG p. 5, p. 17}
+[    18026] FP         TF0: function word 032000 000000, data word 26000267000  {FG p. 5, p. 17}
+[    18056] FP         TF0: function word 033000 000000, data word 00000000123  {FG p. 5, p. 17}
+[    18086] FP         TF0: function word 027000 000000, data word 00000001007  {FG p. 5, p. 17}
+[    18150] FP         TF0: function word 032000 000000, data word 26000467000  {FG p. 5, p. 17}
+[    18180] FP         TF0: function word 033000 000000, data word 00000000124  {FG p. 5, p. 17}
+[    18210] FP         TF0: function word 027000 000000, data word 00000001010  {FG p. 5, p. 17}
+[    18274] FP         TF0: function word 032000 000000, data word 26000667000  {FG p. 5, p. 17}
+[    18304] FP         TF0: function word 033000 000000, data word 00000000125  {FG p. 5, p. 17}
+[    18334] FP         TF0: function word 027000 000000, data word 00000001011  {FG p. 5, p. 17}
+[    18398] FP         TF0: function word 032000 000000, data word 26001067000  {FG p. 5, p. 17}
+[    18428] FP         TF0: function word 033000 000000, data word 00000000126  {FG p. 5, p. 17}
+[    18458] FP         TF0: function word 027000 000000, data word 00000001012  {FG p. 5, p. 17}
+[    18522] FP         TF0: function word 032000 000000, data word 26001267000  {FG p. 5, p. 17}
+[    18552] FP         TF0: function word 033000 000000, data word 00000000127  {FG p. 5, p. 17}
+[    18582] FP         TF0: function word 027000 000000, data word 00000001013  {FG p. 5, p. 17}
+[    18646] FP         TF0: function word 032000 000000, data word 26001467000  {FG p. 5, p. 17}
+[    18676] FP         TF0: function word 033000 000000, data word 00000000130  {FG p. 5, p. 17}
+[    18706] FP         TF0: function word 027000 000000, data word 00000001014  {FG p. 5, p. 17}
+[    18770] FP         TF0: function word 032000 000000, data word 26001667000  {FG p. 5, p. 17}
+[    18800] FP         TF0: function word 033000 000000, data word 00000000131  {FG p. 5, p. 17}
+[    18830] FP         TF0: function word 027000 000000, data word 00000001015  {FG p. 5, p. 17}
+[    18894] FP         TF0: function word 032000 000000, data word 15420000000  {FG p. 5, p. 17}
+[    18924] FP         TF0: function word 033000 000000, data word 00022215010  {FG p. 5, p. 17}
+[    18954] FP         TF0: function word 027000 000000, data word 00000001016  {FG p. 5, p. 17}
+[    19018] FP         TF0: function word 032000 000000, data word 00000004355  {FG p. 5, p. 17}
+[    19048] FP         TF0: function word 033000 000000, data word 10020000160  {FG p. 5, p. 17}
+[    19078] FP         TF0: function word 027000 000000, data word 00000001017  {FG p. 5, p. 17}
+[    19142] FP         TF0: function word 032000 000000, data word 05444442600  {FG p. 5, p. 17}
+[    19172] FP         TF0: function word 033000 000000, data word 00000004632  {FG p. 5, p. 17}
+[    19202] FP         TF0: function word 027000 000000, data word 00000001020  {FG p. 5, p. 17}
+[    19266] FP         TF0: function word 032000 000000, data word 00561440100  {FG p. 5, p. 17}
+[    19296] FP         TF0: function word 033000 000000, data word 00040426201  {FG p. 5, p. 17}
+[    19326] FP         TF0: function word 027000 000000, data word 00000001021  {FG p. 5, p. 17}
+[    19390] FP         TF0: function word 032000 000000, data word 10540000000  {FG p. 5, p. 17}
+[    19420] FP         TF0: function word 033000 000000, data word 01146402706  {FG p. 5, p. 17}
+[    19450] FP         TF0: function word 027000 000000, data word 00000001022  {FG p. 5, p. 17}
+[    19514] FP         TF0: function word 032000 000000, data word 00001066100  {FG p. 5, p. 17}
+[    19544] FP         TF0: function word 033000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    19574] FP         TF0: function word 027000 000000, data word 00000001023  {FG p. 5, p. 17}
+[    19638] FP         TF0: function word 032000 000000, data word 15440000000  {FG p. 5, p. 17}
+[    19668] FP         TF0: function word 033000 000000, data word 00032302312  {FG p. 5, p. 17}
+[    19698] FP         TF0: function word 027000 000000, data word 00000001024  {FG p. 5, p. 17}
+[    19762] FP         TF0: function word 032000 000000, data word 03006000000  {FG p. 5, p. 17}
+[    19792] FP         TF0: function word 033000 000000, data word 01043466200  {FG p. 5, p. 17}
+[    19822] FP         TF0: function word 027000 000000, data word 00000001025  {FG p. 5, p. 17}
+[    19886] FP         TF0: function word 032000 000000, data word 00000000152  {FG p. 5, p. 17}
+[    19916] FP         TF0: function word 033000 000000, data word 20462414030  {FG p. 5, p. 17}
+[    19946] FP         TF0: function word 027000 000000, data word 00000001026  {FG p. 5, p. 17}
+[    20010] FP         TF0: function word 032000 000000, data word 00000004230  {FG p. 5, p. 17}
+[    20040] FP         TF0: function word 033000 000000, data word 15440000000  {FG p. 5, p. 17}
+[    20070] FP         TF0: function word 027000 000000, data word 00000001027  {FG p. 5, p. 17}
+[    20134] FP         TF0: function word 032000 000000, data word 00033502312  {FG p. 5, p. 17}
+[    20164] FP         TF0: function word 033000 000000, data word 03006000000  {FG p. 5, p. 17}
+[    20194] FP         TF0: function word 027000 000000, data word 00000001030  {FG p. 5, p. 17}
+[    20258] FP         TF0: function word 032000 000000, data word 01050666200  {FG p. 5, p. 17}
+[    20288] FP         TF0: function word 033000 000000, data word 00000000157  {FG p. 5, p. 17}
+[    20318] FP         TF0: function word 027000 000000, data word 00000001031  {FG p. 5, p. 17}
+[    20382] FP         TF0: function word 032000 000000, data word 20462414030  {FG p. 5, p. 17}
+[    20412] FP         TF0: function word 033000 000000, data word 00000004242  {FG p. 5, p. 17}
+[    20442] FP         TF0: function word 027000 000000, data word 00000001032  {FG p. 5, p. 17}
+[    20506] FP         TF0: function word 032000 000000, data word 05460266200  {FG p. 5, p. 17}
+[    20536] FP         TF0: function word 033000 000000, data word 00000000153  {FG p. 5, p. 17}
+[    20566] FP         TF0: function word 027000 000000, data word 00000001033  {FG p. 5, p. 17}
+[    20630] FP         TF0: function word 032000 000000, data word 20462414030  {FG p. 5, p. 17}
+[    20660] FP         TF0: function word 033000 000000, data word 00000004314  {FG p. 5, p. 17}
+[    20690] FP         TF0: function word 027000 000000, data word 00000001034  {FG p. 5, p. 17}
+[    20754] FP         TF0: function word 032000 000000, data word 05460466200  {FG p. 5, p. 17}
+[    20784] FP         TF0: function word 033000 000000, data word 00000000154  {FG p. 5, p. 17}
+[    20814] FP         TF0: function word 027000 000000, data word 00000001035  {FG p. 5, p. 17}
+[    20878] FP         TF0: function word 032000 000000, data word 20462414030  {FG p. 5, p. 17}
+[    20908] FP         TF0: function word 033000 000000, data word 00000004314  {FG p. 5, p. 17}
+[    20938] FP         TF0: function word 027000 000000, data word 00000001036  {FG p. 5, p. 17}
+[    21002] FP         TF0: function word 032000 000000, data word 05460666200  {FG p. 5, p. 17}
+[    21032] FP         TF0: function word 033000 000000, data word 00000000155  {FG p. 5, p. 17}
+[    21062] FP         TF0: function word 027000 000000, data word 00000001037  {FG p. 5, p. 17}
+[    21126] FP         TF0: function word 032000 000000, data word 20462414030  {FG p. 5, p. 17}
+[    21156] FP         TF0: function word 033000 000000, data word 00000004314  {FG p. 5, p. 17}
+[    21186] FP         TF0: function word 027000 000000, data word 00000001040  {FG p. 5, p. 17}
+[    21250] FP         TF0: function word 032000 000000, data word 10020000253  {FG p. 5, p. 17}
+[    21280] FP         TF0: function word 033000 000000, data word 05440242600  {FG p. 5, p. 17}
+[    21310] FP         TF0: function word 027000 000000, data word 00000001041  {FG p. 5, p. 17}
+[    21374] FP         TF0: function word 032000 000000, data word 00000004632  {FG p. 5, p. 17}
+[    21404] FP         TF0: function word 033000 000000, data word 00561403000  {FG p. 5, p. 17}
+[    21434] FP         TF0: function word 027000 000000, data word 00000001042  {FG p. 5, p. 17}
+[    21498] FP         TF0: function word 032000 000000, data word 00000004105  {FG p. 5, p. 17}
+[    21528] FP         TF0: function word 033000 000000, data word 10020000203  {FG p. 5, p. 17}
+[    21558] FP         TF0: function word 027000 000000, data word 00000001043  {FG p. 5, p. 17}
+[    21622] FP         TF0: function word 032000 000000, data word 05445442600  {FG p. 5, p. 17}
+[    21652] FP         TF0: function word 033000 000000, data word 00000004632  {FG p. 5, p. 17}
+[    21682] FP         TF0: function word 027000 000000, data word 00000001044  {FG p. 5, p. 17}
+[    21746] FP         TF0: function word 032000 000000, data word 00561403000  {FG p. 5, p. 17}
+[    21776] FP         TF0: function word 033000 000000, data word 00000004105  {FG p. 5, p. 17}
+[    21806] FP         TF0: function word 027000 000000, data word 00000001045  {FG p. 5, p. 17}
+[    21870] FP         TF0: function word 032000 000000, data word 10020000231  {FG p. 5, p. 17}
+[    21900] FP         TF0: function word 033000 000000, data word 05444442600  {FG p. 5, p. 17}
+[    21930] FP         TF0: function word 027000 000000, data word 00000001046  {FG p. 5, p. 17}
+[    21994] FP         TF0: function word 032000 000000, data word 00000004632  {FG p. 5, p. 17}
+[    22024] FP         TF0: function word 033000 000000, data word 00561403000  {FG p. 5, p. 17}
+[    22054] FP         TF0: function word 027000 000000, data word 00000001047  {FG p. 5, p. 17}
+[    22118] FP         TF0: function word 032000 000000, data word 00000004105  {FG p. 5, p. 17}
+[    22148] FP         TF0: function word 033000 000000, data word 00001315100  {FG p. 5, p. 17}
+[    22178] FP         TF0: function word 027000 000000, data word 00000001050  {FG p. 5, p. 17}
+[    22242] FP         TF0: function word 032000 000000, data word 22034026303  {FG p. 5, p. 17}
+[    22272] FP         TF0: function word 033000 000000, data word 05500026601  {FG p. 5, p. 17}
+[    22302] FP         TF0: function word 027000 000000, data word 00000001051  {FG p. 5, p. 17}
+[    22366] FP         TF0: function word 032000 000000, data word 05522116400  {FG p. 5, p. 17}
+[    22396] FP         TF0: function word 033000 000000, data word 23520112513  {FG p. 5, p. 17}
+[    22426] FP         TF0: function word 027000 000000, data word 00000001052  {FG p. 5, p. 17}
+[    22490] FP         TF0: function word 032000 000000, data word 22037316660  {FG p. 5, p. 17}
+[    22520] FP         TF0: function word 033000 000000, data word 21133510470  {FG p. 5, p. 17}
+[    22550] FP         TF0: function word 027000 000000, data word 00000001053  {FG p. 5, p. 17}
+[    22614] FP         TF0: function word 032000 000000, data word 20711221556  {FG p. 5, p. 17}
+[    22644] FP         TF0: function word 033000 000000, data word 02201200000  {FG p. 5, p. 17}
+[    22674] FP         TF0: function word 027000 000000, data word 00000001054  {FG p. 5, p. 17}
+[    22738] FP         TF0: function word 032000 000000, data word 01052465404  {FG p. 5, p. 17}
+[    22768] FP         TF0: function word 033000 000000, data word 00000000132  {FG p. 5, p. 17}
+[    22798] FP         TF0: function word 027000 000000, data word 00000001055  {FG p. 5, p. 17}
+[    22862] FP         TF0: function word 032000 000000, data word 04111426502  {FG p. 5, p. 17}
+[    22892] FP         TF0: function word 033000 000000, data word 04333011005  {FG p. 5, p. 17}
+[    22922] FP         TF0: function word 027000 000000, data word 00000001056  {FG p. 5, p. 17}
+[    22986] FP         TF0: function word 032000 000000, data word 00000004250  {FG p. 5, p. 17}
+[    23016] FP         TF0: function word 033000 000000, data word 10020000132  {FG p. 5, p. 17}
+[    23046] FP         TF0: function word 027000 000000, data word 00000001057  {FG p. 5, p. 17}
+[    23110] FP         TF0: function word 032000 000000, data word 05440442600  {FG p. 5, p. 17}
+[    23140] FP         TF0: function word 033000 000000, data word 00000004632  {FG p. 5, p. 17}
+[    23170] FP         TF0: function word 027000 000000, data word 00000001060  {FG p. 5, p. 17}
+[    23234] FP         TF0: function word 032000 000000, data word 00561440100  {FG p. 5, p. 17}
+[    23264] FP         TF0: function word 033000 000000, data word 00062226201  {FG p. 5, p. 17}
+[    23294] FP         TF0: function word 027000 000000, data word 00000001061  {FG p. 5, p. 17}
+[    23358] FP         TF0: function word 032000 000000, data word 00561403000  {FG p. 5, p. 17}
+[    23388] FP         TF0: function word 033000 000000, data word 00000004105  {FG p. 5, p. 17}
+[    23418] FP         TF0: function word 027000 000000, data word 00000001062  {FG p. 5, p. 17}
+[    23482] FP         TF0: function word 032000 000000, data word 26020667100  {FG p. 5, p. 17}
+[    23512] FP         TF0: function word 033000 000000, data word 00000000111  {FG p. 5, p. 17}
+[    23542] FP         TF0: function word 027000 000000, data word 00000001063  {FG p. 5, p. 17}
+[    23606] FP         TF0: function word 032000 000000, data word 05500221334  {FG p. 5, p. 17}
+[    23636] FP         TF0: function word 033000 000000, data word 05501022334  {FG p. 5, p. 17}
+[    23666] FP         TF0: function word 027000 000000, data word 00000001064  {FG p. 5, p. 17}
+[    23730] FP         TF0: function word 032000 000000, data word 15020600000  {FG p. 5, p. 17}
+[    23760] FP         TF0: function word 033000 000000, data word 00027267100  {FG p. 5, p. 17}
+[    23790] FP         TF0: function word 027000 000000, data word 00000001065  {FG p. 5, p. 17}
+[    23854] FP         TF0: function word 032000 000000, data word 00000000104  {FG p. 5, p. 17}
+[    23884] FP         TF0: function word 033000 000000, data word 15020600000  {FG p. 5, p. 17}
+[    23914] FP         TF0: function word 027000 000000, data word 00000001066  {FG p. 5, p. 17}
+[    23978] FP         TF0: function word 032000 000000, data word 00027467100  {FG p. 5, p. 17}
+[    24008] FP         TF0: function word 033000 000000, data word 00000000105  {FG p. 5, p. 17}
+[    24038] FP         TF0: function word 027000 000000, data word 00000001067  {FG p. 5, p. 17}
+[    24102] FP         TF0: function word 032000 000000, data word 15020600000  {FG p. 5, p. 17}
+[    24132] FP         TF0: function word 033000 000000, data word 00027667100  {FG p. 5, p. 17}
+[    24162] FP         TF0: function word 027000 000000, data word 00000001070  {FG p. 5, p. 17}
+[    24226] FP         TF0: function word 032000 000000, data word 00000000106  {FG p. 5, p. 17}
+[    24256] FP         TF0: function word 033000 000000, data word 15020600000  {FG p. 5, p. 17}
+[    24286] FP         TF0: function word 027000 000000, data word 00000001071  {FG p. 5, p. 17}
+[    24350] FP         TF0: function word 032000 000000, data word 00030067100  {FG p. 5, p. 17}
+[    24380] FP         TF0: function word 033000 000000, data word 00000000107  {FG p. 5, p. 17}
+[    24410] FP         TF0: function word 027000 000000, data word 00000001072  {FG p. 5, p. 17}
+[    24474] FP         TF0: function word 032000 000000, data word 00000666100  {FG p. 5, p. 17}
+[    24504] FP         TF0: function word 033000 000000, data word 00000000105  {FG p. 5, p. 17}
+[    24534] FP         TF0: function word 027000 000000, data word 00000001073  {FG p. 5, p. 17}
+[    24598] FP         TF0: function word 032000 000000, data word 12040000000  {FG p. 5, p. 17}
+[    24628] FP         TF0: function word 033000 000000, data word 00400100312  {FG p. 5, p. 17}
+[    24658] FP         TF0: function word 027000 000000, data word 00000001074  {FG p. 5, p. 17}
+[    24722] FP         TF0: function word 032000 000000, data word 03206000000  {FG p. 5, p. 17}
+[    24752] FP         TF0: function word 033000 000000, data word 01107516277  {FG p. 5, p. 17}
+[    24782] FP         TF0: function word 027000 000000, data word 00000001075  {FG p. 5, p. 17}
+[    24846] FP         TF0: function word 032000 000000, data word 20062414030  {FG p. 5, p. 17}
+[    24876] FP         TF0: function word 033000 000000, data word 00000004430  {FG p. 5, p. 17}
+[    24906] FP         TF0: function word 027000 000000, data word 00000001076  {FG p. 5, p. 17}
+[    24970] FP         TF0: function word 032000 000000, data word 23440305332  {FG p. 5, p. 17}
+[    25000] FP         TF0: function word 033000 000000, data word 03206000000  {FG p. 5, p. 17}
+[    25030] FP         TF0: function word 027000 000000, data word 00000001077  {FG p. 5, p. 17}
+[    25094] FP         TF0: function word 032000 000000, data word 01104466100  {FG p. 5, p. 17}
+[    25124] FP         TF0: function word 033000 000000, data word 00000000112  {FG p. 5, p. 17}
+[    25154] FP         TF0: function word 027000 000000, data word 00000001100  {FG p. 5, p. 17}
+[    25218] FP         TF0: function word 032000 000000, data word 21262414030  {FG p. 5, p. 17}
+[    25248] FP         TF0: function word 033000 000000, data word 00000004462  {FG p. 5, p. 17}
+[    25278] FP         TF0: function word 027000 000000, data word 00000001101  {FG p. 5, p. 17}
+[    25342] FP         TF0: function word 032000 000000, data word 23440505312  {FG p. 5, p. 17}
+[    25372] FP         TF0: function word 033000 000000, data word 03006000000  {FG p. 5, p. 17}
+[    25402] FP         TF0: function word 027000 000000, data word 00000001102  {FG p. 5, p. 17}
+[    25466] FP         TF0: function word 032000 000000, data word 01111116203  {FG p. 5, p. 17}
+[    25496] FP         TF0: function word 033000 000000, data word 21262414030  {FG p. 5, p. 17}
+[    25526] FP         TF0: function word 027000 000000, data word 00000001103  {FG p. 5, p. 17}
+[    25590] FP         TF0: function word 032000 000000, data word 00000004527  {FG p. 5, p. 17}
+[    25620] FP         TF0: function word 033000 000000, data word 10020000300  {FG p. 5, p. 17}
+[    25650] FP         TF0: function word 027000 000000, data word 00000001104  {FG p. 5, p. 17}
+[    25714] FP         TF0: function word 032000 000000, data word 05441203000  {FG p. 5, p. 17}
+[    25744] FP         TF0: function word 033000 000000, data word 00000004447  {FG p. 5, p. 17}
+[    25774] FP         TF0: function word 027000 000000, data word 00000001105  {FG p. 5, p. 17}
+[    25838] FP         TF0: function word 032000 000000, data word 10020000273  {FG p. 5, p. 17}
+[    25868] FP         TF0: function word 033000 000000, data word 05441203000  {FG p. 5, p. 17}
+[    25898] FP         TF0: function word 027000 000000, data word 00000001106  {FG p. 5, p. 17}
+[    25962] FP         TF0: function word 032000 000000, data word 00000004447  {FG p. 5, p. 17}
+[    25992] FP         TF0: function word 033000 000000, data word 10020000254  {FG p. 5, p. 17}
+[    26022] FP         TF0: function word 027000 000000, data word 00000001107  {FG p. 5, p. 17}
+[    26086] FP         TF0: function word 032000 000000, data word 05443603000  {FG p. 5, p. 17}
+[    26116] FP         TF0: function word 033000 000000, data word 00000004447  {FG p. 5, p. 17}
+[    26146] FP         TF0: function word 027000 000000, data word 00000001110  {FG p. 5, p. 17}
+[    26210] FP         TF0: function word 032000 000000, data word 10020000305  {FG p. 5, p. 17}
+[    26240] FP         TF0: function word 033000 000000, data word 05441042600  {FG p. 5, p. 17}
+[    26270] FP         TF0: function word 027000 000000, data word 00000001111  {FG p. 5, p. 17}
+[    26334] FP         TF0: function word 032000 000000, data word 00000004632  {FG p. 5, p. 17}
+[    26364] FP         TF0: function word 033000 000000, data word 00561516100  {FG p. 5, p. 17}
+[    26394] FP         TF0: function word 027000 000000, data word 00000001112  {FG p. 5, p. 17}
+[    26458] FP         TF0: function word 032000 000000, data word 15620000000  {FG p. 5, p. 17}
+[    26488] FP         TF0: function word 033000 000000, data word 00022203000  {FG p. 5, p. 17}
+[    26518] FP         TF0: function word 027000 000000, data word 00000001113  {FG p. 5, p. 17}
+[    26582] FP         TF0: function word 032000 000000, data word 00000004105  {FG p. 5, p. 17}
+[    26612] FP         TF0: function word 033000 000000, data word 15420000000  {FG p. 5, p. 17}
+[    26642] FP         TF0: function word 027000 000000, data word 00000001114  {FG p. 5, p. 17}
+[    26706] FP         TF0: function word 032000 000000, data word 00022666200  {FG p. 5, p. 17}
+[    26736] FP         TF0: function word 033000 000000, data word 00000000114  {FG p. 5, p. 17}
+[    26766] FP         TF0: function word 027000 000000, data word 00000001115  {FG p. 5, p. 17}
+[    26830] FP         TF0: function word 032000 000000, data word 15460000000  {FG p. 5, p. 17}
+[    26860] FP         TF0: function word 033000 000000, data word 00021466400  {FG p. 5, p. 17}
+[    26890] FP         TF0: function word 027000 000000, data word 00000001116  {FG p. 5, p. 17}
+[    26954] FP         TF0: function word 032000 000000, data word 00000000107  {FG p. 5, p. 17}
+[    26984] FP         TF0: function word 033000 000000, data word 21122704652  {FG p. 5, p. 17}
+[    27014] FP         TF0: function word 027000 000000, data word 00000001117  {FG p. 5, p. 17}
+[    27078] FP         TF0: function word 032000 000000, data word 21371417070  {FG p. 5, p. 17}
+[    27108] FP         TF0: function word 033000 000000, data word 00000004422  {FG p. 5, p. 17}
+[    27138] FP         TF0: function word 027000 000000, data word 00000001120  {FG p. 5, p. 17}
+[    27202] FP         TF0: function word 032000 000000, data word 12160000000  {FG p. 5, p. 17}
+[    27232] FP         TF0: function word 033000 000000, data word 00020105772  {FG p. 5, p. 17}
+[    27262] FP         TF0: function word 027000 000000, data word 00000001121  {FG p. 5, p. 17}
+[    27326] FP         TF0: function word 032000 000000, data word 03616000000  {FG p. 5, p. 17}
+[    27356] FP         TF0: function word 033000 000000, data word 01104414020  {FG p. 5, p. 17}
+[    27386] FP         TF0: function word 027000 000000, data word 00000001122  {FG p. 5, p. 17}
+[    27450] FP         TF0: function word 032000 000000, data word 00000004533  {FG p. 5, p. 17}
+[    27480] FP         TF0: function word 033000 000000, data word 05032024220  {FG p. 5, p. 17}
+[    27510] FP         TF0: function word 027000 000000, data word 00000001123  {FG p. 5, p. 17}
+[    27574] FP         TF0: function word 032000 000000, data word 10540000000  {FG p. 5, p. 17}
+[    27604] FP         TF0: function word 033000 000000, data word 01146402706  {FG p. 5, p. 17}
+[    27634] FP         TF0: function word 027000 000000, data word 00000001124  {FG p. 5, p. 17}
+[    27698] FP         TF0: function word 032000 000000, data word 00600000000  {FG p. 5, p. 17}
+[    27728] FP         TF0: function word 033000 000000, data word 01126715100  {FG p. 5, p. 17}
+[    27758] FP         TF0: function word 027000 000000, data word 00000001125  {FG p. 5, p. 17}
+[    27822] FP         TF0: function word 032000 000000, data word 15620000000  {FG p. 5, p. 17}
+[    27852] FP         TF0: function word 033000 000000, data word 00022666100  {FG p. 5, p. 17}
+[    27882] FP         TF0: function word 027000 000000, data word 00000001126  {FG p. 5, p. 17}
+[    27946] FP         TF0: function word 032000 000000, data word 00000000134  {FG p. 5, p. 17}
+[    27976] FP         TF0: function word 033000 000000, data word 15620000000  {FG p. 5, p. 17}
+[    28006] FP         TF0: function word 027000 000000, data word 00000001127  {FG p. 5, p. 17}
+[    28070] FP         TF0: function word 032000 000000, data word 00021266000  {FG p. 5, p. 17}
+[    28100] FP         TF0: function word 033000 000000, data word 00000000122  {FG p. 5, p. 17}
+[    28130] FP         TF0: function word 027000 000000, data word 00000001130  {FG p. 5, p. 17}
+[    28194] FP         TF0: function word 032000 000000, data word 05000066000  {FG p. 5, p. 17}
+[    28224] FP         TF0: function word 033000 000000, data word 00000000123  {FG p. 5, p. 17}
+[    28254] FP         TF0: function word 027000 000000, data word 00000001131  {FG p. 5, p. 17}
+[    28318] FP         TF0: function word 032000 000000, data word 05020066000  {FG p. 5, p. 17}
+[    28348] FP         TF0: function word 033000 000000, data word 00000000124  {FG p. 5, p. 17}
+[    28378] FP         TF0: function word 027000 000000, data word 00000001132  {FG p. 5, p. 17}
+[    28442] FP         TF0: function word 032000 000000, data word 05040066000  {FG p. 5, p. 17}
+[    28472] FP         TF0: function word 033000 000000, data word 00000000125  {FG p. 5, p. 17}
+[    28502] FP         TF0: function word 027000 000000, data word 00000001133  {FG p. 5, p. 17}
+[    28566] FP         TF0: function word 032000 000000, data word 05060066000  {FG p. 5, p. 17}
+[    28596] FP         TF0: function word 033000 000000, data word 00000000126  {FG p. 5, p. 17}
+[    28626] FP         TF0: function word 027000 000000, data word 00000001134  {FG p. 5, p. 17}
+[    28690] FP         TF0: function word 032000 000000, data word 05100066000  {FG p. 5, p. 17}
+[    28720] FP         TF0: function word 033000 000000, data word 00000000127  {FG p. 5, p. 17}
+[    28750] FP         TF0: function word 027000 000000, data word 00000001135  {FG p. 5, p. 17}
+[    28814] FP         TF0: function word 032000 000000, data word 05120066000  {FG p. 5, p. 17}
+[    28844] FP         TF0: function word 033000 000000, data word 00000000130  {FG p. 5, p. 17}
+[    28874] FP         TF0: function word 027000 000000, data word 00000001136  {FG p. 5, p. 17}
+[    28938] FP         TF0: function word 032000 000000, data word 05140066000  {FG p. 5, p. 17}
+[    28968] FP         TF0: function word 033000 000000, data word 00000000131  {FG p. 5, p. 17}
+[    28998] FP         TF0: function word 027000 000000, data word 00000001137  {FG p. 5, p. 17}
+[    29062] FP         TF0: function word 032000 000000, data word 05160066000  {FG p. 5, p. 17}
+[    29092] FP         TF0: function word 033000 000000, data word 00000000112  {FG p. 5, p. 17}
+[    29122] FP         TF0: function word 027000 000000, data word 00000001140  {FG p. 5, p. 17}
+[    29186] FP         TF0: function word 032000 000000, data word 15420000000  {FG p. 5, p. 17}
+[    29216] FP         TF0: function word 033000 000000, data word 00022666200  {FG p. 5, p. 17}
+[    29246] FP         TF0: function word 027000 000000, data word 00000001141  {FG p. 5, p. 17}
+[    29310] FP         TF0: function word 032000 000000, data word 00000000114  {FG p. 5, p. 17}
+[    29340] FP         TF0: function word 033000 000000, data word 15460000000  {FG p. 5, p. 17}
+[    29370] FP         TF0: function word 027000 000000, data word 00000001142  {FG p. 5, p. 17}
+[    29434] FP         TF0: function word 032000 000000, data word 00023266400  {FG p. 5, p. 17}
+[    29464] FP         TF0: function word 033000 000000, data word 00000000116  {FG p. 5, p. 17}
+[    29494] FP         TF0: function word 027000 000000, data word 00000001143  {FG p. 5, p. 17}
+[    29558] FP         TF0: function word 032000 000000, data word 15520000000  {FG p. 5, p. 17}
+[    29588] FP         TF0: function word 033000 000000, data word 00023666600  {FG p. 5, p. 17}
+[    29618] FP         TF0: function word 027000 000000, data word 00000001144  {FG p. 5, p. 17}
+[    29682] FP         TF0: function word 032000 000000, data word 00000000120  {FG p. 5, p. 17}
+[    29712] FP         TF0: function word 033000 000000, data word 15560000000  {FG p. 5, p. 17}
+[    29742] FP         TF0: function word 027000 000000, data word 00000001145  {FG p. 5, p. 17}
+[    29806] FP         TF0: function word 032000 000000, data word 00024200003  {FG p. 5, p. 17}
+[    29836] FP         TF0: function word 033000 000000, data word 14420267100  {FG p. 5, p. 17}
+[    29866] FP         TF0: function word 027000 000000, data word 00000001146  {FG p. 5, p. 17}
+[    29930] FP         TF0: function word 032000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    29960] FP         TF0: function word 033000 000000, data word 00000426301  {FG p. 5, p. 17}
+[    29990] FP         TF0: function word 027000 000000, data word 00000001147  {FG p. 5, p. 17}
+[    30054] FP         TF0: function word 032000 000000, data word 04022621223  {FG p. 5, p. 17}
+[    30084] FP         TF0: function word 033000 000000, data word 02200400000  {FG p. 5, p. 17}
+[    30114] FP         TF0: function word 027000 000000, data word 00000001150  {FG p. 5, p. 17}
+[    30178] FP         TF0: function word 032000 000000, data word 01146402707  {FG p. 5, p. 17}
+[    30208] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    30238] FP         TF0: function word 027000 000000, data word 00000001151  {FG p. 5, p. 17}
+[    30302] FP         TF0: function word 032000 000000, data word 23400253100  {FG p. 5, p. 17}
+[    30332] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    30362] FP         TF0: function word 027000 000000, data word 00000010000  {FG p. 5, p. 17}
+[    30426] FP         TF0: function word 032000 000000, data word 00000000004  {FG p. 5, p. 17}
+[    30456] FP         TF0: function word 033000 000000, data word 12640000000  {FG p. 5, p. 17}
+[    30486] FP         TF0: function word 027000 000000, data word 00000010001  {FG p. 5, p. 17}
+[    30550] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    30580] FP         TF0: function word 033000 000000, data word 00005000001  {FG p. 5, p. 17}
+[    30610] FP         TF0: function word 027000 000000, data word 00000010002  {FG p. 5, p. 17}
+[    30674] FP         TF0: function word 032000 000000, data word 23400400001  {FG p. 5, p. 17}
+[    30704] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    30734] FP         TF0: function word 027000 000000, data word 00000010003  {FG p. 5, p. 17}
+[    30798] FP         TF0: function word 032000 000000, data word 01502444145  {FG p. 5, p. 17}
+[    30828] FP         TF0: function word 033000 000000, data word 15433067440  {FG p. 5, p. 17}
+[    30858] FP         TF0: function word 027000 000000, data word 00000010004  {FG p. 5, p. 17}
+[    30922] FP         TF0: function word 032000 000000, data word 14634467555  {FG p. 5, p. 17}
+[    30952] FP         TF0: function word 033000 000000, data word 04030220103  {FG p. 5, p. 17}
+[    30982] FP         TF0: function word 027000 000000, data word 00000010005  {FG p. 5, p. 17}
+[    31046] FP         TF0: function word 032000 000000, data word 12220254455  {FG p. 5, p. 17}
+[    31076] FP         TF0: function word 033000 000000, data word 06210061141  {FG p. 5, p. 17}
+[    31106] FP         TF0: function word 027000 000000, data word 00000010006  {FG p. 5, p. 17}
+[    31170] FP         TF0: function word 032000 000000, data word 14332663562  {FG p. 5, p. 17}
+[    31200] FP         TF0: function word 033000 000000, data word 15735267144  {FG p. 5, p. 17}
+[    31230] FP         TF0: function word 027000 000000, data word 00000010007  {FG p. 5, p. 17}
+[    31294] FP         TF0: function word 032000 000000, data word 04034071157  {FG p. 5, p. 17}
+[    31324] FP         TF0: function word 033000 000000, data word 14331271563  {FG p. 5, p. 17}
+[    31354] FP         TF0: function word 027000 000000, data word 00000010010  {FG p. 5, p. 17}
+[    31418] FP         TF0: function word 032000 000000, data word 15734427015  {FG p. 5, p. 17}
+[    31448] FP         TF0: function word 033000 000000, data word 01200000000  {FG p. 5, p. 17}
+[    31478] FP         TF0: function word 027000 000000, data word 00000010011  {FG p. 5, p. 17}
+[    31542] FP         TF0: function word 032000 000000, data word 12432064563  {FG p. 5, p. 17}
+[    31572] FP         TF0: function word 033000 000000, data word 04034071157  {FG p. 5, p. 17}
+[    31602] FP         TF0: function word 027000 000000, data word 00000010012  {FG p. 5, p. 17}
+[    31666] FP         TF0: function word 032000 000000, data word 14734460555  {FG p. 5, p. 17}
+[    31696] FP         TF0: function word 033000 000000, data word 04033064566  {FG p. 5, p. 17}
+[    31726] FP         TF0: function word 027000 000000, data word 00000010013  {FG p. 5, p. 17}
+[    31790] FP         TF0: function word 032000 000000, data word 14534620151  {FG p. 5, p. 17}
+[    31820] FP         TF0: function word 033000 000000, data word 15610064564  {FG p. 5, p. 17}
+[    31850] FP         TF0: function word 027000 000000, data word 00000010014  {FG p. 5, p. 17}
+[    31914] FP         TF0: function word 032000 000000, data word 16310067567  {FG p. 5, p. 17}
+[    31944] FP         TF0: function word 033000 000000, data word 15610063151  {FG p. 5, p. 17}
+[    31974] FP         TF0: function word 027000 000000, data word 00000010015  {FG p. 5, p. 17}
+[    32038] FP         TF0: function word 032000 000000, data word 14533062040  {FG p. 5, p. 17}
+[    32068] FP         TF0: function word 033000 000000, data word 15731420143  {FG p. 5, p. 17}
+[    32098] FP         TF0: function word 027000 000000, data word 00000010016  {FG p. 5, p. 17}
+[    32162] FP         TF0: function word 032000 000000, data word 15733266557  {FG p. 5, p. 17}
+[    32192] FP         TF0: function word 033000 000000, data word 15610066545  {FG p. 5, p. 17}
+[    32222] FP         TF0: function word 027000 000000, data word 00000010017  {FG p. 5, p. 17}
+[    32286] FP         TF0: function word 032000 000000, data word 15533671171  {FG p. 5, p. 17}
+[    32316] FP         TF0: function word 033000 000000, data word 07303205000  {FG p. 5, p. 17}
+[    32346] FP         TF0: function word 027000 000000, data word 00000010020  {FG p. 5, p. 17}
+[    32410] FP         TF0: function word 032000 000000, data word 14535462562  {FG p. 5, p. 17}
+[    32440] FP         TF0: function word 033000 000000, data word 17110060544  {FG p. 5, p. 17}
+[    32470] FP         TF0: function word 027000 000000, data word 00000010021  {FG p. 5, p. 17}
+[    32534] FP         TF0: function word 032000 000000, data word 14434462563  {FG p. 5, p. 17}
+[    32564] FP         TF0: function word 033000 000000, data word 16310064564  {FG p. 5, p. 17}
+[    32594] FP         TF0: function word 027000 000000, data word 00000010022  {FG p. 5, p. 17}
+[    32658] FP         TF0: function word 032000 000000, data word 04035271545  {FG p. 5, p. 17}
+[    32688] FP         TF0: function word 033000 000000, data word 16310064563  {FG p. 5, p. 17}
+[    32718] FP         TF0: function word 027000 000000, data word 00000010023  {FG p. 5, p. 17}
+[    32782] FP         TF0: function word 032000 000000, data word 04034462554  {FG p. 5, p. 17}
+[    32812] FP         TF0: function word 033000 000000, data word 14135064566  {FG p. 5, p. 17}
+[    32842] FP         TF0: function word 027000 000000, data word 00000010024  {FG p. 5, p. 17}
+[    32906] FP         TF0: function word 032000 000000, data word 14510072157  {FG p. 5, p. 17}
+[    32936] FP         TF0: function word 033000 000000, data word 04032272163  {FG p. 5, p. 17}
+[    32966] FP         TF0: function word 027000 000000, data word 00000010025  {FG p. 5, p. 17}
+[    33030] FP         TF0: function word 032000 000000, data word 04030460563  {FG p. 5, p. 17}
+[    33060] FP         TF0: function word 033000 000000, data word 14510060544  {FG p. 5, p. 17}
+[    33090] FP         TF0: function word 027000 000000, data word 00000010026  {FG p. 5, p. 17}
+[    33154] FP         TF0: function word 032000 000000, data word 14434462563  {FG p. 5, p. 17}
+[    33184] FP         TF0: function word 033000 000000, data word 16313406412  {FG p. 5, p. 17}
+[    33214] FP         TF0: function word 027000 000000, data word 00000010027  {FG p. 5, p. 17}
+[    33278] FP         TF0: function word 032000 000000, data word 05560026101  {FG p. 5, p. 17}
+[    33308] FP         TF0: function word 033000 000000, data word 04442226300  {FG p. 5, p. 17}
+[    33338] FP         TF0: function word 027000 000000, data word 00000020000  {FG p. 5, p. 17}
+[    33402] FP         TF0: function word 032000 000000, data word 05502421524  {FG p. 5, p. 17}
+[    33432] FP         TF0: function word 033000 000000, data word 02601200000  {FG p. 5, p. 17}
+[    33462] FP         TF0: function word 027000 000000, data word 00000020001  {FG p. 5, p. 17}
+[    33526] FP         TF0: function word 032000 000000, data word 00003620257  {FG p. 5, p. 17}
+[    33556] FP         TF0: function word 033000 000000, data word 05540220336  {FG p. 5, p. 17}
+[    33586] FP         TF0: function word 027000 000000, data word 00000020002  {FG p. 5, p. 17}
+[    33650] FP         TF0: function word 032000 000000, data word 00600000000  {FG p. 5, p. 17}
+[    33680] FP         TF0: function word 033000 000000, data word 00001316260  {FG p. 5, p. 17}
+[    33710] FP         TF0: function word 027000 000000, data word 00000020003  {FG p. 5, p. 17}
+[    33774] FP         TF0: function word 032000 000000, data word 26020304112  {FG p. 5, p. 17}
+[    33804] FP         TF0: function word 033000 000000, data word 22036116340  {FG p. 5, p. 17}
+[    33834] FP         TF0: function word 027000 000000, data word 00000020004  {FG p. 5, p. 17}
+[    33898] FP         TF0: function word 032000 000000, data word 20622710170  {FG p. 5, p. 17}
+[    33928] FP         TF0: function word 033000 000000, data word 26060704332  {FG p. 5, p. 17}
+[    33958] FP         TF0: function word 027000 000000, data word 00000020005  {FG p. 5, p. 17}
+[    34022] FP         TF0: function word 032000 000000, data word 20622710170  {FG p. 5, p. 17}
+[    34052] FP         TF0: function word 033000 000000, data word 26060504332  {FG p. 5, p. 17}
+[    34082] FP         TF0: function word 027000 000000, data word 00000020006  {FG p. 5, p. 17}
+[    34146] FP         TF0: function word 032000 000000, data word 20622710170  {FG p. 5, p. 17}
+[    34176] FP         TF0: function word 033000 000000, data word 23463303113  {FG p. 5, p. 17}
+[    34206] FP         TF0: function word 027000 000000, data word 00000020007  {FG p. 5, p. 17}
+[    34270] FP         TF0: function word 032000 000000, data word 22036116312  {FG p. 5, p. 17}
+[    34300] FP         TF0: function word 033000 000000, data word 20622710160  {FG p. 5, p. 17}
+[    34330] FP         TF0: function word 027000 000000, data word 00000020010  {FG p. 5, p. 17}
+[    34394] FP         TF0: function word 032000 000000, data word 15620000000  {FG p. 5, p. 17}
+[    34424] FP         TF0: function word 033000 000000, data word 00003516001  {FG p. 5, p. 17}
+[    34454] FP         TF0: function word 027000 000000, data word 00000020011  {FG p. 5, p. 17}
+[    34518] FP         TF0: function word 032000 000000, data word 12620000000  {FG p. 5, p. 17}
+[    34548] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    34578] FP         TF0: function word 027000 000000, data word 00000020012  {FG p. 5, p. 17}
+[    34642] FP         TF0: function word 032000 000000, data word 00003516201  {FG p. 5, p. 17}
+[    34672] FP         TF0: function word 033000 000000, data word 00000226601  {FG p. 5, p. 17}
+[    34702] FP         TF0: function word 027000 000000, data word 00000020013  {FG p. 5, p. 17}
+[    34766] FP         TF0: function word 032000 000000, data word 04023426412  {FG p. 5, p. 17}
+[    34796] FP         TF0: function word 033000 000000, data word 04323013005  {FG p. 5, p. 17}
+[    34826] FP         TF0: function word 027000 000000, data word 00000020014  {FG p. 5, p. 17}
+[    34890] FP         TF0: function word 032000 000000, data word 00000000002  {FG p. 5, p. 17}
+[    34920] FP         TF0: function word 033000 000000, data word 23400400001  {FG p. 5, p. 17}
+[    34950] FP         TF0: function word 027000 000000, data word 00000020015  {FG p. 5, p. 17}
+[    35014] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    35044] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    35074] FP         TF0: function word 027000 000000, data word 00000020016  {FG p. 5, p. 17}
+[    35138] FP         TF0: function word 032000 000000, data word 23400253100  {FG p. 5, p. 17}
+[    35168] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    35198] FP         TF0: function word 027000 000000, data word 00000030000  {FG p. 5, p. 17}
+[    35262] FP         TF0: function word 032000 000000, data word 00000000005  {FG p. 5, p. 17}
+[    35292] FP         TF0: function word 033000 000000, data word 12640000000  {FG p. 5, p. 17}
+[    35322] FP         TF0: function word 027000 000000, data word 00000030001  {FG p. 5, p. 17}
+[    35386] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    35416] FP         TF0: function word 033000 000000, data word 00002600001  {FG p. 5, p. 17}
+[    35446] FP         TF0: function word 027000 000000, data word 00000030002  {FG p. 5, p. 17}
+[    35510] FP         TF0: function word 032000 000000, data word 15460000037  {FG p. 5, p. 17}
+[    35540] FP         TF0: function word 033000 000000, data word 37777716002  {FG p. 5, p. 17}
+[    35570] FP         TF0: function word 027000 000000, data word 00000030003  {FG p. 5, p. 17}
+[    35634] FP         TF0: function word 032000 000000, data word 00000200000  {FG p. 5, p. 17}
+[    35664] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    35694] FP         TF0: function word 027000 000000, data word 00000030004  {FG p. 5, p. 17}
+[    35758] FP         TF0: function word 032000 000000, data word 01502443105  {FG p. 5, p. 17}
+[    35788] FP         TF0: function word 033000 000000, data word 11620642472  {FG p. 5, p. 17}
+[    35818] FP         TF0: function word 027000 000000, data word 00000030005  {FG p. 5, p. 17}
+[    35882] FP         TF0: function word 032000 000000, data word 04033467567  {FG p. 5, p. 17}
+[    35912] FP         TF0: function word 033000 000000, data word 04034462541  {FG p. 5, p. 17}
+[    35942] FP         TF0: function word 027000 000000, data word 00000030006  {FG p. 5, p. 17}
+[    36006] FP         TF0: function word 032000 000000, data word 14432267147  {FG p. 5, p. 17}
+[    36036] FP         TF0: function word 033000 000000, data word 04030667555  {FG p. 5, p. 17}
+[    36066] FP         TF0: function word 027000 000000, data word 00000030007  {FG p. 5, p. 17}
+[    36130] FP         TF0: function word 032000 000000, data word 15533667040  {FG p. 5, p. 17}
+[    36160] FP         TF0: function word 033000 000000, data word 15531266557  {FG p. 5, p. 17}
+[    36190] FP         TF0: function word 027000 000000, data word 00000030010  {FG p. 5, p. 17}
+[    36254] FP         TF0: function word 032000 000000, data word 16236220167  {FG p. 5, p. 17}
+[    36284] FP         TF0: function word 033000 000000, data word 15734462040  {FG p. 5, p. 17}
+[    36314] FP         TF0: function word 027000 000000, data word 00000030011  {FG p. 5, p. 17}
+[    36378] FP         TF0: function word 032000 000000, data word 06715633467  {FG p. 5, p. 17}
+[    36408] FP         TF0: function word 033000 000000, data word 06715633440  {FG p. 5, p. 17}
+[    36438] FP         TF0: function word 027000 000000, data word 00000030012  {FG p. 5, p. 17}
+[    36502] FP         TF0: function word 032000 000000, data word 05033661564  {FG p. 5, p. 17}
+[    36532] FP         TF0: function word 033000 000000, data word 14133024454  {FG p. 5, p. 17}
+[    36562] FP         TF0: function word 027000 000000, data word 00000030013  {FG p. 5, p. 17}
+[    36626] FP         TF0: function word 032000 000000, data word 01502400000  {FG p. 5, p. 17}
+[    36656] FP         TF0: function word 033000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    36686] FP         TF0: function word 027000 000000, data word 00000030014  {FG p. 5, p. 17}
+[    36750] FP         TF0: function word 032000 000000, data word 16732064543  {FG p. 5, p. 17}
+[    36780] FP         TF0: function word 033000 000000, data word 15010064563  {FG p. 5, p. 17}
+[    36810] FP         TF0: function word 027000 000000, data word 00000030015  {FG p. 5, p. 17}
+[    36874] FP         TF0: function word 032000 000000, data word 04033467564  {FG p. 5, p. 17}
+[    36904] FP         TF0: function word 033000 000000, data word 04033264556  {FG p. 5, p. 17}
+[    36934] FP         TF0: function word 027000 000000, data word 00000030016  {FG p. 5, p. 17}
+[    36998] FP         TF0: function word 032000 000000, data word 14513427056  {FG p. 5, p. 17}
+[    37028] FP         TF0: function word 033000 000000, data word 01502400000  {FG p. 5, p. 17}
+[    37058] FP         TF0: function word 027000 000000, data word 00000030017  {FG p. 5, p. 17}
+
+WATERFALL foreground monitor: memory loaded, starting CPU A
+[    37603] FP         TF0: function word 010000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    37603] EA         function 10 Load P,S,B,L for CPU 0; waiting for 4 words  {EA p. 2-3}
+[    37631] FP         TF0: function word 022000 000004, data word 00000000100  {FG p. 5, p. 17}
+[    37631] EB         function 22 read 4 words from common memory 100, data sequence  {EB p. 4}
+[    37631] EA         CPU 0 loaded: P=4000 S=42000000 BA=0 LA=1000000; started  {EA p. 4, p. 9}
+[    37696] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    37748] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    37835] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    37859] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+
+WA[    37909] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+TERF[    37961] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    37961] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    37975] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    38029] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    38116] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    38140] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+ALL [    38190] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+kern[    38242] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    38242] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    38256] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    38310] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    38397] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    38421] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+el o[    38471] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+n CR[    38523] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    38523] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    38537] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    38591] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    38678] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    38702] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+AY-2[    38752] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+ bac[    38804] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    38804] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    38818] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    38872] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    38959] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    38983] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+kgro[    39033] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+und [    39085] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    39085] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    39099] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    39153] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    39240] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    39264] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+proc[    39314] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+esso[    39366] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    39366] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    39380] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    39434] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    39521] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    39545] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+r A[    39595] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+
+[    39647] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    39647] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    39661] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    39715] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    39802] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    39826] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+Orig[    39876] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+inal[    39928] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    39928] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    39942] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    39996] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    40083] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    40107] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+ sof[    40157] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+twar[    40209] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    40209] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    40223] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    40277] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    40364] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    40388] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+e fo[    40438] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+r th[    40490] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    40490] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    40504] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    40558] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    40645] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    40669] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+is e[    40719] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+xhib[    40771] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    40771] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    40785] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    40839] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    40926] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    40950] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+it. [    41000] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+Not [    41052] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    41052] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    41066] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    41120] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    41207] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    41231] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+Cray[    41281] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+ Res[    41333] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    41333] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    41347] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    41401] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    41488] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    41512] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+earc[    41562] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+h so[    41614] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    41614] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    41628] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    41682] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    41769] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    41793] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+ftwa[    41843] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+re.[    41895] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    41895] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    41909] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    41963] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    42050] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    42074] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+
+[    42124] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    42176] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    42176] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    42190] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    42244] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    42331] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    42355] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+Type[    42405] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+ HEL[    42457] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    42457] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    42471] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    42525] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    42612] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    42636] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+P.
+[    42686] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    42738] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    42738] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    42765] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    42806] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    42893] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    42917] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+
+> [    42967] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    43019] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    43019] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    43033] CPU 0      exit 4 at parcel 4114: processor idle, exit flag set  {HR p. 3-4}
+[    43087] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+RUN1
+[    43628] FP         TF0: function word 033000 000000, data word 12225247061  {FG p. 5, p. 17}
+[    43654] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    43682] FP         TF0: function word 027000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    43717] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    43717] EA         function 12 Restart CPU 0 at parcel 4115  {EA p. 2-3}
+[    43787] CPU 0      exit 3 at parcel 4354: processor idle, exit flag set  {HR p. 3-4}
+[    43843] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    43943] FP         TF0: function word 010000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    43943] EA         function 10 Load P,S,B,L for CPU 0; waiting for 4 words  {EA p. 2-3}
+[    43971] FP         TF0: function word 022000 000004, data word 00000000104  {FG p. 5, p. 17}
+[    43971] EB         function 22 read 4 words from common memory 104, data sequence  {EB p. 4}
+[    43971] EA         CPU 0 loaded: P=0 S=22200000 BA=10000 LA=10100; started  {EA p. 4, p. 9}
+[    43985] CPU 0      exit 1 at parcel 13: processor idle, exit flag set  {HR p. 3-4}
+[    44039] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    44088] FP         TF0: function word 023000 000002, data word 00000000104  {FG p. 5, p. 17}
+[    44114] FP         TF0: function word 011000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    44114] EA         function 11 Store P,S for CPU 0: P=14 status=26220001  {EA p. 4}
+[    44114] EB         2 words written to common memory 104  {EB p. 4}
+[    44149] FP         TF0: function word 010000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    44149] EA         function 10 Load P,S,B,L for CPU 0; waiting for 4 words  {EA p. 2-3}
+[    44177] FP         TF0: function word 022000 000004, data word 00000000100  {FG p. 5, p. 17}
+[    44177] EB         function 22 read 4 words from common memory 100, data sequence  {EB p. 4}
+[    44177] EA         CPU 0 loaded: P=4000 S=42000000 BA=0 LA=1000000; started  {EA p. 4, p. 9}
+[    44296] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    44352] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    44439] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    44463] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+
+He[    44513] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+llo [    44565] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    44565] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    44579] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    44633] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    44720] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    44744] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+from[    44794] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+ a C[    44846] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    44846] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    44860] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    44914] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    45001] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    45025] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+RAY-[    45075] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+2 ba[    45127] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    45127] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    45141] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    45195] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    45282] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    45306] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+ckgr[    45356] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+ound[    45408] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    45408] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    45422] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    45476] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    45563] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    45587] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+ pro[    45637] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+cess[    45689] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    45689] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    45703] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    45757] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    45844] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    45868] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+or.[    45918] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+
+[    45970] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    45970] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    45984] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    46038] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    46125] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    46149] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+This[    46199] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+ pro[    46251] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    46251] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    46265] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    46319] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    46406] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    46430] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+gram[    46480] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+ liv[    46532] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    46532] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    46546] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    46600] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    46687] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    46711] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+es i[    46761] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+n it[    46813] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    46813] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    46827] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    46881] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    46968] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    46992] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+s ow[    47042] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+n fi[    47094] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    47094] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    47108] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    47162] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    47249] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    47273] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+eld [    47323] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+of c[    47375] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    47375] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    47389] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    47443] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    47530] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    47554] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+ommo[    47604] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+n me[    47656] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    47656] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    47670] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    47724] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    47811] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    47835] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+mory[    47885] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+;
+[    47937] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    47937] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    47951] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    48005] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    48092] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    48116] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+ever[    48166] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+y ad[    48218] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    48218] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    48232] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    48286] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    48373] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    48397] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+dres[    48447] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+s it[    48499] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    48499] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    48513] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    48567] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    48654] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    48678] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+ use[    48728] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+s is[    48780] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    48780] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    48794] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    48848] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    48935] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    48959] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+ rel[    49009] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+ativ[    49061] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    49061] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    49075] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    49129] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    49216] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    49240] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+e to[    49290] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+ its[    49342] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    49342] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    49356] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    49410] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    49497] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    49521] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+ bas[    49571] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+e ad[    49623] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    49623] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    49637] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    49691] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    49778] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    49802] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+dres[    49852] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+s.
+[    49904] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    49904] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    49974] CPU 0      exit 3 at parcel 4631: processor idle, exit flag set  {HR p. 3-4}
+[    50030] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    50130] FP         TF0: function word 010000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    50130] EA         function 10 Load P,S,B,L for CPU 0; waiting for 4 words  {EA p. 2-3}
+[    50158] FP         TF0: function word 022000 000004, data word 00000000104  {FG p. 5, p. 17}
+[    50158] EB         function 22 read 4 words from common memory 104, data sequence  {EB p. 4}
+[    50158] EA         CPU 0 loaded: P=14 S=22200000 BA=10000 LA=10100; started  {EA p. 4, p. 9}
+[    50163] CPU 0      exit 1 at parcel 15: processor idle, exit flag set  {HR p. 3-4}
+[    50226] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    50275] FP         TF0: function word 023000 000002, data word 00000000104  {FG p. 5, p. 17}
+[    50301] FP         TF0: function word 011000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    50301] EA         function 11 Store P,S for CPU 0: P=16 status=26220001  {EA p. 4}
+[    50301] EB         2 words written to common memory 104  {EB p. 4}
+[    50336] FP         TF0: function word 010000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    50336] EA         function 10 Load P,S,B,L for CPU 0; waiting for 4 words  {EA p. 2-3}
+[    50364] FP         TF0: function word 022000 000004, data word 00000000100  {FG p. 5, p. 17}
+[    50364] EB         function 22 read 4 words from common memory 100, data sequence  {EB p. 4}
+[    50364] EA         CPU 0 loaded: P=4000 S=42000000 BA=0 LA=1000000; started  {EA p. 4, p. 9}
+[    50469] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    50510] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    50597] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    50621] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+
+KE[    50671] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+RNEL[    50723] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    50723] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    50737] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    50791] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    50878] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    50902] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+: pr[    50952] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+ogra[    51004] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    51004] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    51018] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    51072] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    51159] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    51183] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+m en[    51233] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+ded.[    51285] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    51285] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    51299] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    51353] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    51440] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    51464] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+
+[    51514] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    51566] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    51566] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    51598] CPU 0      exit 2 at parcel 4636: processor idle, exit flag set  {HR p. 3-4}
+[    51663] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    51750] FP         TF0: function word 026000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    51774] FP         TF0: function word 030000 000000, data word 00000000110  {FG p. 5, p. 17}
+
+> [    51824] FP         TF0: function word 031000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    51876] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    51876] EA         function 12 Restart CPU 0 at parcel 4637  {EA p. 2-3}
+[    51890] CPU 0      exit 4 at parcel 4114: processor idle, exit flag set  {HR p. 3-4}
+[    51944] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+HALT
+[    52485] FP         TF0: function word 033000 000000, data word 11020246124  {FG p. 5, p. 17}
+[    52511] FP         TF0: function word 032000 000000, data word 00000000000  {FG p. 5, p. 17}
+[    52539] FP         TF0: function word 027000 000000, data word 00000000110  {FG p. 5, p. 17}
+[    52574] FP         TF0: function word 012000 000345, data word 00000000000  {FG p. 5, p. 17}
+[    52574] EA         function 12 Restart CPU 0 at parcel 4115  {EA p. 2-3}
+[    52606] CPU 0      exit 5 at parcel 4242: processor idle, exit flag set  {HR p. 3-4}
+[    52671] FP         TF0: function word 015000 000000, data word 00000000000  {FG p. 5, p. 17}
+
+WATERFALL foreground monitor: stopped
+
+---
+deadstart image 626 bytes; 299 words loaded into common memory
+clock periods 53145; foreground instructions 10086; background instructions 537
+session ended by the monitor

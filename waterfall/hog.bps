@@ -1,0 +1,20 @@
+* HOG: writes local memory beyond the 400 (octal) words the kernel keeps for a program.
+* ORIGINAL demonstration program for the WATERFALL kernel, written in 2026. Not Cray software.
+* Local memory belongs to the processor and has no limit register (HR-2000 p. 2-10), so the
+* write itself cannot be stopped. The port's high-water mark records it (ea_backroundport
+* p. 5), the foreground stores the mark with P and the status, and the kernel reads it there.
+        s1      MSG
+        s2      E_MSG-MSG
+        exit    1               ; call 1: write
+        s1      o'7777
+        [o'1000] s1             ; local memory word 1000 (octal)
+        exit    7               ; call 7: yield. The kernel sees the mark at this entry
+        s1      BACK
+        s2      E_BACK-BACK
+        exit    1               ; never reached
+        exit    2
+MSG     textz   '\r\nHOG: now writing local memory word 1000 (octal), beyond the\r\n'
+        textz   '400 words this kernel keeps for a program...\r\n'
+E_MSG   =       *W
+BACK    textz   'HOG: still here.\r\n'
+E_BACK  =       *W

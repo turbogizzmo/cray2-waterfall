@@ -1,0 +1,9 @@
+* HELLO: a demonstration program for the WATERFALL kernel. ORIGINAL, not Cray software.
+        s1      MSG
+        s2      E_MSG-MSG
+        exit    1               ; call 1: write
+        exit    2               ; call 2: end
+MSG     textz   '\r\nHello from a CRAY-2 background processor.\r\n'
+        textz   'This program lives in its own field of common memory;\r\n'
+        textz   'every address it uses is relative to its base address.\r\n'
+E_MSG   =       *W

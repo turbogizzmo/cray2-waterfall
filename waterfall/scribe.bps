@@ -1,0 +1,36 @@
+* SCRIBE: writes a line of text into the file NOTES.
+* ORIGINAL demonstration program for the WATERFALL kernel, written in 2026. Not Cray software.
+* The file is in the kernel's memory-resident file store: words of common memory, not a disk.
+* Calls: 10 (octal) open, 13 fwrite, 11 close.
+        j       START
+H       res     1
+NAME    text    'NOTES'
+TEXT    textz   'These words were kept in the file store.\r\n'
+E_TEXT  =       *W
+MSG     textz   '\r\nSCRIBE: wrote 6 words to the file NOTES and closed it.\r\n'
+E_MSG   =       *W
+FAIL    textz   'SCRIBE: FAIL, a file call did not do what was expected.\r\n'
+E_FAIL  =       *W
+START   s1      (NAME)
+        exit    o'10            ; call 10: open (the file is made if there is none)
+        jn      s0,BAD
+        (H) s1
+        s2      TEXT
+        s3      E_TEXT-TEXT
+        exit    o'13            ; call 13: fwrite
+        jn      s0,BAD
+        s2      E_TEXT-TEXT
+        s1      s1\s2
+        jn      s1,BAD          ; S1 is the number of words written
+        s1      (H)
+        exit    o'11            ; call 11: close
+        jn      s0,BAD
+        s1      MSG
+        s2      E_MSG-MSG
+        exit    1
+        s1      0
+        exit    2
+BAD     s1      FAIL
+        s2      E_FAIL-FAIL
+        exit    1
+        err

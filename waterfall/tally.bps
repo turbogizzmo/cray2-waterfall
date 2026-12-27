@@ -1,0 +1,20 @@
+* TALLY: makes 300 system calls, one after another.
+* ORIGINAL demonstration program for the WATERFALL kernel, written in 2026. Not Cray software.
+* The kernel counts every call in one word of common memory. With two processors and two
+* TALLYs, both ask the kernel at once, and only the kernel's lock keeps the count right.
+* Each time round it also executes 007 (clear semaphore). That clears the flag its own status
+* points at, flag 1, never the kernel's flag 0: a program has no instruction that changes
+* its semaphore pointer (HR-2000 p. 3-7 and Appendix A).
+        a4      300
+        a5      1
+LOOP    csm                     ; 007, on this program's own flag
+        exit    3               ; call 3: time
+        a4      a4-a5
+        jn      a4,LOOP
+        s1      MSG
+        s2      E_MSG-MSG
+        exit    1               ; call 1: write
+        s1      1
+        exit    2               ; call 2: end, with status 1
+MSG     textz   'TALLY: 300 calls made.\r\n'
+E_MSG   =       *W

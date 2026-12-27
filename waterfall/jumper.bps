@@ -1,0 +1,12 @@
+* JUMPER: jumps to a parcel outside its own field. ORIGINAL demonstration program, not Cray software.
+* The instruction fetch is a common-memory reference like any other: it is tested against the
+* base and limit addresses, reads zero, and a range error is flagged (HR-2000 pp. 2-4, 2-5;
+* SR-2000-0, 1982, PDF p. 40). A parcel of zero is the error exit (HR-2000 p. 3-4).
+        s1      MSG
+        s2      E_MSG-MSG
+        exit    1               ; call 1: write
+        j       o'4000000       ; word 1000000 (octal) of this field, far beyond its limit
+        exit    2               ; never reached
+MSG     textz   '\r\nJUMPER: now jumping to word 1000000 (octal) of my field,\r\n'
+        textz   'which is far beyond its end...\r\n'
+E_MSG   =       *W

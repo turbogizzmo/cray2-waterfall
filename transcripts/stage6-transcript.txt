@@ -1,0 +1,70 @@
+
+WATERFALL foreground monitor: memory loaded, starting CPU A
+
+WATERFALL kernel on CRAY-2 background processor A
+Original software for this exhibit. Not Cray Research software.
+SHELL: the command interpreter, an ordinary program. Type HELP.
+
+> LIST
+ 1 HELLO    prints a greeting
+ 2 SQUARES  1 to 9 squared, address multiply
+ 3 FENCE    reads outside its own field
+ 4 JUMPER   jumps outside its own field
+ 5 UNFENCE  switches off its range test
+ 6 ECHO     reads from the console
+ 7 DOT      vector floating-point squares
+ 8 PAIR     starts SPIN and PING, waits
+ 9 HOG      uses too much local memory
+10 SPIN     checks registers, never calls
+11 PING     checks registers and yields
+12 DUO      starts two TALLYs, waits
+13 TALLY    makes 300 system calls
+14 TRIO     starts PING, PING and SPIN
+15 SCRIBE   writes the file NOTES
+16 READER   reads the file NOTES
+17 SHELL    the command interpreter
+18 PROBE    checks calls 14, 15 and 16
+19 PRIMES   C: the primes below 100
+20 CFILE    C: writes and reads a file
+
+> RUNH
+SHELL: the command interpreter, an ordinary program. Type HELP.
+
+> HALT
+SHELL: ending.
+
+SHELL: program ended.
+
+> RUNJ
+
+PRIMES, a C program: the primes below 100
+2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 
+79 83 89 97 
+PRIMES: 25 primes found.
+
+SHELL: program ended.
+
+> RUNK
+
+CFILE, a C program: wrote 12 squares to the file TABLE,
+read 12 back, and their sum is 506.
+
+SHELL: program ended.
+
+> FILE
+Memory-resident file store. This is not a disk: the files are words
+of common memory kept by the kernel, 256 words each at most, and
+they are gone at the next deadstart.
+TABLE    012 words
+
+> HALT
+SHELL: ending.
+
+KERNEL: no process is left. Stopping the machine.
+
+WATERFALL foreground monitor: stopped
+
+---
+deadstart image 1233 bytes; 4363 words loaded into common memory
+clock periods 1229660; foreground instructions 224131; background instructions 236878
+session ended by the monitor

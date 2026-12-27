@@ -1,0 +1,67 @@
+* TRIO: starts two PINGs and a SPIN and waits for all three, then one TALLY.
+* ORIGINAL demonstration program for the WATERFALL kernel, written in 2026. Not Cray software.
+* Three processes that each keep their own pattern in registers, vectors and local memory.
+* On two processors they change places, so each one's vectors and local memory have to follow
+* it from one processor to the other.
+        j       START
+VTMP    res     64
+M1      textz   '\r\nTRIO: starting PING, PING and SPIN.\r\n'
+E_M1    =       *W
+M2      textz   'TRIO: all have ended, and what I kept is as I left it.\r\n'
+E_M2    =       *W
+M3      textz   'TRIO: one TALLY more.\r\n'
+E_M3    =       *W
+FAIL    textz   'TRIO: FAIL, a call failed or something I kept was changed.\r\n'
+E_FAIL  =       *W
+START   s1      M1
+        s2      E_M1-M1
+        exit    1               ; call 1: write
+        a1      0
+        vl      a1              ; 64 elements
+        s4      o'1234567
+        v3      s4!v3           ; TRIO keeps a value of its own in V3, in S4 and in local
+        [o'20] s4               ; memory while it waits, and looks at them afterwards
+        s1      11              ; image 11 is PING
+        exit    5               ; call 5: spawn
+        jn      s0,BAD
+        s1      11
+        exit    5
+        jn      s0,BAD
+        s1      10              ; image 10 is SPIN
+        exit    5
+        jn      s0,BAD
+        exit    6               ; call 6: wait, three times
+        jn      s0,BAD
+        exit    6
+        jn      s0,BAD
+        exit    6
+        jn      s0,BAD
+        s4      o'7654321       ; a new value, so that no earlier copy of TRIO's vectors will do
+        v3      s4!v3
+        [o'20] s4
+        s1      13              ; one more child, a TALLY, alone: while TRIO waits for it this
+        exit    5               ; processor has nothing to do and stops, and TRIO is given
+        jn      s0,BAD          ; the other one afterwards
+        s1      M3
+        s2      E_M3-M3
+        exit    1               ; by the time this is written the other processor has the TALLY
+        exit    6
+        jn      s0,BAD
+        s1      [o'20]
+        s1      s1\s4
+        jn      s1,BAD
+        a1      VTMP
+        a2      1
+        (a1,a2) v3
+        s1      (VTMP+63)
+        s1      s1\s4
+        jn      s1,BAD
+        s1      M2
+        s2      E_M2-M2
+        exit    1
+        s1      0
+        exit    2               ; call 2: end
+BAD     s1      FAIL
+        s2      E_FAIL-FAIL
+        exit    1
+        err

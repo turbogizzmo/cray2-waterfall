@@ -1,0 +1,45 @@
+* SQUARES: 1 to 9 squared. ORIGINAL demonstration program, not Cray software.
+* The CRAY-2 has no full-word integer multiply; the 32-bit address multiply (022) is used.
+        a7      0               ; a zero: there is no register copy, so copy by adding zero
+        a1      1               ; n
+LOOP    a2      a1*a1           ; n squared
+        a3      0               ; tens digit
+        a4      10
+TENS    a5      a2-a4
+        jm      a5,DONE
+        a2      a5+a7
+        a6      1
+        a3      a3+a6
+        j       TENS
+DONE    s2      o'60            ; ASCII zero
+        s1      a1
+        s1      s1+s2
+        s1      s1<8
+        s3      o'40
+        s1      s1!s3
+        s1      s1<8
+        s3      a3
+        s3      s3+s2
+        s1      s1!s3
+        s1      s1<8
+        s3      a2
+        s3      s3+s2
+        s1      s1!s3
+        s1      s1<8
+        s3      13
+        s1      s1!s3
+        s1      s1<8
+        s3      10
+        s1      s1!s3
+        s1      s1<16           ; "n tt" CR LF and two zero characters
+        (LINE) s1
+        s1      LINE
+        s2      1
+        exit    1               ; call 1: write. The registers come back as they were, except S0
+        a6      1
+        a1      a1+a6
+        a4      10
+        a5      a1-a4
+        jm      a5,LOOP
+        exit    2               ; call 2: end
+LINE    res     1
