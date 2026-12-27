@@ -542,7 +542,7 @@ in the favourable direction, so read them as "small, medium, large" and not as p
 | 5 | **A file store**, memory-resident, served by the kernel, labelled as such on screen; `open`, `close`, `fread`, `fwrite`; a flat directory of one-word names | none | `test_stage5`: one program writes a file, ends; another opens it by name and prints it; a third opens a name that is not there and gets the error. Contents do not survive a deadstart, and a line on screen says so | **done 25 Dec**, in under a session | Temptation to call it a disk. It is not one |
 | 6 | **A command interpreter as a user program**, using `read`, `spawn`, `wait` and the file calls; the built-in command loop leaves the kernel. One or two programs in C if the retargeted compiler is fit | Possibly a C runtime with eight-characters-to-a-word strings | `test_stage6`: a scripted console session through the interpreter: list, run two programs, show a file, run a program that faults, carry on. If C is used: the same program in C and in assembler print the same lines | **done 25 Dec**, in under a session | As found: two tests from our earlier work with cray2sim were then run on `cray2.py` (12 of 12; 13 of 19, the misses all floating-point division), so C is used for integer work only |
 
-Total: 5 to 9 sessions for stages 2 to 6. That is a small multi-program system ,
+Total: 5 to 9 sessions for stages 2 to 6. That is a small multi-program system,
 not a usable operating system: there is still no disk, no real file system,
 no swapping, no signals, no users, and one console.
 
