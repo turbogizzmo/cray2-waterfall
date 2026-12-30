@@ -328,7 +328,15 @@ Each of these is marked OURS in the code. None is printed on a page we hold.
    versions kept it, as a guess. The KA module's logic equations gate nothing into the other
    16 bits for instructions 020, 021, 030 and 031, and the KC module enters all 32 bits at once.
    No longer an assumption.
-4. Shift right fills with zeros. For SL, the operand byte holds 32 minus the count.
+3a. Instruction 002 jumps when output to the console is done (full flag clear); 003 jumps when
+   console input is ready (full flag set). Corrected 29 Dec 2026: earlier versions had the
+   opposite, from reading the drawing's "console ready" as "flag set". Cray's own CRAY-2
+   foreground software uses 002 and 003 in this sense (that software is not in this
+   repository), and the CRAY-3 hardware manual (3202, Feb 1994) describes its 002 and 003 the
+   same way. One reconstructed KA logic equation has the opposite sense; we take the software
+   that ran on the machines as decisive.
+4. Shift right fills with zeros. For SL the count field holds 32 minus the count; a field of 0
+   shifts by 32 and clears B (corrected 29 Dec 2026; earlier versions left B unchanged).
 5. Execution begins at instruction address 0 after deadstart.
 6. JP takes zero as positive.
 7. The high 7 bits of parcel 0 select the node and function. This fits every printed function

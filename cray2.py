@@ -545,7 +545,7 @@ class Foreground:
         self.lm = [0] * 4096              # local memory, 4K x 32 (FG p. 12)
         self.A = self.B = self.P = 0
         self.creg = 0                     # console register, 32 bits (FG p. 7)
-        self.cready = False               # console ready flag (FG p. 8)
+        self.cready = False               # console register full flag (FG p. 8)
         self.cout = None                  # time at which an output word will have left
         self.running = False
         self.table = load_table()[1]
@@ -572,8 +572,8 @@ class Foreground:
 
         if op == 0o000: taken = True
         elif op == 0o001: taken, v = True, B & 0x7FFF
-        elif op == 0o002: taken = self.cready
-        elif op == 0o003: taken = not self.cready
+        elif op == 0o002: taken = not self.cready            # output to console done: full flag clear
+        elif op == 0o003: taken = self.cready                # console input ready: full flag set
         elif op == 0o004: taken = B == 0
         elif op == 0o005: taken = B != 0
         elif op == 0o006: taken = not B >> 31
@@ -618,7 +618,7 @@ class Foreground:
         elif op == 0o076: self.B = self.lm[B & 0xFFF]
         elif op == 0o077: self.lm[B & 0xFFF] = B
         elif 0o100 <= op <= 0o137: self.B = B >> v           # OURS: zero fill
-        elif 0o140 <= op <= 0o177: self.B = (B << ((32 - v) & 31)) & M32   # count is a 2's complement (FG p. 6)
+        elif 0o140 <= op <= 0o177: self.B = (B << (32 - v)) & M32   # count is a 2's complement (FG p. 6)
         elif mn in ("LA4", "LA12"): self.A = v
         elif mn in ("LB4", "LB12"): self.B = v
         elif mn == "LAM": self.A = self.lm[v]

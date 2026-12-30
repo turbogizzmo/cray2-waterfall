@@ -71,18 +71,18 @@ WHYV1  = 13
 
         ORG 0
 ; ---- 1. load common memory from the console -------------------------------------
-load:   JCNR load              ; wait for a console word
+load:   JCR load              ; wait for a console word
         LBCN                   ; B = address
         SBM T_ADDR
         LA32 0xFFFFFFFF
         XOR
         JZ loaded              ; address of all ones ends the load
-l1:     JCNR l1
+l1:     JCR l1
         LBCN                   ; upper 32 bits
         LA32 EB32
         TF0
 w1:     JC0B w1
-l2:     JCNR l2
+l2:     JCR l2
         LBCN                   ; lower 32 bits
         LA32 EB33
         TF0
@@ -225,13 +225,13 @@ x010:   JC0B x010
 x011:   JC0B x011
         LAC0
         SACN                   ; 4 characters to the console
-x012:   JCR x012
+x012:   JCNR x012
         LA32 EB31              ; lower half
         TF0
 x013:   JC0B x013
         LAC0
         SACN
-x014:   JCR x014
+x014:   JCNR x014
 restart0: LA32 EA12 | bpint0   ; function 12: restart the processor where it stopped
         LB4 0
         TF0
@@ -254,8 +254,8 @@ x017:   JC0B x017
 
 k_in0:  LA4 5                  ; OURS: ENQ asks the console for one word
         SACN
-x018:   JCR x018
-x019:   JCNR x019
+x018:   JCNR x018
+x019:   JCR x019
         LBCN
         LA32 EB33
         TF0
@@ -414,13 +414,13 @@ x110:   JC1B x110
 x111:   JC1B x111
         LAC1
         SACN                   ; 4 characters to the console
-x112:   JCR x112
+x112:   JCNR x112
         LA32 EB31              ; lower half
         TF1
 x113:   JC1B x113
         LAC1
         SACN
-x114:   JCR x114
+x114:   JCNR x114
 restart1: LA32 EA12 | bpint1   ; function 12: restart the processor where it stopped
         LB4 0
         TF1
@@ -443,8 +443,8 @@ x117:   JC1B x117
 
 k_in1:  LA4 5                  ; OURS: ENQ asks the console for one word
         SACN
-x118:   JCR x118
-x119:   JCNR x119
+x118:   JCNR x118
+x119:   JCR x119
         LBCN
         LA32 EB33
         TF1
@@ -478,5 +478,5 @@ x130:   JC0B x130
 k_stop: PRINT '\r\nWATERFALL foreground monitor: stopped\r\n'
         LA4 4                  ; OURS: EOT tells the console we are done
         SACN
-w23:    JCR w23
+w23:    JCNR w23
 halt:   J halt

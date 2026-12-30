@@ -13,7 +13,7 @@ which we do not hold. Syntax here:
 Numbers are decimal, 0o octal or 0x hex; `$` is the address of the current instruction.
 SL takes the real left-shift count and assembles its two's complement, as the table's note asks.
 `PASS` assembles 042 (the table prints no mnemonic for the pass codes).
-`PRINT 'text'` is a macro of ours: for each 4 characters it assembles LA32 / SACN / JCR $.
+`PRINT 'text'` is a macro of ours: for each 4 characters it assembles LA32 / SACN / JCNR $ (wait while the register is full).
 
 Assumptions about encoding that the three pages do not print (see docs/SIMULATOR-NOTES.md "Open points"):
   - multi-byte operands follow the instruction byte high-order byte first;
@@ -57,7 +57,7 @@ def assemble(text):
                 w = int.from_bytes(t[q:q + 4].encode("ascii"), "big")
                 lines.append((n, " LA32 0x%08x" % w, raw if q == 0 else ""))
                 lines.append((n, " SACN", ""))
-                lines.append((n, " JCR $", ""))
+                lines.append((n, " JCNR $", ""))
             continue
         line = raw.split(";")[0].rstrip()
         if line.strip():
