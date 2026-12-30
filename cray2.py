@@ -580,12 +580,12 @@ class Foreground:
         elif op == 0o007: taken = bool(B >> 31)
         elif 0o010 <= op <= 0o013: taken = ch.busy
         elif 0o014 <= op <= 0o017: taken = not ch.busy
-        elif op == 0o020: self.A = (A & M16) | (v << 16)     # OURS: the other half of A is kept
-        elif op == 0o021: self.A = (A & ~M16 & M32) | v
+        elif op == 0o020: self.A = v << 16                   # the other half is cleared (KA module logic equations)
+        elif op == 0o021: self.A = v
         elif op in (0o022, 0o023): self.A = v
         elif 0o024 <= op <= 0o027: self.A = ch.data
-        elif op == 0o030: self.B = (B & M16) | (v << 16)
-        elif op == 0o031: self.B = (B & ~M16 & M32) | v
+        elif op == 0o030: self.B = v << 16
+        elif op == 0o031: self.B = v
         elif op in (0o032, 0o033): self.B = v
         elif 0o034 <= op <= 0o037: self.B = ch.data
         elif op == 0o040: self.B = (B + A) & M32

@@ -324,7 +324,10 @@ Each of these is marked OURS in the code. None is printed on a page we hold.
 2. `data_4` and `data_5` are the low bits of the instruction byte; `data_12` is its low 4 bits
    followed by one byte. (The code ranges 100-137, 200-217 and so on leave no other room for the
    4- and 5-bit fields; the split of `data_12` is the assumption.)
-3. LUA and LLA keep the other half of A (likewise LUB, LLB).
+3. LUA and LLA clear the other half of A (likewise LUB, LLB). Corrected 29 Dec 2026: earlier
+   versions kept it, as a guess. The KA module's logic equations gate nothing into the other
+   16 bits for instructions 020, 021, 030 and 031, and the KC module enters all 32 bits at once.
+   No longer an assumption.
 4. Shift right fills with zeros. For SL, the operand byte holds 32 minus the count.
 5. Execution begins at instruction address 0 after deadstart.
 6. JP takes zero as positive.
