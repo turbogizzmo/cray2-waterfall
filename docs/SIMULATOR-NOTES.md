@@ -348,6 +348,10 @@ Each of these is marked OURS in the code. None is printed on a page we hold.
 9. A node's interrupt request is dropped once a call sequence has answered it.
 10. Function 12 "Restart" resumes at the current P, which after an exit is the next parcel. The
     gate-level model shows P one past the exit, which supports this.
+    Cray's foreground program restarts without entering a new P, which agrees. *Not settled:*
+    Cray's own simulator (1988) lets a restart take effect only when the exit flag (2^13) is
+    clear, and Cray's program clears the flags in the status before it restarts. This model
+    restarts whatever the flag, and our monitor does not clear it first.
 11. "Halt" on a range error, when enabled by status bit 2^22, means the processor goes idle.
     Since 25 Dec a range error with its interrupt bit 2^16 set also makes the processor idle,
     following the drawings on `ea_backroundport` pp. 12-13; one term of that drawing is read with
@@ -356,6 +360,8 @@ Each of these is marked OURS in the code. None is printed on a page we hold.
     exit. What the real instruction buffer does when it reads ahead past the limit is not printed;
     here only the instruction parcel itself raises the error.
 12. The system mode flag is stored and reported only. Its effect on the hardware is not known.
+    Cray's software uses it the same way: the foreground program reads it to tell a kernel
+    exit from a user exit.
 13. Memory errors, refresh, the EB status and error-address registers, and the disk, low-speed
     and high-speed nodes are not modelled.
 
@@ -364,8 +370,13 @@ Each of these is marked OURS in the code. None is printed on a page we hold.
     high-order parcel of a constant comes first; the text we could read does not say which end
     holds parcel 0. Default here: parcel 0 in the high-order 16 bits. The gate-level bench uses
     the other order. Both are supported and the demo gives the same output with either.
+    *Confirmed for the default (29 Dec 2026):* the low-memory dump printed in SP-2023 (UNICOS
+    Internal Reference Manual for CRAY-2, 5.0, p. 41) shows word 0, which holds one exit 07
+    instruction, as `0000070000000000000000`. Cray's simulator reads parcels the same way.
 15. The program address is relative to the base address, as data addresses are (HR-2000 2.1.4
     says "all memory addresses contained in the object program code").
+    *Confirmed:* Cray's simulator adds the base address to P for every fetch and tests the
+    absolute address against the limit address, as this model does.
 16. **Not modelled:** the instruction buffer and issue timing, local-memory parity, and for vector
     instructions everything but the result (see "Vector and floating point" below). Every vector
     instruction takes the same simulated time as any other. A parcel that is not in HR-2000's
